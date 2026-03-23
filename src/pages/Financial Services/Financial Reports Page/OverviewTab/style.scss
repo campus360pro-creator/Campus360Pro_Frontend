@@ -1,0 +1,499 @@
+.overview {
+  &__charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+}
+.chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  
+  &__header {
+    margin-bottom: 20px;
+  }
+  
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+  
+  &__subtitle {
+    font-size: 13px;
+    color: #6b7280;
+  }
+  
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+.bar-chart-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+  }
+  
+  &__bars {
+    position: relative;
+    height: 23px;
+    background: #f9fafb;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px;
+  }
+  
+  &__bar {
+    height: 12px;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    
+    &--revenue {
+      background: #10b981;
+    }
+    
+    &--expense {
+      background: #ef4444;
+    }
+  }
+  
+  &__values {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 70px;
+  }
+  
+  &__value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #10b981;
+    
+    &--expense {
+      color: #ef4444;
+    }
+  }
+}
+
+.progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+  }
+  
+  &__value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  
+  &__bar {
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  &__fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+}
+// Responsive styles
+@media (max-width: 768px) {
+  .accounting-reports {
+    padding: 16px;
+    
+    &__header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    &__title {
+      font-size: 24px;
+    }
+    
+    &__actions {
+      justify-content: stretch;
+      
+      .btn {
+        flex: 1;
+      }
+    }
+  }
+  
+  .report-filters {
+    padding: 16px;
+    
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
+  .key-metrics {
+    margin-bottom: 20px;
+    
+    &__cards {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+  
+  .tab-navigation {
+    padding: 4px;
+    
+    &__item {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+  }
+  
+  .metric-card {
+    padding: 16px;
+    
+    &__value {
+      font-size: 24px;
+    }
+  }
+  
+  .overview__charts,
+  .collections__cards,
+  .expenses__cards,
+  .pending__cards,
+  .pl-statement__cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .chart-card {
+    padding: 16px;
+  }
+  
+  .bar-chart-row {
+    grid-template-columns: 35px 1fr;
+    gap: 8px;
+    
+    &__values {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 8px;
+      justify-content: flex-end;
+      min-width: auto;
+    }
+  }
+  
+  .detail-card {
+    padding: 16px;
+    
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+  
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    
+    &__value {
+      text-align: left;
+    }
+  }
+  
+  .expense-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    
+    &__value {
+      text-align: left;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .accounting-reports {
+    padding: 12px;
+    
+    &__title {
+      font-size: 20px;
+    }
+    
+    &__subtitle {
+      font-size: 13px;
+    }
+  }
+  
+  .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  .report-filters {
+    padding: 12px;
+  }
+  
+  .filter-group__select {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  
+  .tab-navigation__item {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  
+  .metric-card {
+    padding: 14px;
+    
+    &__value {
+      font-size: 22px;
+    }
+    
+    &__label {
+      font-size: 12px;
+    }
+  }
+  
+  .chart-card {
+    padding: 14px;
+    
+    &__title {
+      font-size: 15px;
+    }
+  }
+  
+  .detail-card {
+    padding: 14px;
+    
+    &__title {
+      font-size: 15px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .accounting-reports {
+    padding: 10px;
+    
+    &__title {
+      font-size: 18px;
+    }
+  }
+  
+  .report-filters {
+    padding: 10px;
+  }
+  
+  .metric-card {
+    padding: 12px;
+    
+    &__value {
+      font-size: 20px;
+    }
+  }
+  
+  .chart-card,
+  .detail-card {
+    padding: 12px;
+  }
+  
+  .bar-chart-row {
+    grid-template-columns: 30px 1fr;
+    
+    &__label {
+      font-size: 11px;
+    }
+    
+    &__value {
+      font-size: 11px;
+    }
+  }
+}
+
+@media (max-width: 320px) {
+  .accounting-reports {
+    padding: 8px;
+    
+    &__title {
+      font-size: 16px;
+    }
+    
+    &__subtitle {
+      font-size: 12px;
+    }
+  }
+  
+  .btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  
+  .report-filters {
+    padding: 10px;
+    
+    &__title {
+      font-size: 13px;
+    }
+  }
+  
+  .filter-group {
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__select {
+      padding: 7px 8px;
+      font-size: 12px;
+    }
+  }
+  
+  .tab-navigation {
+    padding: 3px;
+    
+    &__item {
+      padding: 7px 8px;
+      font-size: 11px;
+    }
+  }
+  
+  .metric-card {
+    padding: 10px;
+    
+    &__value {
+      font-size: 18px;
+    }
+    
+    &__label {
+      font-size: 11px;
+    }
+    
+    &__subtitle {
+      font-size: 11px;
+    }
+    
+    &__change {
+      font-size: 11px;
+      padding: 3px 6px;
+    }
+  }
+  
+  .chart-card,
+  .detail-card {
+    padding: 10px;
+    
+    &__title {
+      font-size: 14px;
+    }
+    
+    &__subtitle {
+      font-size: 12px;
+    }
+  }
+  
+  .bar-chart-row {
+    grid-template-columns: 25px 1fr;
+    gap: 6px;
+    
+    &__label {
+      font-size: 10px;
+    }
+    
+    &__bars {
+      height: 28px;
+    }
+    
+    &__value {
+      font-size: 10px;
+    }
+  }
+  
+  .progress-row {
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__value {
+      font-size: 12px;
+    }
+  }
+  
+  .detail-row,
+  .expense-row {
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__value {
+      font-size: 12px;
+      min-width: auto;
+    }
+  }
+  
+  .detail-list {
+    &__item {
+      padding: 10px;
+    }
+    
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__value {
+      font-size: 12px;
+    }
+  }
+  
+  .pl-table {
+    &__title {
+      font-size: 14px;
+    }
+    
+    &__value {
+      font-size: 13px;
+      
+      &--large {
+        font-size: 16px;
+      }
+    }
+    
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__total-label {
+      font-size: 14px;
+    }
+    
+    &__total-value {
+      font-size: 20px;
+    }
+  }
+}

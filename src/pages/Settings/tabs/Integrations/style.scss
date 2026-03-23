@@ -1,0 +1,209 @@
+.integrations {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    .integrations__section {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        background: #fff;
+        // Note: The card styling is mostly handled by the parent .settings-card, but the separators divide these sections visually within that card.
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .section-icon {
+            color: #64748b;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0;
+        }
+    }
+
+    .integrations__content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .integrations__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+
+        .grid-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        input,
+        select {
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #0f172a;
+            background-color: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+
+            &::placeholder {
+                color: #94a3b8;
+            }
+
+            &:focus {
+                border-color: #ef4444;
+                box-shadow: 0 0 0 3px #f77474;
+            }
+
+            &.placeholder-select {
+                color: #94a3b8; // Placeholder color for dropdown when empty
+            }
+        }
+    }
+
+    .password-input-wrapper {
+        position: relative;
+        width: 100%;
+
+        input {
+            padding-right: 40px;
+        }
+
+        .visibility-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+
+            &:hover {
+                color: #64748b;
+            }
+        }
+    }
+
+    .btn-test {
+        background-color: #ef4444;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        align-self: flex-start;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: #dc2626;
+        }
+    }
+
+    .separator {
+        height: 1px;
+        background-color: #e2e8f0;
+        width: 100%;
+    }
+
+    .integrations__footer {
+        display: flex;
+        justify-content: flex-start;
+        padding-top: 8px;
+
+        .btn-save {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+            width: auto;
+
+            &:hover {
+                background-color: #dc2626;
+            }
+        }
+    }
+
+    // Responsive
+    @media (max-width: 768px) {
+        .integrations__grid {
+            grid-template-columns: 1fr;
+        }
+
+        .integrations__footer .btn-save {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    // Feedback Message Styles
+    .message-alert {
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 24px;
+        animation: fadeIn 0.3s ease;
+
+        &.error {
+            background-color: #fef2f2;
+            color: #ef4444;
+            border: 1px solid #fecaca;
+        }
+
+        &.success {
+            background-color: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}

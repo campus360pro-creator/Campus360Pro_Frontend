@@ -1,0 +1,163 @@
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+  }
+
+  &--date-range {
+    grid-column: 1 / -1;
+
+    @media (min-width: 769px) {
+      grid-column: span 2;
+    }
+  }
+
+  &__date-inputs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__date-input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #e5ebe6;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    &::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.6;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__date-input-mui {
+    flex: 1;
+
+    .MuiOutlinedInput-root {
+      transition: all 0.2s ease;
+
+      fieldset {
+        border-color: #d1d5db;
+        border-width: 1px;
+        border-radius: 8px;
+      }
+
+      &:hover fieldset {
+        border-color: #9ca3af;
+      }
+
+      &.Mui-focused fieldset {
+        border-color: #dc2626;
+        border-width: 1px;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+      }
+    }
+  }
+
+  &__date-separator {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .filter-group {
+    gap: 8px;
+
+    &__label {
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    &--date-range {
+      grid-column: 1 / -1;
+    }
+
+    &__date-inputs {
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    &__date-input {
+      width: 100%;
+      padding: 6px 12px;
+      font-size: 16px; // Prevents zoom on iOS
+      min-height: 36px; // Better touch target
+
+      &::-webkit-calendar-picker-indicator {
+        padding: 8px;
+        margin-left: -8px;
+      }
+    }
+
+    &__date-input-mui {
+      width: 100%;
+
+      .MuiOutlinedInput-root {
+        input {
+          padding: 6px 12px !important;
+          font-size: 16px !important; // Prevents zoom on iOS
+          min-height: 36px !important; // Better touch target
+        }
+
+        input::-webkit-calendar-picker-indicator {
+          padding: 8px;
+          margin-left: -8px;
+        }
+      }
+    }
+
+    &__date-separator {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-group {
+    &__label {
+      font-size: 11px;
+    }
+
+    &__date-input {
+      padding: 6px 10px;
+      font-size: 16px; // Prevents zoom on iOS
+      min-height: 36px;
+    }
+
+    &__date-input-mui {
+      .MuiOutlinedInput-root {
+        input {
+          padding: 6px 10px !important;
+          font-size: 16px !important; // Prevents zoom on iOS
+          min-height: 36px !important;
+        }
+      }
+    }
+  }
+}
+

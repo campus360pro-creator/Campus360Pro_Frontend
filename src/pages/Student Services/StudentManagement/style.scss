@@ -1,0 +1,92 @@
+.students-page {
+  // padding: 16px;
+
+  &--detail {
+    padding-bottom: 24px;
+  }
+
+  &__header {
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    margin: 0 0 4px 0;
+    font-size: 32px;
+    font-weight: 600;
+    color: #2d3748;
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  // Hero + KPI chips on landing
+  &__hero {
+    margin: 12px 0 16px 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+
+    @media (min-width: 768px) { grid-template-columns: 2fr 1fr; }
+  }
+
+  &__hero-card {
+    background: linear-gradient(135deg, #eef2ff, #eff6ff);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  &__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  &__kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; }
+  &__kpi-label { color: #6b7280; font-size: 12px; }
+  &__kpi-value { color: #111827; font-weight: 700; font-size: 18px; }
+
+  &__detail-nav {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 14px;
+    padding: 0 0.9rem;
+
+    @media (max-width: 425px) {
+      padding: 0 0.7rem;
+    }
+  }
+
+  &__back-btn {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      background: #f9fafb;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    &:active {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+  }
+
+  &__detail-container {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 24px;
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+

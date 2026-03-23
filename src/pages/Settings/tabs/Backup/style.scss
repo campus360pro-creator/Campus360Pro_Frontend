@@ -1,0 +1,169 @@
+.backup {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .section-icon {
+            color: #64748b;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0;
+        }
+    }
+
+    .backup__content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .subsection {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        h4 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .subsection-desc {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.5;
+        }
+    }
+
+    .button-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 4px;
+        flex-wrap: wrap; // Responsive wrapping
+    }
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+
+        .btn-icon {
+            stroke-width: 2.5px;
+        }
+    }
+
+    .btn-primary {
+        background-color: #ef4444;
+        color: white;
+
+        &:hover {
+            background-color: #dc2626;
+        }
+    }
+
+    .btn-secondary {
+        background-color: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+
+        &:hover {
+            background-color: #e2e8f0;
+        }
+    }
+
+    .separator {
+        height: 1px;
+        background-color: #e2e8f0;
+        width: 100%;
+    }
+
+    // Data Export Pills
+    .export-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 4px;
+
+        .pill-btn {
+            background-color: #f8fafc;
+            color: #334155;
+            padding: 8px 32px; // Wide padding as per screenshot usually has wide pills
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px; // Pill shape
+            font-weight: 500;
+
+            &:hover {
+                background-color: #f1f5f9;
+                border-color: #cbd5e1;
+            }
+
+            // Make content inside pill flex to center items if needed
+            justify-content: center;
+            min-width: 120px;
+        }
+    }
+
+    // Maintenance Warning Header
+    .warning-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .warning-icon {
+            color: #f59e0b; // Amber-500
+        }
+    }
+
+    // Feedback Message Styles
+    .message-alert {
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 24px;
+        animation: fadeIn 0.3s ease;
+
+        &.error {
+            background-color: #fef2f2;
+            color: #ef4444;
+            border: 1px solid #fecaca;
+        }
+
+        &.success {
+            background-color: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}

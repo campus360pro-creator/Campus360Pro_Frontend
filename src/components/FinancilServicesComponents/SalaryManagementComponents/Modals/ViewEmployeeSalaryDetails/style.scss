@@ -1,0 +1,378 @@
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1300;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal__content {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 600px; // Reduced from 800px
+  width: 100%;
+  max-height: 80vh; // Reduced from 90vh
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px; // Reduced from 20px
+  right: 16px; // Reduced from 20px
+  width: 28px; // Reduced from 32px
+  height: 28px; // Reduced from 32px
+  border: none;
+  background: #f5f5f7;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px; // Reduced from 16px
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: #666;
+}
+
+.modal__close:hover {
+  background: #e5e5e5;
+  color: #333;
+}
+
+.modal__header {
+  margin-bottom: 20px; // Reduced from 24px
+  padding-right: 32px; // Reduced from 40px
+}
+
+.modal__title {
+  font-size: 20px; // Reduced from 24px
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 4px; // Reduced from 6px
+  line-height: 1.3;
+}
+
+.modal__subtitle {
+  font-size: 13px; // Reduced from 14px
+  color: #86868b;
+  margin-bottom: 0;
+}
+
+.modal__body {
+  margin-bottom: 0; // Removed bottom margin since no footer
+}
+
+.modal__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px; // Reduced from 24px for tighter horizontal spacing
+  align-items: start; // Ensure columns start at the same level
+}
+
+.modal__column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; // Reduced from 20px for tighter vertical spacing between sections
+  height: 100%; // Ensure full height
+}
+
+.modal__section {
+  // Remove background and border - keep it clean like the image
+  flex: 1; // Allow sections to grow equally
+  display: flex;
+  flex-direction: column;
+}
+
+.modal__section-title {
+  font-size: 15px; // Reduced from 16px
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px; // Reduced from 12px for tighter spacing
+  // Remove border-bottom to match the clean image design
+  flex-shrink: 0; // Prevent title from shrinking
+}
+
+.modal__info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; // Reduced from 8px for tighter spacing between rows
+  flex: 1; // Allow list to fill remaining space
+}
+
+.modal__info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0; // Reduced from 6px for tighter row spacing
+  min-height: 20px; // Reduced from 24px for more compact rows
+}
+
+.modal__info-label {
+  font-size: 13px; // Reduced from 14px
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.modal__info-value {
+  font-size: 13px; // Reduced from 14px
+  color: #1a202c;
+  font-weight: 600;
+  text-align: right;
+}
+
+.modal__info-value--positive {
+  color: #1a202c; // Keep same color as regular text
+}
+
+.modal__info-value--negative {
+  color: #1a202c; // Keep same color as regular text
+}
+
+.modal__info-value--bold {
+  font-weight: 700;
+  font-size: 14px; // Reduced from 15px
+}
+
+// Ensure Allowances and Deductions sections are perfectly aligned
+.modal__column:nth-child(1) .modal__section:nth-child(2),
+.modal__column:nth-child(2) .modal__section:nth-child(2) {
+  margin-top: 0; // Remove any top margin
+  padding-top: 0; // Remove any top padding
+}
+
+// Ensure consistent section heights
+.modal__section {
+  min-height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+// Remove footer styles since no buttons
+.modal__footer {
+  display: none;
+}
+
+.modal__button {
+  display: none;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .modal {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .modal__content {
+    padding: 20px 16px; // Reduced padding
+    max-height: 85vh;
+    max-width: 90vw; // Better mobile sizing
+  }
+
+  .modal__close {
+    top: 12px; // Reduced
+    right: 12px; // Reduced
+    width: 24px; // Reduced
+    height: 24px; // Reduced
+    font-size: 12px; // Reduced
+  }
+
+  .modal__header {
+    margin-bottom: 16px; // Reduced
+    padding-right: 28px; // Reduced
+  }
+
+  .modal__title {
+    font-size: 18px; // Reduced
+  }
+
+  .modal__subtitle {
+    font-size: 12px; // Reduced
+  }
+
+  .modal__grid {
+    grid-template-columns: 1fr;
+    gap: 12px; // Further reduced for mobile
+    align-items: stretch; // Ensure full width on mobile
+  }
+
+  .modal__column {
+    gap: 10px; // Further reduced for mobile
+    height: auto; // Allow natural height on mobile
+  }
+
+  .modal__section-title {
+    font-size: 14px; // Reduced
+    margin-bottom: 6px; // Further reduced for tighter spacing
+  }
+
+  .modal__info-list {
+    gap: 3px; // Further reduced for mobile
+  }
+
+  .modal__info-item {
+    padding: 2px 0; // Further reduced for mobile
+    min-height: 18px; // Reduced for mobile
+  }
+
+  .modal__info-label {
+    font-size: 12px; // Reduced
+  }
+
+  .modal__info-value {
+    font-size: 12px; // Reduced
+  }
+
+  .modal__info-value--bold {
+    font-size: 13px; // Reduced
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 12px;
+    padding-top: 20px;
+  }
+
+  .modal__content {
+    padding: 16px 12px; // Reduced padding
+    border-radius: 10px;
+    max-width: 95vw; // Better mobile sizing
+  }
+
+  .modal__close {
+    top: 8px; // Reduced
+    right: 8px; // Reduced
+    width: 20px; // Reduced
+    height: 20px; // Reduced
+    font-size: 10px; // Reduced
+  }
+
+  .modal__header {
+    margin-bottom: 12px; // Reduced
+    padding-right: 24px; // Reduced
+  }
+
+  .modal__title {
+    font-size: 16px; // Reduced
+    line-height: 1.4;
+  }
+
+  .modal__subtitle {
+    font-size: 11px; // Reduced
+  }
+
+  .modal__body {
+    margin-bottom: 0;
+  }
+
+  .modal__grid {
+    gap: 10px; // Further reduced for smaller mobile
+    align-items: stretch; // Ensure full width on mobile
+  }
+
+  .modal__column {
+    gap: 8px; // Further reduced for smaller mobile
+    height: auto; // Allow natural height on mobile
+  }
+
+  .modal__section-title {
+    font-size: 13px; // Reduced
+    margin-bottom: 5px; // Further reduced for tighter spacing
+  }
+
+  .modal__info-list {
+    gap: 2px; // Further reduced for smaller mobile
+  }
+
+  .modal__info-item {
+    padding: 1px 0; // Further reduced for smaller mobile
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-height: 16px; // Reduced for smaller mobile
+  }
+
+  .modal__info-label {
+    font-size: 11px; // Reduced
+  }
+
+  .modal__info-value {
+    font-size: 11px; // Reduced
+    text-align: left;
+  }
+
+  .modal__info-value--bold {
+    font-size: 12px; // Reduced
+  }
+}
+
+@media (max-width: 375px) {
+  .modal {
+    padding: 8px;
+    padding-top: 16px;
+  }
+
+  .modal__content {
+    padding: 14px 10px; // Reduced padding
+    border-radius: 8px;
+  }
+
+  .modal__close {
+    top: 6px; // Reduced
+    right: 6px; // Reduced
+    width: 18px; // Reduced
+    height: 18px; // Reduced
+    font-size: 9px; // Reduced
+  }
+
+  .modal__header {
+    margin-bottom: 10px; // Reduced
+    padding-right: 20px; // Reduced
+  }
+
+  .modal__title {
+    font-size: 14px; // Reduced
+  }
+
+  .modal__subtitle {
+    font-size: 10px; // Reduced
+  }
+
+  .modal__section-title {
+    font-size: 12px; // Reduced
+    margin-bottom: 4px; // Further reduced for tightest spacing
+  }
+
+  .modal__info-list {
+    gap: 1px; // Minimal gap for smallest screens
+  }
+
+  .modal__info-item {
+    padding: 1px 0; // Minimal padding for smallest screens
+    min-height: 14px; // Minimal height for smallest screens
+  }
+
+  .modal__info-label {
+    font-size: 10px; // Reduced
+  }
+
+  .modal__info-value {
+    font-size: 10px; // Reduced
+  }
+
+  .modal__info-value--bold {
+    font-size: 11px; // Reduced
+  }
+}

@@ -1,0 +1,1568 @@
+.schedule {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+  }
+
+  &__subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.schedule-table {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  &__header {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 0.8fr 0.8fr 1fr 0.8fr 0.8fr;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #f9fafb;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  &__body {
+    display: flex;
+    flex-direction: column;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 0.8fr 0.8fr 1fr 0.8fr 0.8fr;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.2s;
+    &:hover {
+      background: #f9fafb;
+    }
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.schedule-table__row .schedule-table__cell {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #374151;
+}
+
+.schedule-table__cell--subject {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.schedule-table__header .schedule-table__cell--actions {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 20px;
+}
+
+.schedule-table__cell--actions {
+  justify-content: flex-start;
+  padding-left: 20px;
+}
+
+.subject-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.datetime-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  &__date {
+    font-size: 13px;
+    color: #1a1a1a;
+  }
+
+  &__time {
+    font-size: 12px;
+    color: #6b7280;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .exam-grade-management {
+    padding: 16px;
+  }
+
+  .exam-grade-management__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exam-grade-management__title {
+    font-size: 24px;
+  }
+
+  .exam-grade-management__actions {
+    width: 100%;
+  }
+
+  .exam-grade-management__actions .select-input,
+  .exam-grade-management__actions .btn {
+    flex: 1;
+  }
+
+  .tab-navigation {
+    padding: 4px;
+  }
+
+  .tab-navigation__item {
+    padding: 8px 12px;
+    font-size: 13px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tab-navigation__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tab-navigation__label {
+    font-size: 11px;
+  }
+
+  .summary-cards,
+  .analytics-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .metric-card,
+  .analytics-card {
+    padding: 16px;
+  }
+
+  .metric-card__value,
+  .analytics-card__value {
+    font-size: 26px;
+  }
+
+  .dashboard__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card {
+    padding: 16px;
+  }
+
+  .schedule-table {
+    overflow-x: auto;
+  }
+
+  .schedule-table__header,
+  .schedule-table__row {
+    min-width: 800px;
+  }
+
+  .grades__content {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-dialog {
+    max-width: 90vw;
+  }
+
+  .grade-dialog__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-dialog__table-header,
+  .grade-dialog__table-row {
+    grid-template-columns: 1.2fr 0.8fr 1.2fr;
+    gap: 8px;
+  }
+
+  .grades-table {
+    overflow-x: auto;
+    min-width: 700px;
+  }
+
+  .grades-table__header,
+  .grades-table__row {
+    min-width: 700px;
+  }
+
+  .report-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics__charts {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .exam-grade-management {
+    padding: 12px;
+  }
+
+  .exam-grade-management__title {
+    font-size: 20px;
+  }
+
+  .exam-grade-management__subtitle {
+    font-size: 13px;
+  }
+
+  .exam-grade-management__actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exam-grade-management__actions .select-input,
+  .exam-grade-management__actions .btn {
+    width: 100%;
+  }
+
+  .tab-navigation {
+    padding: 4px;
+  }
+
+  .tab-navigation__item {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .tab-navigation__icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tab-navigation__label {
+    font-size: 10px;
+  }
+
+  .summary-cards,
+  .analytics-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .metric-card,
+  .analytics-card {
+    padding: 14px;
+  }
+
+  .metric-card__header,
+  .analytics-card__header {
+    gap: 8px;
+  }
+
+  .metric-card__icon,
+  .analytics-card__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .metric-card__label,
+  .analytics-card__label {
+    font-size: 12px;
+  }
+
+  .metric-card__value,
+  .analytics-card__value {
+    font-size: 24px;
+  }
+
+  .metric-card__subtitle,
+  .analytics-card__change {
+    font-size: 12px;
+  }
+
+  .content-card {
+    padding: 14px;
+  }
+
+  .schedule__header,
+  .grades__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .schedule__header .btn,
+  .grades__header .btn {
+    width: 100%;
+  }
+
+  .grades__actions {
+    width: 100%;
+  }
+
+  .grades__actions .select-input,
+  .grades__actions .btn {
+    flex: 1;
+  }
+
+  .grade-dialog {
+    max-width: 95vw;
+    max-height: 90vh;
+  }
+
+  .grade-dialog__header {
+    padding: 16px;
+  }
+
+  .grade-dialog__title {
+    font-size: 16px;
+  }
+
+  .grade-dialog__subtitle {
+    font-size: 12px;
+  }
+
+  .grade-dialog__body {
+    padding: 16px;
+  }
+
+  .grade-dialog__filters {
+    gap: 12px;
+  }
+
+  .grade-dialog__label {
+    font-size: 12px;
+  }
+
+  .grade-dialog__select {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .grade-dialog__table-header,
+  .grade-dialog__table-row {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .grade-dialog__table-header {
+    font-size: 11px;
+  }
+
+  .grade-dialog__student-name {
+    font-size: 12px;
+  }
+
+  .grade-dialog__student-id {
+    font-size: 10px;
+  }
+
+  .grade-dialog__input {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .grade-dialog__footer {
+    padding: 14px 16px;
+  }
+
+  .grades-section__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filter {
+    width: 100%;
+  }
+
+  .search-filter .search-input {
+    flex: 1;
+  }
+
+  .report-card {
+    padding: 16px;
+  }
+
+  .report-generation {
+    padding: 16px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-placeholder {
+    height: 200px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 425px) {
+  .exam-grade-management {
+    padding: 10px;
+  }
+
+  .exam-grade-management__title {
+    font-size: 18px;
+  }
+
+  .exam-grade-management__subtitle {
+    font-size: 12px;
+  }
+
+  .btn {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+
+  .select-input {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .tab-navigation {
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .tab-navigation__item {
+    padding: 6px;
+    min-width: 70px;
+  }
+
+  .tab-navigation__icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .tab-navigation__label {
+    font-size: 9px;
+  }
+
+  .metric-card,
+  .analytics-card {
+    padding: 12px;
+  }
+
+  .metric-card__header,
+  .analytics-card__header {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .metric-card__icon,
+  .analytics-card__icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .metric-card__label,
+  .analytics-card__label {
+    font-size: 11px;
+  }
+
+  .metric-card__value,
+  .analytics-card__value {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .metric-card__subtitle,
+  .analytics-card__change {
+    font-size: 11px;
+  }
+
+  .content-card {
+    padding: 12px;
+  }
+
+  .content-card__title {
+    font-size: 15px;
+  }
+
+  .content-card__subtitle {
+    font-size: 12px;
+  }
+
+  .exam-result {
+    padding: 12px;
+    flex-wrap: wrap;
+  }
+
+  .exam-result__subject {
+    font-size: 13px;
+  }
+
+  .exam-result__details {
+    font-size: 11px;
+  }
+
+  .performer-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .performer-item__rank {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .performer-item__name {
+    font-size: 13px;
+  }
+
+  .performer-item__id {
+    font-size: 11px;
+  }
+
+  .performer-item__value {
+    font-size: 16px;
+  }
+
+  .performer-item__label {
+    font-size: 10px;
+  }
+
+  .schedule__title,
+  .grades__title,
+  .reports__title,
+  .analytics__title {
+    font-size: 18px;
+  }
+
+  .schedule__subtitle,
+  .grades__subtitle,
+  .reports__subtitle,
+  .analytics__subtitle {
+    font-size: 12px;
+  }
+
+  .schedule-table,
+  .grades-table {
+    font-size: 13px;
+  }
+
+  .grades-table {
+    min-width: 650px;
+  }
+
+  .status-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .icon-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .grade-dialog {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  .grade-dialog__header {
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+
+  .grade-dialog__title {
+    font-size: 15px;
+  }
+
+  .grade-dialog__subtitle {
+    font-size: 11px;
+  }
+
+  .grade-dialog__close {
+    width: 28px;
+    height: 28px;
+    font-size: 20px;
+  }
+
+  .grade-dialog__body {
+    padding: 14px;
+  }
+
+  .grade-dialog__filters {
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+
+  .grade-dialog__label {
+    font-size: 11px;
+  }
+
+  .grade-dialog__select {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .grade-dialog__table-header,
+  .grade-dialog__table-row {
+    padding: 10px;
+    gap: 6px;
+    grid-template-columns: 1fr 0.7fr 1fr;
+  }
+
+  .grade-dialog__table-header {
+    font-size: 10px;
+  }
+
+  .grade-dialog__student-name {
+    font-size: 11px;
+  }
+
+  .grade-dialog__student-id {
+    font-size: 10px;
+  }
+
+  .grade-dialog__input {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .grade-dialog__footer {
+    padding: 12px 14px;
+  }
+
+  .grade-dialog__footer .btn {
+    width: 100%;
+    font-size: 12px;
+    padding: 9px 16px;
+  }
+
+  .grades-section,
+  .sidebar-card,
+  .report-card,
+  .report-generation,
+  .chart-card,
+  .performance-metrics {
+    padding: 12px;
+  }
+
+  .grades-section__title,
+  .sidebar-card__title {
+    font-size: 14px;
+  }
+
+  .distribution-item {
+    gap: 6px;
+  }
+
+  .distribution-item__grade {
+    font-size: 12px;
+  }
+
+  .distribution-item__percentage {
+    font-size: 13px;
+  }
+
+  .distribution-item__bar {
+    height: 6px;
+  }
+
+  .quick-action {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .quick-action svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .report-card__icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .report-card__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .report-card__title {
+    font-size: 15px;
+  }
+
+  .report-card__description {
+    font-size: 12px;
+  }
+
+  .report-generation__title,
+  .chart-card__title,
+  .performance-metrics__title {
+    font-size: 15px;
+  }
+
+  .report-generation__subtitle,
+  .chart-card__subtitle,
+  .performance-metrics__subtitle {
+    font-size: 12px;
+  }
+
+  .form-group__label {
+    font-size: 12px;
+  }
+
+  .form-group__select,
+  .form-group__textarea {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .chart-placeholder {
+    height: 180px;
+    font-size: 11px;
+  }
+
+  .metric-section {
+    padding: 14px;
+  }
+
+  .metric-section__title {
+    font-size: 14px;
+  }
+
+  .metric-row {
+    padding: 8px 0;
+  }
+
+  .metric-row__label {
+    font-size: 12px;
+  }
+
+  .metric-row__value {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .exam-grade-management {
+    padding: 8px;
+  }
+
+  .exam-grade-management__title {
+    font-size: 16px;
+  }
+
+  .exam-grade-management__subtitle {
+    font-size: 11px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .select-input {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .tab-navigation {
+    padding: 3px;
+  }
+
+  .tab-navigation__item {
+    padding: 6px 4px;
+    min-width: 60px;
+  }
+
+  .tab-navigation__icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .tab-navigation__label {
+    font-size: 8px;
+  }
+
+  .metric-card,
+  .analytics-card {
+    padding: 10px;
+  }
+
+  .metric-card__value,
+  .analytics-card__value {
+    font-size: 20px;
+  }
+
+  .metric-card__label,
+  .analytics-card__label {
+    font-size: 10px;
+  }
+
+  .content-card {
+    padding: 10px;
+  }
+
+  .exam-result {
+    padding: 10px;
+  }
+
+  .performer-item {
+    padding: 10px;
+  }
+
+  .performer-item__rank {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .performer-item__name {
+    font-size: 12px;
+  }
+
+  .performer-item__value {
+    font-size: 15px;
+  }
+
+  .schedule__title,
+  .grades__title,
+  .reports__title,
+  .analytics__title {
+    font-size: 16px;
+  }
+
+  .status-badge {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .icon-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .grades-table {
+    font-size: 11px;
+    min-width: 600px;
+  }
+
+  .grade-dialog-overlay {
+    padding: 10px;
+  }
+
+  .grade-dialog {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  .grade-dialog__header {
+    padding: 12px;
+  }
+
+  .grade-dialog__title {
+    font-size: 14px;
+  }
+
+  .grade-dialog__subtitle {
+    font-size: 11px;
+  }
+
+  .grade-dialog__close {
+    width: 26px;
+    height: 26px;
+    font-size: 18px;
+  }
+
+  .grade-dialog__body {
+    padding: 12px;
+  }
+
+  .grade-dialog__filters {
+    gap: 10px;
+  }
+
+  .grade-dialog__label {
+    font-size: 11px;
+  }
+
+  .grade-dialog__select {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .grade-dialog__table {
+    border-radius: 6px;
+  }
+
+  .grade-dialog__table-header,
+  .grade-dialog__table-row {
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .grade-dialog__table-header {
+    font-size: 10px;
+  }
+
+  .grade-dialog__student {
+    gap: 1px;
+  }
+
+  .grade-dialog__student-name {
+    font-size: 11px;
+  }
+
+  .grade-dialog__student-id {
+    font-size: 9px;
+  }
+
+  .grade-dialog__input {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .grade-dialog__footer {
+    padding: 10px 12px;
+  }
+
+  .grade-dialog__footer .btn {
+    width: 100%;
+    font-size: 11px;
+    padding: 8px 14px;
+  }
+
+  .grades-section,
+  .sidebar-card,
+  .report-card,
+  .report-generation,
+  .chart-card,
+  .performance-metrics {
+    padding: 10px;
+  }
+
+  .distribution-item__bar {
+    height: 5px;
+  }
+
+  .quick-action {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .quick-action svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .chart-placeholder {
+    height: 160px;
+  }
+}
+
+@media (max-width: 320px) {
+  .exam-grade-management {
+    padding: 8px;
+  }
+
+  .exam-grade-management__header {
+    margin-bottom: 16px;
+  }
+
+  .exam-grade-management__title {
+    font-size: 15px;
+  }
+
+  .exam-grade-management__subtitle {
+    font-size: 10px;
+  }
+
+  .exam-grade-management__actions {
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 7px 12px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .select-input {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .tab-navigation {
+    padding: 2px;
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+
+  .tab-navigation__item {
+    padding: 6px 3px;
+    min-width: 55px;
+    gap: 2px;
+  }
+
+  .tab-navigation__icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .tab-navigation__label {
+    font-size: 8px;
+  }
+
+  .summary-cards,
+  .analytics-cards {
+    gap: 8px;
+  }
+
+  .metric-card,
+  .analytics-card {
+    padding: 10px;
+  }
+
+  .metric-card__header,
+  .analytics-card__header {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .metric-card__icon,
+  .analytics-card__icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .metric-card__label,
+  .analytics-card__label {
+    font-size: 10px;
+  }
+
+  .metric-card__value,
+  .analytics-card__value {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .metric-card__subtitle,
+  .analytics-card__change {
+    font-size: 10px;
+  }
+
+  .dashboard__grid {
+    gap: 12px;
+  }
+
+  .content-card {
+    padding: 10px;
+  }
+
+  .content-card__header {
+    margin-bottom: 12px;
+  }
+
+  .content-card__title {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .content-card__subtitle {
+    font-size: 10px;
+  }
+
+  .exam-result {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .exam-result__subject {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .exam-result__details {
+    font-size: 10px;
+  }
+
+  .exam-result__status {
+    gap: 6px;
+  }
+
+  .status-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+
+  .icon-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+  }
+
+  .icon-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .performers-list {
+    gap: 8px;
+  }
+
+  .performer-item {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .performer-item__rank {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+
+  .performer-item__info {
+    min-width: 0;
+  }
+
+  .performer-item__name {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .performer-item__id {
+    font-size: 10px;
+  }
+
+  .performer-item__value {
+    font-size: 14px;
+  }
+
+  .performer-item__label {
+    font-size: 9px;
+  }
+
+  .schedule,
+  .grades,
+  .reports,
+  .analytics {
+    margin-bottom: 16px;
+  }
+
+  .schedule__title,
+  .grades__title,
+  .reports__title,
+  .analytics__title {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .schedule__subtitle,
+  .grades__subtitle,
+  .reports__subtitle,
+  .analytics__subtitle {
+    font-size: 11px;
+  }
+
+  .schedule-table {
+    font-size: 11px;
+  }
+
+  .schedule-table__header,
+  .schedule-table__row {
+    padding: 12px 14px;
+    gap: 8px;
+    min-width: 750px;
+  }
+
+  .schedule-table__header {
+    font-size: 10px;
+  }
+
+  .subject-name {
+    font-size: 12px;
+  }
+
+  .datetime-info__date {
+    font-size: 11px;
+  }
+
+  .datetime-info__time {
+    font-size: 10px;
+  }
+
+  .action-buttons {
+    gap: 4px;
+  }
+
+  .grades__actions {
+    gap: 6px;
+  }
+
+  .grades__content {
+    gap: 12px;
+  }
+
+  .grades-section {
+    padding: 10px;
+  }
+
+  .grades-section__header {
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+
+  .grades-section__title {
+    font-size: 13px;
+  }
+
+  .search-filter {
+    gap: 6px;
+  }
+
+  .search-input__icon {
+    left: 10px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .search-input__field {
+    padding: 7px 10px 7px 34px;
+    font-size: 11px;
+  }
+
+  .grades-table {
+    min-width: 500px;
+  }
+
+  .grades-table__header,
+  .grades-table__row {
+    padding: 10px;
+    gap: 8px;
+    min-width: 500px;
+  }
+
+  .grades-table__header {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .grades-table__body {
+    gap: 6px;
+  }
+
+  .grades-table__cell {
+    font-size: 10px;
+  }
+
+  .student-info__name {
+    font-size: 10px;
+  }
+
+  .student-info__id {
+    font-size: 9px;
+  }
+
+  .grades-sidebar {
+    gap: 12px;
+  }
+
+  .sidebar-card {
+    padding: 12px;
+  }
+
+  .sidebar-card__title {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .distribution-list {
+    gap: 12px;
+  }
+
+  .distribution-item {
+    gap: 6px;
+  }
+
+  .distribution-item__grade {
+    font-size: 11px;
+  }
+
+  .distribution-item__percentage {
+    font-size: 12px;
+  }
+
+  .distribution-item__bar {
+    height: 5px;
+  }
+
+  .quick-actions {
+    gap: 6px;
+  }
+
+  .quick-action {
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .quick-action svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .grade-dialog-overlay {
+    padding: 8px;
+  }
+
+  .grade-dialog {
+    max-width: 100%;
+  }
+
+  .grade-dialog__header {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .grade-dialog__title {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .grade-dialog__subtitle {
+    font-size: 10px;
+  }
+
+  .grade-dialog__close {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    border-radius: 4px;
+  }
+
+  .grade-dialog__body {
+    padding: 10px;
+  }
+
+  .grade-dialog__filters {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .grade-dialog__field {
+    gap: 4px;
+  }
+
+  .grade-dialog__label {
+    font-size: 10px;
+  }
+
+  .grade-dialog__select {
+    padding: 6px 8px;
+    font-size: 10px;
+    border-radius: 4px;
+  }
+
+  .grade-dialog__table {
+    border-radius: 6px;
+  }
+
+  .grade-dialog__table-header,
+  .grade-dialog__table-row {
+    padding: 8px;
+    gap: 6px;
+    grid-template-columns: 1.2fr 0.7fr 1fr;
+  }
+
+  .grade-dialog__table-header {
+    font-size: 9px;
+  }
+
+  .grade-dialog__student {
+    gap: 1px;
+  }
+
+  .grade-dialog__student-name {
+    font-size: 10px;
+  }
+
+  .grade-dialog__student-id {
+    font-size: 9px;
+  }
+
+  .grade-dialog__input {
+    padding: 5px 6px;
+    font-size: 10px;
+    border-radius: 4px;
+  }
+
+  .grade-dialog__footer {
+    padding: 10px;
+  }
+
+  .grade-dialog__footer .btn {
+    font-size: 10px;
+    padding: 7px 12px;
+  }
+
+  .report-cards {
+    gap: 12px;
+  }
+
+  .report-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .report-card__icon-wrapper {
+    width: 36px;
+    height: 36px;
+  }
+
+  .report-card__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .report-card__title {
+    font-size: 14px;
+  }
+
+  .report-card__description {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .report-generation {
+    padding: 12px;
+  }
+
+  .report-generation__title {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .report-generation__subtitle {
+    font-size: 11px;
+    margin-bottom: 16px;
+  }
+
+  .report-generation__form {
+    gap: 16px;
+  }
+
+  .form-row {
+    gap: 12px;
+  }
+
+  .form-group {
+    gap: 4px;
+  }
+
+  .form-group__label {
+    font-size: 11px;
+  }
+
+  .form-group__select,
+  .form-group__textarea {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .analytics__charts {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .chart-card {
+    padding: 12px;
+  }
+
+  .chart-card__title {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .chart-card__subtitle {
+    font-size: 11px;
+    margin-bottom: 16px;
+  }
+
+  .chart-placeholder {
+    height: 140px;
+    font-size: 11px;
+  }
+
+  .performance-metrics {
+    padding: 12px;
+  }
+
+  .performance-metrics__title {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .performance-metrics__subtitle {
+    font-size: 11px;
+    margin-bottom: 16px;
+  }
+
+  .metrics-grid {
+    gap: 12px;
+  }
+
+  .metric-section {
+    padding: 12px;
+  }
+
+  .metric-section__title {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .metric-row {
+    padding: 7px 0;
+  }
+
+  .metric-row__label {
+    font-size: 11px;
+  }
+
+  .metric-row__value {
+    font-size: 12px;
+  }
+}

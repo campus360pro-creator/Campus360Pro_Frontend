@@ -1,0 +1,783 @@
+// styles for Fee & Documents
+
+.fee-documents {
+  padding: 0;
+  max-width: 100%;
+  margin: 0;
+  background: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+  .stepper {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  &__header {
+    margin-bottom: 30px;
+    
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+      text-align: center;
+    }
+  }
+
+  &__progress {
+    margin-bottom: 30px;
+    
+    &-steps {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e9ecef;
+    }
+  }
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: -50%;
+      width: 100%;
+      height: 2px;
+      background: #dee2e6;
+      z-index: 1;
+    }
+    
+    &--completed {
+      .fee-documents__step-icon {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+      }
+      
+      span {
+        color: #28a745;
+        font-weight: 600;
+      }
+      
+      &:not(:last-child)::after {
+        background: #28a745;
+      }
+    }
+    
+    &--active {
+      .fee-documents__step-icon {
+        background: #dc3545;
+        color: white;
+        border-color: #dc3545;
+      }
+      
+      span {
+        color: #dc3545;
+        font-weight: 600;
+      }
+      
+      &:not(:last-child)::after {
+        background: #dc3545;
+      }
+    }
+    
+    &-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid #dee2e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 8px;
+      z-index: 2;
+      position: relative;
+    }
+    
+    span {
+      font-size: 12px;
+      color: #6c757d;
+      text-align: center;
+      font-weight: 500;
+    }
+  }
+
+  &__card {
+    background: white;
+    border-radius: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+    
+    // Ensure dropdowns render correctly
+    select {
+      position: relative;
+      z-index: 100;
+    }
+    
+    &-header {
+      background: #f8f9fa;
+      padding: 20px 24px;
+      border-bottom: 1px solid #e9ecef;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    &-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    &-icon {
+      font-size: 24px;
+    }
+  }
+
+  &__content {
+    padding: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  &__section {
+    margin-bottom: 32px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    &-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0 0 20px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e9ecef;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    &-icon {
+      font-size: 16px;
+    }
+  }
+
+  &__form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__input {
+    &-group {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    
+    &-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #495057;
+      margin-bottom: 6px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    
+    &-field {
+      padding: 12px 16px;
+      border: 1px solid #ced4da;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      background: white;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      
+      &--error {
+        border-color: #dc3545;
+      }
+      
+      &:focus {
+        outline: none;
+        border-color: #dc3545;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+      }
+      
+      &::placeholder {
+        color: #6c757d;
+      }
+    }
+    
+    &-error {
+      font-size: 12px;
+      color: #dc3545;
+      margin-top: 4px;
+    }
+  }
+
+  &__radio {
+    &-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    
+    &-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    & {
+      width: 16px;
+      height: 16px;
+      accent-color: #dc3545;
+    }
+    
+    &-label {
+      font-size: 14px;
+      color: #495057;
+      cursor: pointer;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+  }
+
+  &__checkbox {
+    &-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      min-width: 0;
+    }
+    
+    & {
+      width: 16px;
+      height: 16px;
+      accent-color: #dc3545;
+      flex-shrink: 0;
+    }
+    
+    &-label {
+      font-size: 14px;
+      color: #495057;
+      cursor: pointer;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      min-width: 0;
+      flex: 1;
+    }
+  }
+
+  &__document {
+    &-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+    
+    &-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    
+    &-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid #e9ecef;
+      border-radius: 10px;
+      background: #f8f9fa;
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  }
+
+  &__upload-btn {
+    padding: 6px 12px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: #5a6268;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 16px;
+      
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+
+  &__btn {
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    min-width: 120px;
+    
+    &--outline {
+      background: transparent;
+      color: #6c757d;
+      border: 1px solid #ced4da;
+      
+      &:hover {
+        background: #f8f9fa;
+        border-color: #adb5bd;
+      }
+    }
+    
+    &--primary {
+      background: #dc3545;
+      color: white;
+      
+      &:hover {
+        background: #c82333;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+      }
+    }
+  }
+
+  // Red asterisks for required fields
+  .fee-documents__input-label {
+    .required-asterisk {
+      color: #dc3545;
+      font-weight: bold;
+    }
+  }
+
+  // File upload section styling
+  .fee-documents__upload-section {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .fee-documents__file-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .fee-documents__file-name {
+    font-size: 12px;
+    color: #495057;
+    max-width: 150px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .fee-documents__remove-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: #c82333;
+    }
+  }
+
+  // Payment card styling
+  .fee-documents__payment-card {
+    margin-top: 24px;
+    padding: 24px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    
+    .fee-documents__input-group {
+      margin-bottom: 20px;
+      width: 100%;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    .fee-documents__checkbox-group {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+  }
+
+  // Discount section styling
+  .fee-documents__discount-section {
+    margin-top: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .fee-documents__discount-title {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #495057;
+  }
+
+  .fee-documents__discount-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  // Total amount display styling
+  .fee-documents__total-section {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 16px;
+  }
+
+  .fee-documents__total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f3f4;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 8px;
+    min-width: 0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &--final {
+      font-weight: 600;
+      font-size: 16px;
+      color: #495057;
+      border-top: 2px solid #dee2e6;
+      margin-top: 8px;
+      padding-top: 12px;
+    }
+  }
+
+  .fee-documents__total-label {
+    color: #6c757d;
+    font-size: 14px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .fee-documents__total-value {
+    color: #495057;
+    font-weight: 500;
+    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &--final {
+      color: #dc3545;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  }
+
+  // Responsive styles for 320px screens
+  @media (max-width: 320px) {
+    padding: 0;
+    gap: 16px;
+    max-width: 100vw;
+    overflow-x: hidden;
+
+    &__card {
+      width: 100%;
+      max-width: 100vw;
+      box-sizing: border-box;
+
+      &-header {
+        padding: 16px 12px;
+      }
+    }
+
+    &__content {
+      padding: 16px 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    &__section {
+      margin-bottom: 24px;
+
+      &-title {
+        font-size: 16px;
+        margin-bottom: 16px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+    }
+
+    &__form-grid {
+      gap: 16px;
+    }
+
+    &__row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    &__input {
+      &-group {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      &-label {
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+
+      &-field {
+        padding: 10px 12px;
+        font-size: 16px; // Prevents zoom on iOS
+      }
+
+      &-error {
+        font-size: 11px;
+      }
+    }
+
+    &__radio {
+      &-group {
+        gap: 10px;
+      }
+
+      &-label {
+        font-size: 13px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+    }
+
+    &__checkbox {
+      &-label {
+        font-size: 13px;
+      }
+    }
+
+    &__document {
+      &-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      &-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+        gap: 10px;
+      }
+    }
+
+    &__upload-btn {
+      padding: 8px 12px;
+      font-size: 11px;
+      width: 100%;
+    }
+
+    // File upload sections
+    .fee-documents__upload-section {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .fee-documents__file-info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .fee-documents__file-name {
+      max-width: 100%;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+      text-overflow: clip;
+    }
+
+    .fee-documents__remove-btn {
+      width: 100%;
+      padding: 6px;
+      font-size: 10px;
+    }
+
+    &__actions {
+      padding: 12px;
+      gap: 12px;
+    }
+
+    // Payment card
+    .fee-documents__payment-card {
+      padding: 16px 12px;
+      margin-top: 16px;
+    }
+
+    // Discount section
+    .fee-documents__discount-section {
+      padding: 16px 12px;
+      margin-top: 16px;
+    }
+
+    .fee-documents__discount-title {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .fee-documents__discount-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    // Total section
+    .fee-documents__total-section {
+      padding: 12px;
+    }
+
+    .fee-documents__total-label {
+      font-size: 12px;
+    }
+
+    .fee-documents__total-value {
+      font-size: 13px;
+
+      &--final {
+        font-size: 16px;
+      }
+    }
+
+    .fee-documents__total-row {
+      &--final {
+        font-size: 14px;
+        padding-top: 10px;
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+.administration-page {
+//   padding: 20px;
+  transform: translateY(-0.9rem);
+  max-width: 1400px;
+  margin: 0 auto;
+
+  &__header {
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  @media (max-width: 768px) {
+    padding: 16px;
+
+    &__title {
+      font-size: 20px;
+    }
+  }
+}
+

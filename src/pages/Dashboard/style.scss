@@ -1,0 +1,222 @@
+.dashboard {
+  // Stretch dashboard more on desktop to reduce side gutters
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  // padding: 20px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; // 👈 changed from flex-start to center
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    &-content {
+      flex: 1;
+      min-width: 250px;
+
+      .dashboard__title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #2d3748;
+        margin: 0 0 4px 0;
+        // margin-bottom: 4px; // 👈 slightly reduced to tighten vertical spacing
+      }
+
+      .dashboard__subtitle {
+        font-size: 16px;
+        color: #718096;
+      }
+    }
+
+    .dashboard__actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center; // 👈 ensures button group centers vertically too
+      min-width: 0; // Allow container to shrink
+      max-width: 100%; // Prevent overflow
+
+      .dashboard__btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        min-width: 0; // Allow button to shrink
+
+        &--primary {
+          background: #ef4444;
+          color: white;
+
+          &:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+          }
+        }
+
+        &--secondary {
+          background: white;
+          color: #4a5568;
+          border: 1px solid #e2e8f0;
+
+          &:hover {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+          }
+        }
+
+        &-icon {
+          font-size: 18px;
+        }
+      }
+    }
+  }
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  &__bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  @media (max-width: 1024px) {
+    &__content,
+    &__bottom {
+      grid-template-columns: 1fr;
+    }
+
+    .events,
+    .overview {
+      height: auto;
+      min-height: 400px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 12px;
+
+    &__header {
+      flex-direction: column;
+
+      &-content {
+        width: 100%;
+      }
+    }
+
+    .dashboard__title {
+      font-size: 24px;
+    }
+
+    .dashboard__subtitle {
+      font-size: 14px;
+    }
+
+    .dashboard__actions {
+      width: 100%;
+
+      .dashboard__btn {
+        flex: 1;
+        justify-content: center;
+        min-width: 0;
+        white-space: normal; // Allow text to wrap
+        padding: 10px 12px; // Reduce horizontal padding
+        font-size: 13px; // Slightly smaller font
+        line-height: 1.3;
+        text-align: center;
+      }
+    }
+
+    &__stats {
+      grid-template-columns: 1fr;
+    }
+
+    .financial__stats {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .activity__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .activity__meta {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+    }
+  }
+
+  // Specific fix for 768px when sidebar is open (reduced available width)
+  @media (min-width: 768px) and (max-width: 1048px) {
+    .dashboard__actions {
+      gap: 8px; // Reduce gap between buttons
+
+      .dashboard__btn {
+        white-space: normal; // Allow text to wrap
+        padding: 10px 12px; // Reduce padding
+        font-size: 12px; // Smaller font for better fit
+        line-height: 1.3;
+        min-width: 0;
+        flex: 1 1 auto; // Allow buttons to shrink
+        word-break: break-word; // Break long words if needed
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .dashboard__actions {
+      flex-direction: column;
+
+      .dashboard__btn {
+        width: 100%;
+      }
+    }
+  }
+
+  @media (max-width: 425px) {
+    max-width: 100vw;
+    overflow-x: hidden;
+
+    &__header-content {
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 375px) {
+    max-width: 100vw;
+    overflow-x: hidden;
+
+    &__header-content {
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 320px) {
+    max-width: 100vw;
+    overflow-x: hidden;
+
+    &__header-content {
+      min-width: 0;
+    }
+  }
+}

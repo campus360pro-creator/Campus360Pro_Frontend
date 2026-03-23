@@ -1,0 +1,208 @@
+.overview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  &--secondary {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 1.5rem 0;
+  }
+}
+
+.revenue-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__label {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  &__value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+
+    &--success {
+      color: #22c55e;
+    }
+  }
+}
+
+.efficiency-item {
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  &__label {
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  &__value {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  &__bar {
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    transition: width 0.3s;
+  }
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__info {
+    flex: 1;
+  }
+
+  &__name {
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.25rem;
+  }
+
+  &__fee {
+    color: #666;
+    font-size: 0.85rem;
+  }
+
+  &__details {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__amount {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: capitalize;
+
+  &--paid {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &--partial {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &--overdue {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+//claude generated reportstab
+// .reports__title {
+//   font-size: 1.5rem;
+//   font-weight: 600;
+//   color: #1a1a1a;
+//   margin: 0 0 1.5rem 0;
+// }
+
+// .reports__grid {
+//   display: grid;
+//   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+//   gap: 1.5rem;
+
+//   @media (max-width: 768px) {
+//     grid-template-columns: 1fr;
+//   }
+// }
+
+// .card {
+//   background: white;
+//   padding: 1.5rem;
+//   border-radius: 12px;
+//   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+//   &--report {
+//     text-align: center;
+//   }
+
+//   &__icon {
+//     width: 64px;
+//     height: 64px;
+//     background: #f0f0f0;
+//     border-radius: 12px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     margin: 0 auto 1rem auto;
+//   }
+
+//   &__subtitle {
+//     font-size: 1rem;
+//     font-weight: 600;
+//     color: #1a1a1a;
+//     margin: 1rem 0 0.5rem 0;
+//   }
+
+//   &__description {
+//     color: #666;
+//     font-size: 0.9rem;
+//     margin-bottom: 1rem;
+//   }
+// }

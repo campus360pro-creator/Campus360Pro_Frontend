@@ -1,0 +1,1416 @@
+.reports {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 100%;
+  }
+}
+
+.report-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  
+  &__header {
+    margin-bottom: 20px;
+    text-align: left !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+  
+  &__title-wrapper {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    
+    > div {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      text-align: left !important;
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  
+  &__icon {
+    width: 20px;
+    height: 20px;
+    color: #374151;
+    flex-shrink: 0 !important;
+    margin-top: 2px;
+    align-self: flex-start !important;
+    order: -1;
+  }
+  
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    text-align: left !important;
+    margin-left: 0 !important;
+    width: 100%;
+  }
+  
+  &__subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    text-align: left !important;
+    margin-left: 0 !important;
+    width: 100%;
+  }
+  
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  &__breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  &__download {
+    width: 100%;
+    padding: 12px 20px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+    
+    &:hover {
+      background: #dc2626;
+    }
+
+    @media (min-width: 769px) {
+      width: auto;
+      margin-left: auto;
+      margin-top: auto;
+      min-width: 200px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    &__header {
+      text-align: left !important;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+    }
+
+    &__title-wrapper {
+      justify-content: flex-start !important;
+      align-items: flex-start !important;
+      text-align: left !important;
+      width: 100%;
+    }
+
+    &__icon {
+      align-self: flex-start !important;
+      margin-top: 2px;
+    }
+
+    &__title {
+      text-align: left !important;
+      margin-left: 0;
+    }
+
+    &__subtitle {
+      text-align: left !important;
+      margin-left: 0;
+    }
+  }
+}
+
+.stat-box {
+  background: #f9fafb;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  
+  &__value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+  
+  &__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+  }
+}
+
+.breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  &__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+  }
+  
+  &__percentage {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  
+  &__bar {
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  &__fill {
+    height: 100%;
+    background: #ef4444;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+}
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  
+  &--critical {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+  }
+  
+  &--warning {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+  }
+  
+  &--info {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+  }
+  
+  &__indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  
+  .alert-item--critical &__indicator {
+    background: #dc2626;
+  }
+  
+  .alert-item--warning &__indicator {
+    background: #f59e0b;
+  }
+  
+  .alert-item--info &__indicator {
+    background: #3b82f6;
+  }
+  
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+  
+  &__reason {
+    font-size: 12px;
+    color: #6b7280;
+  }
+  
+  &__badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    
+    &--critical {
+      background: #dc2626;
+      color: white;
+    }
+    
+    &--warning {
+      background: #f59e0b;
+      color: white;
+    }
+    
+    &--info {
+      background: #3b82f6;
+      color: white;
+    }
+  }
+}
+// Responsive styles
+@media (max-width: 768px) {
+  .attendance-management {
+    padding: 16px;
+    
+    &__header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    &__title {
+      font-size: 24px;
+    }
+    
+    &__actions {
+      width: 100%;
+      
+      .btn {
+        flex: 1;
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+    }
+  }
+  
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .metric-card {
+    padding: 14px;
+    
+    &__value {
+      font-size: 26px;
+    }
+    
+    &__header {
+      gap: 8px;
+    }
+    
+    &__icon-large {
+      width: 18px;
+      height: 18px;
+    }
+    
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__subtitle {
+      font-size: 12px;
+    }
+    
+    &__change {
+      font-size: 11px;
+    }
+  }
+  
+  .tab-navigation {
+    padding: 4px;
+    
+    &__item {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+  }
+  
+  .attendance-section {
+    padding: 16px;
+    
+    &__title {
+      font-size: 16px;
+    }
+    
+    &__icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  .attendance-filters {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .attendance-summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  
+  .summary-stat {
+    &__value {
+      font-size: 24px;
+    }
+  }
+  
+  .student-card {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+    
+    &__info {
+      width: 100%;
+    }
+    
+    &__attendance {
+      width: 100%;
+    }
+    
+    &__actions {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  .attendance-badge {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .reports__grid,
+  .analytics__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .report-card,
+  .analytics-card {
+    padding: 16px;
+  }
+
+  .report-card {
+    &__stats {
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    &__breakdown {
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    &__download {
+      width: 100%;
+      font-size: 13px;
+    }
+  }
+  
+  .calendar-card {
+    padding: 16px;
+  }
+  
+  .calendar-grid {
+    &__day-label {
+      font-size: 11px;
+      padding: 6px 4px;
+    }
+    
+    &__body {
+      gap: 6px;
+    }
+  }
+  
+  .calendar-cell {
+    font-size: 12px;
+  }
+  
+  .trend-item {
+    grid-template-columns: 70px 1fr 45px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance-management {
+    padding: 12px;
+    
+    &__title {
+      font-size: 20px;
+    }
+    
+    &__subtitle {
+      font-size: 13px;
+    }
+    
+    &__actions {
+      flex-direction: column;
+      gap: 8px;
+      
+      .btn {
+        width: 100%;
+        font-size: 13px;
+        padding: 10px 16px;
+        justify-content: center;
+      }
+    }
+  }
+  
+  .summary-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .metric-card {
+    padding: 14px;
+    
+    &__value {
+      font-size: 24px;
+    }
+    
+    &__header {
+      gap: 8px;
+    }
+    
+    &__icon-large {
+      width: 16px;
+      height: 16px;
+    }
+    
+    &__label {
+      font-size: 12px;
+    }
+  }
+  
+  .tab-navigation {
+    padding: 4px;
+    
+    &__item {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+  }
+  
+  .attendance-section,
+  .report-card,
+  .calendar-card,
+  .analytics-card {
+    padding: 14px;
+  }
+  
+  .attendance-section {
+    &__title {
+      font-size: 15px;
+    }
+    
+    &__subtitle {
+      font-size: 12px;
+    }
+  }
+  
+  .filter-group {
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__select,
+    &__input {
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+  }
+  
+  .search-input__field {
+    padding: 9px 2px;
+    font-size: 13px;
+  }
+  
+  .attendance-summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 14px;
+  }
+  
+  .summary-stat {
+    &__value {
+      font-size: 22px;
+    }
+    
+    &__label {
+      font-size: 11px;
+    }
+  }
+  
+  .student-card {
+    padding: 12px;
+    
+    &__avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 12px;
+    }
+    
+    &__name {
+      font-size: 13px;
+    }
+    
+    &__roll {
+      font-size: 11px;
+    }
+    
+    &__actions {
+      gap: 6px;
+    }
+  }
+  
+  .attendance-badge {
+    &__text {
+      font-size: 11px;
+    }
+  }
+  
+  .action-btn {
+    width: 32px;
+    height: 32px;
+    
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  
+  .report-card {
+    &__title {
+      font-size: 15px;
+    }
+    
+    &__subtitle {
+      font-size: 12px;
+    }
+    
+    &__icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    &__stats {
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    &__breakdown {
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    &__download {
+      width: 100%;
+    }
+  }
+  
+  .stat-box {
+    padding: 14px;
+    
+    &__value {
+      font-size: 24px;
+    }
+    
+    &__label {
+      font-size: 11px;
+    }
+  }
+  
+  .breakdown-item {
+    &__label {
+      font-size: 12px;
+    }
+    
+    &__percentage {
+      font-size: 13px;
+    }
+  }
+  
+  .alert-item {
+    padding: 12px;
+    flex-wrap: wrap;
+    
+    &__content {
+      flex: 1;
+      min-width: 120px;
+    }
+    
+    &__name {
+      font-size: 13px;
+    }
+    
+    &__reason {
+      font-size: 11px;
+    }
+    
+    &__badge {
+      font-size: 10px;
+      padding: 3px 8px;
+    }
+  }
+  
+  .calendar-grid {
+    &__day-label {
+      font-size: 10px;
+      padding: 4px 2px;
+    }
+    
+    &__body {
+      gap: 4px;
+    }
+  }
+  
+  .calendar-cell {
+    font-size: 11px;
+  }
+  
+  .calendar-legend {
+    gap: 12px;
+    
+    .legend-item__label {
+      font-size: 11px;
+    }
+  }
+  
+  .analytics-card {
+    &__title {
+      font-size: 15px;
+    }
+    
+    &__subtitle {
+      font-size: 12px;
+    }
+  }
+  
+  .trend-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    
+    &__date {
+      font-size: 12px;
+    }
+    
+    &__bar {
+      height: 28px;
+    }
+    
+    &__percentage {
+      text-align: left;
+      font-size: 13px;
+    }
+  }
+  
+  .correlation-item {
+    padding: 16px;
+    
+    &__header {
+      font-size: 11px;
+    }
+    
+    &__value {
+      font-size: 28px;
+    }
+    
+    &__label {
+      font-size: 11px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .attendance-management {
+    padding: 10px;
+    
+    &__title {
+      font-size: 18px;
+    }
+    
+    &__subtitle {
+      font-size: 12px;
+    }
+  }
+  
+  .btn {
+    font-size: 12px;
+    padding: 9px 14px;
+  }
+  
+  .metric-card {
+    padding: 12px;
+    
+    &__value {
+      font-size: 22px;
+    }
+    
+    &__label {
+      font-size: 11px;
+    }
+    
+    &__subtitle {
+      font-size: 11px;
+    }
+    
+    &__change {
+      font-size: 10px;
+    }
+  }
+  
+  .tab-navigation {
+    padding: 3px;
+    
+    &__item {
+      padding: 7px 8px;
+      font-size: 11px;
+    }
+  }
+  
+  .attendance-section,
+  .report-card,
+  .calendar-card,
+  .analytics-card {
+    padding: 12px;
+  }
+  
+  .attendance-section {
+    &__title {
+      font-size: 14px;
+    }
+    
+    &__subtitle {
+      font-size: 11px;
+    }
+    
+    &__icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+  
+  .filter-group {
+    &__label {
+      font-size: 11px;
+    }
+    
+    &__select,
+    &__input {
+      padding: 8px 9px;
+      font-size: 12px;
+    }
+  }
+  
+  .search-input__field {
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+  
+  .attendance-summary {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+    gap: 8px;
+  }
+  
+  .summary-stat {
+    &__value {
+      font-size: 20px;
+    }
+    
+    &__label {
+      font-size: 10px;
+    }
+  }
+  
+  .student-card {
+    padding: 10px;
+    gap: 10px;
+    
+    &__avatar {
+      width: 36px;
+      height: 36px;
+      font-size: 11px;
+    }
+    
+    &__name {
+      font-size: 12px;
+    }
+    
+    &__roll {
+      font-size: 10px;
+    }
+  }
+  
+  .attendance-badge {
+    &__text {
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+    
+    &__bar {
+      height: 5px;
+    }
+  }
+  
+  .action-btn {
+    width: 30px;
+    height: 30px;
+    
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+  
+  .report-card {
+    &__title {
+      font-size: 14px;
+    }
+    
+    &__subtitle {
+      font-size: 11px;
+    }
+
+    &__stats {
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    &__breakdown {
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    
+    &__download {
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+  }
+  
+  .stat-box {
+    padding: 12px;
+    
+    &__value {
+      font-size: 22px;
+    }
+    
+    &__label {
+      font-size: 10px;
+    }
+  }
+  
+  .breakdown-item {
+    &__label {
+      font-size: 11px;
+    }
+    
+    &__percentage {
+      font-size: 12px;
+    }
+  }
+  
+  .alert-item {
+    padding: 10px;
+    
+    &__name {
+      font-size: 12px;
+    }
+    
+    &__reason {
+      font-size: 10px;
+    }
+  }
+  
+  .calendar-grid {
+    &__day-label {
+      font-size: 9px;
+      padding: 3px 1px;
+    }
+    
+    &__body {
+      gap: 3px;
+    }
+  }
+  
+  .calendar-cell {
+    font-size: 10px;
+  }
+  
+  .calendar-legend {
+    gap: 10px;
+    
+    .legend-item {
+      gap: 6px;
+    }
+    
+    .legend-item__color {
+      width: 14px;
+      height: 14px;
+    }
+    
+    .legend-item__label {
+      font-size: 10px;
+    }
+  }
+  
+  .trend-item {
+    &__date {
+      font-size: 11px;
+    }
+    
+    &__bar {
+      height: 24px;
+    }
+    
+    &__percentage {
+      font-size: 12px;
+    }
+  }
+  
+  .correlation-item {
+    padding: 14px;
+    
+    &__header {
+      font-size: 10px;
+    }
+    
+    &__value {
+      font-size: 26px;
+    }
+    
+    &__label {
+      font-size: 10px;
+    }
+  }
+}
+
+@media (max-width: 320px) {
+  .attendance-management {
+    padding: 8px;
+    
+    &__title {
+      font-size: 16px;
+    }
+    
+    &__subtitle {
+      font-size: 11px;
+    }
+    
+    &__actions {
+      gap: 6px;
+      
+      .btn {
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+    }
+  }
+  
+  .metric-card {
+    padding: 10px;
+    
+    &__header {
+      gap: 6px;
+    }
+    
+    &__icon-large {
+      width: 14px;
+      height: 14px;
+    }
+    
+    &__value {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    
+    &__label {
+      font-size: 10px;
+    }
+    
+    &__subtitle {
+      font-size: 10px;
+    }
+    
+    &__change {
+      font-size: 9px;
+      padding: 2px 6px;
+    }
+  }
+  
+  .tab-navigation {
+    padding: 3px;
+    gap: 2px;
+    
+    &__item {
+      padding: 6px 6px;
+      font-size: 10px;
+    }
+  }
+  
+  .attendance-section,
+  .report-card,
+  .calendar-card,
+  .analytics-card {
+    padding: 10px;
+  }
+  
+  .attendance-section {
+    &__header {
+      margin-bottom: 16px;
+    }
+    
+    &__title-wrapper {
+      gap: 8px;
+    }
+    
+    &__title {
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    
+    &__subtitle {
+      font-size: 10px;
+    }
+    
+    &__icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  
+  .attendance-filters {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  
+  .filter-group {
+    gap: 4px;
+    
+    &__label {
+      font-size: 10px;
+    }
+    
+    &__select,
+    &__input {
+      padding: 7px 8px;
+      font-size: 11px;
+    }
+  }
+  
+  .search-input__field {
+    padding: 7px 2px;
+    font-size: 11px;
+    
+    &::placeholder {
+      font-size: 11px;
+    }
+  }
+  
+  .attendance-summary {
+    padding: 10px;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  
+  .summary-stat {
+    &__value {
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+    
+    &__label {
+      font-size: 9px;
+    }
+  }
+  
+  .student-list {
+    gap: 8px;
+  }
+  
+  .student-card {
+    padding: 8px;
+    gap: 8px;
+    
+    &__info {
+      gap: 8px;
+    }
+    
+    &__avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 10px;
+      border-radius: 6px;
+    }
+    
+    &__name {
+      font-size: 11px;
+      margin-bottom: 1px;
+    }
+    
+    &__roll {
+      font-size: 9px;
+    }
+    
+    &__actions {
+      gap: 4px;
+    }
+  }
+  
+  .attendance-badge {
+    &__text {
+      font-size: 9px;
+      margin-bottom: 4px;
+    }
+    
+    &__bar {
+      height: 4px;
+    }
+  }
+  
+  .action-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    
+    svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+  
+  .report-card,
+  .analytics-card {
+    &__header {
+      margin-bottom: 16px;
+    }
+    
+    &__title-wrapper {
+      gap: 8px;
+    }
+    
+    &__icon {
+      width: 16px;
+      height: 16px;
+    }
+    
+    &__title {
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    
+    &__subtitle {
+      font-size: 10px;
+    }
+  }
+  
+  .report-card {
+    &__stats {
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    
+    &__breakdown {
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    &__download {
+      width: 100%;
+      padding: 9px 14px;
+      font-size: 11px;
+      gap: 6px;
+      
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+  
+  .stat-box {
+    padding: 10px;
+    
+    &__value {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    
+    &__label {
+      font-size: 9px;
+    }
+  }
+  
+  .breakdown-item {
+    gap: 6px;
+    
+    &__label {
+      font-size: 10px;
+    }
+    
+    &__percentage {
+      font-size: 11px;
+    }
+    
+    &__bar {
+      height: 6px;
+    }
+  }
+  
+  .alerts-list {
+    gap: 8px;
+  }
+  
+  .alert-item {
+    padding: 8px;
+    gap: 8px;
+    
+    &__indicator {
+      width: 6px;
+      height: 6px;
+    }
+    
+    &__name {
+      font-size: 11px;
+      margin-bottom: 1px;
+    }
+    
+    &__reason {
+      font-size: 9px;
+    }
+    
+    &__badge {
+      font-size: 9px;
+      padding: 2px 6px;
+    }
+  }
+  
+  .calendar-card {
+    &__header {
+      margin-bottom: 16px;
+    }
+  }
+  
+  .calendar-grid {
+    margin-bottom: 16px;
+    
+    &__header {
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    
+    &__day-label {
+      font-size: 8px;
+      padding: 2px 1px;
+    }
+    
+    &__body {
+      gap: 2px;
+    }
+  }
+  
+  .calendar-cell {
+    font-size: 9px;
+    border-width: 1px;
+  }
+  
+  .calendar-legend {
+    gap: 8px;
+    padding-top: 12px;
+    
+    .legend-item {
+      gap: 4px;
+    }
+    
+    .legend-item__color {
+      width: 12px;
+      height: 12px;
+    }
+    
+    .legend-item__label {
+      font-size: 9px;
+    }
+  }
+  
+  .trends-list {
+    gap: 12px;
+  }
+  
+  .trend-item {
+    gap: 6px;
+    
+    &__date {
+      font-size: 10px;
+    }
+    
+    &__bar {
+      height: 20px;
+    }
+    
+    &__percentage {
+      font-size: 11px;
+    }
+  }
+  
+  .correlation-list {
+    gap: 12px;
+  }
+  
+  .correlation-item {
+    padding: 12px;
+    
+    &__header {
+      font-size: 9px;
+      margin-bottom: 6px;
+    }
+    
+    &__value {
+      font-size: 24px;
+      margin-bottom: 2px;
+    }
+    
+    &__label {
+      font-size: 9px;
+    }
+  }
+}

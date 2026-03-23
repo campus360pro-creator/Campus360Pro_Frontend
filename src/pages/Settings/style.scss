@@ -1,0 +1,128 @@
+.settings-page {
+    background-color: #f8fafc; // Slate 50
+    min-height: 100vh;
+    padding: 32px;
+    font-family: 'Inter', sans-serif;
+
+    // Mobile adjustments for sticky header
+    @media (max-width: 768px) {
+        padding: 0;
+
+        // Create a sticky container context if needed, or stick elements individually
+    }
+}
+
+.settings-layout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.settings-header {
+    text-align: left;
+    margin-bottom: 24px;
+
+    // Sticky on mobile
+    @media (max-width: 768px) {
+        position: sticky;
+        top: 0;
+        z-index: 20; // Higher than content
+        background-color: #f8fafc; // Match page bg to cover content scrolling under
+        padding: 20px 20px 10px 20px;
+        margin-bottom: 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    &__title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0f172a; // Slate 900
+        margin: 0;
+    }
+
+    &__subtitle {
+        font-size: 16px;
+        color: #64748b; // Slate 500
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+}
+
+.settings-tabs-wrapper {
+    background: transparent; // Screenshot shows tabs floating or on page bg? 
+    // User said: "Below that: the tab bar ...". 
+    // User then said: ".settings-tabs-wrapper { background: white ... }"
+    // I will follow the explicit CSS instruction from the user.
+    background: transparent; // Actually, looking at the screenshot (pill tabs), usually the wrapper isn't white, but the user requested:
+    // ".settings-tabs-wrapper { background: white; border-radius: 1.5rem; padding: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem; }"
+    // Wait, if I make the wrapper white, the pills sits inside a white box. 
+    // The screenshot description says "The entire top section should be on a light gray... with the content (form) in a white card below."
+    // And "tab bar with icons... School... highlighted".
+    // The instruction point 6 explicitly asks for .settings-tabs-wrapper to be white. I will follow that.
+
+    // Re-reading: "Below that: the tab bar... The "School" tab should be highlighted... The entire top section should be on a light gray... with the content (form) in a white card below."
+    // BUT point 6 says: ".settings-tabs-wrapper { background: white... }"
+    // I will follow the explicit CSS in point 6 even if it conflicts slightly with my interpretation of "entire top section... light gray". 
+    // It effectively makes a navigation bar.
+
+    background: #ffffff;
+    border-radius: 24px; // 1.5rem
+    padding: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 32px;
+    width: fit-content; // Don't stretch full width if not needed? Or maybe full width? Tabs usually full width or inline.
+    // The user didn't specify width. I'll let it be fit-content or block. TabBar is flex.
+    display: inline-block; // Matches the wrapper around pills usually.
+
+    // Sticky on mobile
+    @media (max-width: 768px) {
+        position: sticky;
+        top: 85px; // Height of header approximately
+        z-index: 19;
+        background: #ffffff;
+        margin: 0;
+        border-radius: 0;
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 12px 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); // Subtle shadow for tab bar
+        white-space: nowrap;
+
+        // Hide scrollbar
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+}
+
+.settings-content {
+    // max-width and margin are now handled by parent container
+    width: 100%;
+
+    @media (max-width: 768px) {
+        padding: 20px;
+        // Sticky header overlaps content if not padded? No, sticky takes space in flow until it sticks.
+    }
+}
+
+.settings-card {
+    background: #ffffff;
+    border-radius: 16px; // 1rem
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+// Ensure the School component's internal styles play nice
+.school-settings {
+    background: transparent !important; // Override the white bg from previous step since card has it
+    padding: 0 !important; // Remove padding since card has it
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.placeholder-content {
+    text-align: center;
+    color: #94a3b8;
+    padding: 40px;
+}

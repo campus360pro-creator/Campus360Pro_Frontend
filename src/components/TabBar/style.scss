@@ -1,0 +1,82 @@
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  background: white;
+//   padding: 1rem;
+  border-radius: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &__item {
+    flex: 1;
+    min-width: fit-content;
+    padding: 0.75rem 0.5rem;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      background: #f9f9f9;
+    }
+
+    &--active {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+  }
+
+  // Tablet - 3 items per row
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem;
+
+    &__item {
+      flex: 1 1 calc(33.333% - 0.5rem);
+      min-width: 80px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  // Mobile - 2 items per row
+  @media (max-width: 480px) {
+    &__item {
+      flex: 1 1 calc(50% - 0.5rem);
+      padding: 0.5rem 0.5rem;
+      font-size: 0.8rem;
+    }
+  }
+}
+// .fee-tabs {
+//   display: flex;
+//   justify-content: center;
+//   gap: 1rem;
+
+//   &__tab {
+//     background: #fff;
+//     border: 1px solid #e5e7eb;
+//     border-radius: 9999px;
+//     padding: 0.5rem 1rem;
+//     font-weight: 600;
+//     color: #374151;
+//     cursor: pointer;
+
+//     &--active {
+//       background: rgba(239, 68, 68, 0.12);
+//       border-color: rgba(239, 68, 68, 0.25);
+//       color: #ef4444;
+//     }
+//   }
+// }

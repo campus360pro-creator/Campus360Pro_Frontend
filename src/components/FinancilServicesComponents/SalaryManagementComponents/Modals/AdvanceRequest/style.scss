@@ -1,0 +1,198 @@
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1300;
+    padding: 20px;
+  }
+  
+  .modal__content {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  
+  .modal__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #f5f5f7;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  
+  .modal__close:hover {
+    background: #e5e5e5;
+  }
+  
+  .modal__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 6px;
+  }
+  
+  .modal__subtitle {
+    font-size: 14px;
+    color: #86868b;
+    margin-bottom: 24px;
+  }
+  
+  .modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .modal__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  
+  .modal__field {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .modal__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+  }
+  
+  .modal__input {
+    padding: 12px 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  
+  .modal__input:focus {
+    outline: none;
+    border-color: #ef4444;
+  }
+  
+  .modal__input--error {
+    border-color: #ef4444;
+  }
+  
+  .modal__select {
+    padding: 12px 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .modal__select:focus {
+    outline: none;
+    border-color: #ef4444;
+  }
+  
+  .modal__textarea {
+    padding: 12px 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.2s;
+  }
+  
+  .modal__textarea:focus {
+    outline: none;
+    border-color: #ef4444;
+  }
+  
+  .modal__submit {
+    padding: 12px 24px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  
+  .modal__submit:hover {
+    background: #dc2626;
+  }
+  
+  @media (max-width: 768px) {
+    .modal {
+      padding: 16px;
+    }
+  
+    .modal__content {
+      padding: 24px 20px;
+    }
+  
+    .modal__row {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .modal__content {
+      padding: 20px 16px;
+    }
+  
+    .modal__title {
+      font-size: 20px;
+    }
+  
+    .modal__subtitle {
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+  
+    .modal__form {
+      gap: 16px;
+    }
+  
+    .modal__label {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+  
+    .modal__input,
+    .modal__select,
+    .modal__textarea {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+  
+    .modal__submit {
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+  }
+  
+  // ... additional responsive styles for smaller screens

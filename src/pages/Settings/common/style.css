@@ -1,0 +1,47 @@
+.tab-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0;
+    padding: 0;
+}
+
+.tab-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 9999px;
+    /* Pill shape */
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.tab-item:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.tab-item.active {
+    background-color: #fee2e2;
+    /* Light red background */
+    color: #ef4444;
+    /* Red text */
+    font-weight: 600;
+}
+
+.tab-item.active .tab-icon {
+    color: #ef4444;
+}
+
+.tab-icon {
+    display: block;
+}

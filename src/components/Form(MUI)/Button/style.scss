@@ -1,0 +1,209 @@
+.custom-button {
+  text-transform: none !important;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: 0;
+
+  // Variant: filled
+  &--filled {
+    &.custom-button--primary {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+      border: 1px solid #dc2626 !important;
+
+      &:hover {
+        background-color: #b91c1c !important;
+        border-color: #b91c1c !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+      }
+
+      &:disabled {
+        background-color: #d1d5db !important;
+        color: #9ca3af !important;
+        border-color: #d1d5db !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+    }
+
+    &.custom-button--secondary {
+      background-color: #ffffff !important;
+      color: #374151 !important;
+      border: 1px solid #d1d5db !important;
+
+      &:hover {
+        background-color: #f9fafb !important;
+        border-color: #9ca3af !important;
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        background-color: #f3f4f6 !important;
+        color: #9ca3af !important;
+        border-color: #e5e7eb !important;
+      }
+    }
+  }
+
+  // Variant: outlined
+  &--outlined {
+    background-color: transparent !important;
+
+    &.custom-button--primary {
+      color: #374151 !important;
+      border: 1px solid #dc2626 !important;
+
+      &:hover {
+        background-color: rgba(220, 38, 38, 0.08) !important;
+        border-color: #b91c1c !important;
+      }
+
+      &:disabled {
+        color: #9ca3af !important;
+        border-color: #e5e7eb !important;
+      }
+    }
+
+    &.custom-button--secondary {
+      color: #374151 !important;
+      border: 1px solid #d1d5db !important;
+
+      &:hover {
+        background-color: #f9fafb !important;
+        border-color: #9ca3af !important;
+      }
+
+      &:disabled {
+        color: #9ca3af !important;
+        border-color: #e5e7eb !important;
+      }
+    }
+  }
+
+  // Variant: text
+  &--text {
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+
+    &.custom-button--primary {
+      color: #dc2626 !important;
+
+      &:hover {
+        background-color: rgba(220, 38, 38, 0.08) !important;
+      }
+
+      &:disabled {
+        color: #9ca3af !important;
+      }
+    }
+
+    &.custom-button--secondary {
+      color: #374151 !important;
+
+      &:hover {
+        background-color: #f9fafb !important;
+      }
+
+      &:disabled {
+        color: #9ca3af !important;
+      }
+    }
+  }
+
+  // Shape variations
+  &--square {
+    border-radius: 8px;
+  }
+
+  &--rounded {
+    border-radius: 12px;
+  }
+
+  &--pill {
+    border-radius: 999px;
+  }
+
+  // Size variations
+  &--small {
+    padding: 4px 14px !important;
+    font-size: 13px !important;
+    min-height: 28px;
+  }
+
+  &--medium {
+    padding: 4px 18px !important;
+    font-size: 14px !important;
+    min-height: 32px;
+  }
+
+  &--large {
+    padding: 6px 24px !important;
+    font-size: 14px !important;
+    min-height: 36px;
+  }
+
+  &--full {
+    width: 100% !important;
+  }
+
+  // Weight variations
+  &--weight-normal {
+    font-weight: 400 !important;
+  }
+
+  &--weight-medium {
+    font-weight: 500 !important;
+  }
+
+  &--weight-semibold {
+    font-weight: 600 !important;
+  }
+
+  &--weight-bold {
+    font-weight: 700 !important;
+  }
+
+  // Icon spacing
+  .MuiButton-startIcon {
+    margin-right: 8px;
+    margin-left: 0;
+  }
+
+  .MuiButton-endIcon {
+    margin-left: 8px;
+    margin-right: 0;
+  }
+
+  // Loading state
+  .MuiCircularProgress-root {
+    margin-right: 8px;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 640px) {
+  .custom-button {
+    &--small,
+    &--medium,
+    &--large {
+      padding: 6px 16px !important;
+      font-size: 14px !important;
+    }
+
+    &--full {
+      width: 100% !important;
+    }
+  }
+}
+

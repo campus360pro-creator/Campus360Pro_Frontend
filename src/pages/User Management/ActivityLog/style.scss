@@ -1,0 +1,108 @@
+// Activity Log Styles
+$white: #ffffff;
+$border-color: #e5e7eb;
+$text-dark: #111827;
+$text-secondary: #6b7280;
+$bg-hover: #f9fafb;
+$badge-gray-bg: #f3f4f6;
+$badge-gray-text: #4b5563;
+
+.activity-log-card {
+    background: $white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid $border-color;
+    padding: 24px;
+    margin-top: 24px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.activity-log-header {
+    margin-bottom: 24px;
+
+    .activity-log-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: $text-dark;
+        margin: 0 0 4px 0;
+    }
+
+    .activity-log-subtitle {
+        font-size: 14px;
+        color: $text-secondary;
+        margin: 0;
+    }
+}
+
+.activity-table-container {
+    overflow-x: auto;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+}
+
+.activity-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+    background: $white;
+
+    th {
+        padding: 0 24px;
+        height: 48px;
+        text-align: left;
+        background-color: $bg-hover;
+        color: $text-secondary;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid $border-color;
+    }
+
+    td {
+        padding: 0 24px;
+        height: 64px; // Fixed height strictly enforced
+        border-bottom: 1px solid $border-color;
+        color: $text-dark;
+        font-size: 14px;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    // No hover effect requested for this specific table to look static/compact
+
+    .font-medium {
+        font-weight: 500;
+    }
+
+    .text-muted {
+        color: $text-secondary;
+    }
+
+    .action-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 500;
+        background-color: $badge-gray-bg;
+        color: $badge-gray-text;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,19 @@
+// Fix for mobile spacing gap
+@media (max-width: 425px) {
+    .portal-layout__main {
+      padding-top: calc(1rem + 64px) !important;
+    }
+  }
+  
+  @media (min-width: 420px) and (max-width: 767px) {
+    .portal-layout__main {
+      padding-top: calc(1.5rem + 64px) !important;
+    }
+  }
+  
+  // Ensure desktop spacing remains unchanged
+  @media (min-width: 768px) {
+    .portal-layout__main {
+      padding-top: calc(1rem + 64px) !important;
+    }
+  } 

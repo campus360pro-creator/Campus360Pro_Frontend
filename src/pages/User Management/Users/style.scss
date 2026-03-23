@@ -1,0 +1,641 @@
+// Variables
+$primary-color: #2563eb;
+$danger-color: #ef4444;
+$success-color: #22c55e;
+$text-dark: #111827;
+$text-secondary: #6b7280;
+$border-color: #e5e7eb;
+$bg-hover: #f9fafb;
+$white: #ffffff;
+
+// Badge Colors
+$badge-red-bg: #fef2f2;
+$badge-red-text: #dc2626;
+$badge-green-bg: #ecfdf5;
+$badge-green-text: #059669;
+$badge-blue-bg: #eff6ff;
+$badge-blue-text: #2563eb;
+$badge-gray-bg: #f3f4f6;
+$badge-gray-text: #4b5563;
+$badge-orange-bg: #fff7ed;
+$badge-orange-text: #ea580c;
+
+.users-page {
+    padding: 24px;
+    background: #fff;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    &__title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    &__page-title {
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: $text-dark;
+            margin: 0 0 4px 0;
+        }
+
+        p {
+            font-size: 14px;
+            color: $text-secondary;
+            margin: 0;
+        }
+    }
+
+    // Tabs
+    &__tabs {
+        display: flex;
+        gap: 8px;
+        background: $badge-gray-bg;
+        padding: 4px;
+        border-radius: 8px;
+    }
+
+    .tab-btn {
+        padding: 6px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        color: $text-secondary;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &:hover {
+            color: $text-dark;
+        }
+
+        &--active {
+            background: $white;
+            color: $text-dark;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    &__controls-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    &__search-container {
+        position: relative;
+        flex: 1;
+        max-width: 320px;
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $text-secondary;
+            width: 18px;
+            height: 18px;
+        }
+
+        .users-page__search-input {
+            width: 100%;
+            padding: 10px 10px 10px 36px;
+            border: 1px solid $border-color;
+            border-radius: 8px;
+            font-size: 14px;
+            color: $text-dark;
+            outline: none;
+            transition: border-color 0.2s;
+
+            &:focus {
+                border-color: $primary-color;
+                box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+            }
+        }
+    }
+
+    &__filters {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+
+        .dropdown {
+            padding: 8px 12px;
+            border: 1px solid $border-color;
+            border-radius: 8px;
+            font-size: 14px;
+            color: $text-dark;
+            background-color: $white;
+            cursor: pointer;
+            outline: none;
+
+            &:focus {
+                border-color: $primary-color;
+            }
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    // Buttons
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+
+        &--primary {
+            background-color: $primary-color;
+            color: $white;
+
+            &:hover {
+                background-color: darken($primary-color, 5%);
+            }
+
+            &.btn--danger {
+                background-color: $danger-color;
+
+                &:hover {
+                    background-color: darken($danger-color, 5%);
+                }
+            }
+        }
+
+        &--secondary {
+            background-color: $white;
+            border-color: $border-color;
+            color: $text-dark;
+
+            &:hover {
+                background-color: $bg-hover;
+                border-color: darken($border-color, 5%);
+            }
+        }
+    }
+
+    .btn-icon {
+        background: transparent;
+        border: none;
+        padding: 8px;
+        border-radius: 50%;
+        color: $text-secondary;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s;
+
+        &:hover,
+        &--active {
+            background-color: $bg-hover;
+            color: $text-dark;
+        }
+    }
+
+    // Table Styles - FIXED ROW HEIGHT
+    &__table-container {
+        border: 1px solid $border-color;
+        border-radius: 12px;
+        overflow: hidden; // Ensures rounded corners clip content
+        overflow-x: auto;
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+        background: $white;
+
+        th {
+            padding: 0 24px;
+            height: 48px;
+            text-align: left;
+            background-color: $bg-hover;
+            color: $text-secondary;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid $border-color;
+        }
+
+        td {
+            padding: 0 24px;
+            height: 64px; // FIXED HEIGHT
+            border-bottom: 1px solid $border-color;
+            color: $text-dark;
+            font-size: 14px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: rgba(249, 250, 251, 0.5);
+        }
+
+        .checkbox-col {
+            width: 48px;
+            padding-right: 0;
+            text-align: center;
+        }
+
+        // User Info Column
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: $badge-gray-bg;
+            color: $text-dark;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+
+            .user-name {
+                font-weight: 500;
+                color: $text-dark;
+                line-height: 1.2;
+            }
+
+            .user-email {
+                font-size: 12px;
+                color: $text-secondary;
+                margin-top: 2px;
+            }
+        }
+    }
+
+    // Badges
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1;
+
+        &--green {
+            background: $badge-green-bg;
+            color: $badge-green-text;
+        }
+
+        &--red {
+            background: $badge-red-bg;
+            color: $badge-red-text;
+        }
+
+        &--blue {
+            background: $badge-blue-bg;
+            color: $badge-blue-text;
+        }
+
+        &--gray {
+            background: $badge-gray-bg;
+            color: $badge-gray-text;
+        }
+
+        &--orange {
+            background: $badge-orange-bg;
+            color: $badge-orange-text;
+        }
+    }
+
+    // Bulk Actions (Dropdown)
+    .bulk-actions-container {
+        position: relative;
+    }
+
+    .btn-bulk {
+        @extend .btn;
+        @extend .btn--secondary;
+        background-color: $badge-gray-bg;
+        border-color: transparent;
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: $bg-hover;
+        }
+
+        &:not(:disabled):hover {
+            background-color: darken($badge-gray-bg, 5%);
+        }
+    }
+
+    // Row Actions Container
+    .row-actions-container {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    // COMMON POPOVER STYLES
+    .popover-menu {
+        position: absolute;
+        background: $white;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        z-index: 50;
+        padding: 4px;
+        display: flex;
+        flex-direction: column;
+        animation: fadeIn 0.1s ease-out;
+
+        &--bulk {
+            top: 100%;
+            left: 0;
+            margin-top: 8px;
+            min-width: 200px;
+        }
+
+        &--row {
+            top: 100%; // Or adjust to position differently
+            right: 0; // Anchor to right
+            top: 50%;
+            transform: translateY(-10%); // Slight offset
+            margin-right: 28px; // Don't cover the button
+            min-width: 180px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: $text-dark;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.15s;
+
+            &:hover {
+                background-color: $bg-hover;
+            }
+
+            &--danger {
+                color: $danger-color;
+
+                &:hover {
+                    background-color: $badge-red-bg;
+                }
+            }
+
+            svg {
+                width: 16px;
+                height: 16px;
+                color: $text-secondary;
+            }
+
+            &--danger svg {
+                color: $danger-color;
+            }
+        }
+
+        .menu-divider {
+            height: 1px;
+            background-color: $border-color;
+            margin: 4px 0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+// MODAL STYLES
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45); // Darker overlay
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(2px);
+}
+
+.modal {
+    background: $white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px; // Fixed width
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: modalSlideIn 0.2s ease-out;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+
+    &__header {
+        padding: 20px 24px;
+        border-bottom: 1px solid $border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .modal__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: $text-dark;
+            margin: 0;
+        }
+
+        .modal__close {
+            background: transparent;
+            border: none;
+            color: $text-secondary;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+
+            &:hover {
+                background-color: $bg-hover;
+                color: $text-dark;
+            }
+        }
+    }
+
+    &__content {
+        padding: 24px;
+        overflow-y: auto;
+    }
+
+    &__footer {
+        padding: 16px 24px;
+        border-top: 1px solid $border-color;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        background-color: $bg-hover; // Subtle footer bg
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+    }
+
+    // Two-Column Form
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+
+        // Full width elements within grid
+        .form-group--full {
+            grid-column: span 2;
+        }
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: $text-dark;
+        }
+
+        input,
+        select {
+            padding: 10px 12px;
+            border: 1px solid $border-color;
+            border-radius: 8px;
+            font-size: 14px;
+            color: $text-dark;
+            outline: none;
+            width: 100%;
+            transition: all 0.2s;
+
+            &:focus {
+                border-color: $primary-color;
+                box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+            }
+
+            &::placeholder {
+                color: #9ca3af;
+            }
+        }
+
+        .password-input {
+            position: relative;
+
+            .eye-btn {
+                position: absolute;
+                right: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                color: $text-secondary;
+                cursor: pointer;
+                padding: 0;
+                display: flex;
+            }
+        }
+    }
+
+    // Small Modal Variant
+    &--small {
+        max-width: 400px;
+
+        .modal__content {
+            text-align: center;
+            padding: 32px 24px 24px;
+        }
+
+        .modal__footer {
+            justify-content: center;
+            background: transparent;
+            border-top: none;
+            padding-bottom: 24px;
+        }
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .modal {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        border-radius: 0;
+        max-height: none;
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}

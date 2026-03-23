@@ -1,0 +1,171 @@
+{
+  "stats": [
+    {
+      "id": 1,
+      "title": "Total Students",
+      "value": "1,247",
+      "change": "+12% from last month",
+      "isPositive": true,
+      "icon": "Users"
+    },
+    {
+      "id": 2,
+      "title": "Pending Fees",
+      "value": "₹2,45,000",
+      "change": "-8% from last week",
+      "isPositive": true,
+      "icon": "Receipt"
+    },
+    {
+      "id": 3,
+      "title": "Monthly Collection",
+      "value": "₹8,95,000",
+      "change": "+15% from last month",
+      "isPositive": true,
+      "icon": "TrendingUp"
+    },
+    {
+      "id": 4,
+      "title": "Staff Count",
+      "value": "156",
+      "change": "+3 new this month",
+      "isPositive": true,
+      "icon": "UserPlus"
+    }
+  ],
+  "recentCollections": [
+    { "day": "Today", "amount": "₹45,000" },
+    { "day": "Yesterday", "amount": "₹52,000" },
+    { "day": "2 days ago", "amount": "₹38,000" },
+    { "day": "3 days ago", "amount": "₹41,000" }
+  ],
+  "activities": [
+    {
+      "id": 1,
+      "type": "payment",
+      "title": "Fee Payment Received",
+      "subtitle": "John Doe - Class 10A",
+      "amount": "+₹15,000",
+      "time": "2 min ago",
+      "icon": "DollarSign"
+    },
+    {
+      "id": 2,
+      "type": "admission",
+      "title": "New Student Admission",
+      "subtitle": "Sarah Smith - Class 8B",
+      "time": "15 min ago",
+      "icon": "UserCheck"
+    },
+    {
+      "id": 3,
+      "type": "payment",
+      "title": "Monthly Fee Collection",
+      "subtitle": "Class 12 - Batch Payment",
+      "amount": "+₹45,000",
+      "time": "1 hour ago",
+      "icon": "DollarSign"
+    },
+    {
+      "id": 4,
+      "type": "system",
+      "title": "System Backup Completed",
+      "subtitle": "Daily backup successful",
+      "time": "2 hours ago",
+      "icon": "Activity"
+    },
+    {
+      "id": 5,
+      "type": "interview",
+      "title": "Admission Interview Scheduled",
+      "subtitle": "Mike Johnson - Grade 9",
+      "time": "3 hours ago",
+      "icon": "UserCheck"
+    },
+    {
+      "id": 6,
+      "type": "interview",
+      "title": "Admission Interview Scheduled",
+      "subtitle": "Mike Johnson - Grade 9",
+      "time": "3 hours ago",
+      "icon": "UserCheck"
+    },
+    {
+      "id": 7,
+      "type": "interview",
+      "title": "Admission Interview Scheduled",
+      "subtitle": "Mike Johnson - Grade 9",
+      "time": "3 hours ago",
+      "icon": "UserCheck"
+    },
+    {
+      "id": 8,
+      "type": "interview",
+      "title": "Admission Interview Scheduled",
+      "subtitle": "Mike Johnson - Grade 9",
+      "time": "3 hours ago",
+      "icon": "UserCheck"
+    }
+  ],
+  "upcomingEvents": [
+    {
+      "id": 1,
+      "name": "Parent-Teacher Night",
+      "date": "Oct 21",
+      "location": "Auditorium",
+      "badge": "Parents",
+      "badgeType": "parents"
+    },
+    {
+      "id": 2,
+      "name": "Science Fair",
+      "date": "Oct 30",
+      "location": "Gym",
+      "badge": "All",
+      "badgeType": "all"
+    },
+    {
+      "id": 3,
+      "name": "Semester Exams",
+      "date": "Nov 05",
+      "location": "Various",
+      "badge": "Students",
+      "badgeType": "students"
+    },
+    {
+      "id": 4,
+      "name": "Staff Workshop",
+      "date": "Nov 08",
+      "location": "Room 204",
+      "badge": "Staff",
+      "badgeType": "staff"
+    },
+    {
+      "id": 5,
+      "name": "Sports Day",
+      "date": "Nov 15",
+      "location": "Field",
+      "badge": "All",
+      "badgeType": "all"
+    },
+    {
+      "id": 6,
+      "name": "Board Meeting",
+      "date": "Nov 20",
+      "location": "Conference",
+      "badge": "Admins",
+      "badgeType": "admins"
+    }
+  ],
+  "attendanceData": [
+    { "label": "Today's Attendance", "value": "94.2%" },
+    { "label": "This Week Average", "value": "92.8%" },
+    { "label": "This Month Average", "value": "93.5%" }
+  ],
+  "quickStats": [
+    { "label": "Active Classes", "value": "28" },
+    { "label": "Scheduled Events", "value": "12" },
+    { "label": "Pending Applications", "value": "8" }
+  ]
+}
+
