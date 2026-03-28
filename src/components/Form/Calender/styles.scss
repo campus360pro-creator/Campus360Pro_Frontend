@@ -1,0 +1,111 @@
+.calendar-input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__field {
+    flex: 1;
+
+    .MuiOutlinedInput-root {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+
+      fieldset {
+        border-color: var(--border);
+      }
+
+      // ✅ no border flicker
+      &:hover fieldset {
+        border: none;
+        box-shadow: 0 0 0 1px rgba(127, 121, 234, 0.15);
+      }
+
+      // ✅ focus state (primary)
+      &.Mui-focused fieldset {
+        border: 1px solid var(--light-primary);
+        box-shadow: 0 0 0 3px rgba(127, 121, 234, 0.15);
+      }
+
+      input {
+        cursor: pointer;
+      }
+
+      // calendar icon
+      input::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        opacity: 0.6;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+  }
+  &__required {
+    color: #ef4444;
+    margin-left: 4px;
+    font-size: 14px;
+  }
+  &__separator {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  // ✅ SIZE VARIANTS
+  &--sm {
+    .MuiOutlinedInput-root input {
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+  }
+
+  &--md {
+    .MuiOutlinedInput-root input {
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+  }
+
+  &--lg {
+    .MuiOutlinedInput-root input {
+      padding: 14px 16px;
+      font-size: 16px;
+    }
+  }
+
+  // ✅ RANGE layout
+  &--range {
+    .calendar-input__wrapper {
+      flex-direction: row;
+    }
+  }
+}
+
+// 📱 Responsive
+@media (max-width: 768px) {
+  .calendar-input {
+    &__wrapper {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__separator {
+      display: none;
+    }
+  }
+}

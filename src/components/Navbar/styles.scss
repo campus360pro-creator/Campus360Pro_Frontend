@@ -1,0 +1,30 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 16px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+
+  &__title {
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__icon {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  &__avatar {
+    background: var(--primary);
+    font-size: 14px;
+  }
+}

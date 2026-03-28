@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Plus+Jakarta+Sans:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+body, html{
+  margin: 0;
+  height: 100%;
+}
+*{
+   font-family:"Poppins", sans-serif;
+}
+:root {
+  --primary: #4F46E5;
+  --light-primary: #625af9;
+
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+
+  --text: #0F172A;
+  --text-secondary: #64748B;
+
+  --border: #E2E8F0;
+  --hover: #F1F5F9;
+
+  /* Layout: updated by Sidebar when collapsed */
+  --sidebar-width: 280px;
+
+  /* Accent tints derived from --primary (sidebar hovers / active) */
+  --sidebar-tint-hover: color-mix(in srgb, var(--primary) 10%, transparent);
+  --sidebar-tint-expanded: color-mix(in srgb, var(--primary) 14%, transparent);
+  --sidebar-tint-active: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  --sidebar-tint-subtle: color-mix(in srgb, var(--primary) 8%, transparent);
+  --sidebar-ring: color-mix(in srgb, var(--primary) 22%, transparent);
+  --sidebar-ring-soft: color-mix(in srgb, var(--primary) 15%, transparent);
+  /* Active nav row (matches sidebar-item.active: #EEF2FF + 3px primary border) */
+  --sidebar-nav-active-bg: #eef2ff;
+}
+
+.dark {
+  --bg: #0F172A;
+  --surface: #1E293B;
+
+  --text: #E2E8F0;
+  --text-secondary: #94A3B8;
+
+  --border: #334155;
+  --hover: #1E293B;
+
+  --sidebar-tint-active: color-mix(in srgb, var(--primary) 18%, var(--surface));
+  /* Same idea as reference rgba(99, 102, 241, 0.15) on dark surface */
+  --sidebar-nav-active-bg: color-mix(in srgb, var(--primary) 15%, var(--surface));
+}

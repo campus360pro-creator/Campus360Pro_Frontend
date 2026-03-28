@@ -1,0 +1,90 @@
+// Chain .MuiButton-root so theme defaults don’t override size padding/font-size
+.custom-btn.MuiButton-root {
+  border-radius: 8px;
+  font-weight: 500;
+  text-transform: none;
+  transition: all 0.2s ease;
+
+  // ================= SIZE =================
+  &.custom-btn--sm {
+    padding: 6px 12px;
+    font-size: 13px;
+    min-height: 32px;
+  }
+
+  &.custom-btn--md {
+    padding: 10px 16px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  &.custom-btn--lg {
+    padding: 14px 20px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  // ================= PRIMARY =================
+  &.custom-btn--primary {
+    &.MuiButton-contained {
+      background: var(--primary);
+      color: white;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+
+    &.MuiButton-outlined {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+
+      &:hover {
+        background: rgba(79, 70, 229, 0.08);
+      }
+    }
+
+    &.MuiButton-text {
+      color: var(--primary);
+    }
+  }
+
+  // ================= SECONDARY =================
+  &.custom-btn--secondary {
+    &.MuiButton-contained {
+      background: var(--text-secondary);
+      color: white;
+    }
+
+    &.MuiButton-outlined {
+      border: 1px solid var(--text-secondary);
+      color: var(--text-secondary);
+    }
+  }
+
+  // ================= DANGER =================
+  &.custom-btn--danger {
+    &.MuiButton-contained {
+      background: #ef4444;
+      color: white;
+    }
+
+    &.MuiButton-outlined {
+      border: 1px solid #ef4444;
+      color: #ef4444;
+    }
+  }
+
+  // ================= SUCCESS =================
+  &.custom-btn--success {
+    &.MuiButton-contained {
+      background: #22c55e;
+      color: white;
+    }
+
+    &.MuiButton-outlined {
+      border: 1px solid #22c55e;
+      color: #22c55e;
+    }
+  }
+}

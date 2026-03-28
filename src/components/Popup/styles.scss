@@ -1,0 +1,23 @@
+.draggable-popup {
+  &__title {
+    cursor: move;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+
+  &__content {
+    padding: 16px;
+    background: var(--surface);
+  }
+
+  &__actions {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+  }
+}

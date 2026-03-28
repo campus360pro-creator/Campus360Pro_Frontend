@@ -1,0 +1,119 @@
+.custom-textarea {
+  width: 100%;
+
+  &__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+    display: inline-block;
+    position: relative;
+  }
+
+  &__label-text {
+    display: inline-block;
+  }
+
+  &__required {
+    color: #dc2626;
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 14px;
+    line-height: 1;
+    transform: translateX(100%);
+    margin-left: 2px;
+  }
+
+  &__text-field {
+    width: 100%;
+
+    .MuiOutlinedInput-root {
+      font-size: 14px;
+      color: #111827;
+      background-color: #ffffff;
+      transition: all 0.2s ease;
+      min-height: 40px;
+      padding: 0;
+
+      fieldset {
+        border-color: #d1d5db;
+        border-width: 1px;
+        border-radius: 8px;
+      }
+
+      &:hover fieldset {
+        border: none;
+        box-shadow: 0 0 0 1px rgba(127, 121, 234, 0.15);
+      }
+
+      &.Mui-focused fieldset {
+        border: 1px solid var(--light-primary);
+        box-shadow: 0 0 0 3px rgba(127, 121, 234, 0.15);
+      }
+
+      &.Mui-error fieldset {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+      }
+
+      textarea,
+      .MuiInputBase-inputMultiline {
+        resize: vertical;
+        padding: 10px 12px;
+        box-sizing: border-box;
+      }
+    }
+
+    &:not(&--custom-height) .MuiOutlinedInput-root {
+      textarea,
+      .MuiInputBase-inputMultiline {
+        min-height: 60px;
+      }
+    }
+
+    // Error state
+    &--error {
+      .MuiOutlinedInput-root {
+        fieldset {
+          border-color: #dc2626;
+        }
+
+        &:hover fieldset {
+          border-color: #dc2626;
+        }
+      }
+    }
+
+    .MuiInputLabel-root {
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+
+      &.Mui-focused {
+        color: #374151;
+      }
+
+      &.Mui-error {
+        color: #374151;
+      }
+    }
+
+    .MuiFormHelperText-root {
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 4px;
+      margin-left: 0;
+
+      &.Mui-error {
+        color: #dc2626;
+      }
+    }
+
+    .MuiInputBase-input::placeholder {
+      color: #9ca3af;
+      opacity: 1;
+    }
+  }
+}
+
