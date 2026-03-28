@@ -52,16 +52,6 @@ export const SIDEBAR_ITEMS = [
     ],
   },
   {
-    name: "Classes",
-    icon: School,
-    href: "/classes",
-  },
-  {
-    name: "Academics",
-    icon: BookOpen,
-    href: "/academics",
-  },
-  {
     name: "Financial Services",
     icon: DollarSign,
     href: "/financial",
@@ -85,7 +75,7 @@ export const SIDEBAR_ITEMS = [
     ],
   },
   {
-    name: "Student Services",
+    name: "Academics",
     icon: Users,
     href: "/students",
     subItems: [
