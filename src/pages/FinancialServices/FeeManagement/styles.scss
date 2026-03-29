@@ -1,0 +1,111 @@
+.fee-mgmt {
+  width: 100%;
+  max-width: 100%;
+}
+
+.fee-mgmt__top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 28px;
+}
+
+.fee-mgmt__top-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.fee-mgmt__record-btn {
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+
+.fee-mgmt__cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.fee-mgmt__card-slot {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.fee-mgmt-card {
+  height: 100%;
+}
+
+.fee-mgmt-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fee-mgmt-card__icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fee-mgmt__tabs-section {
+  width: 100%;
+  background: var(--hover);
+}
+
+.fee-mgmt__tab-body {
+  margin-top: 20px;
+  padding: 20px 4px 8px;
+  border-radius: 12px;
+  // background: var(--hover);
+}
+
+.fee-mgmt-tab-panel__lead {
+  margin-bottom: 16px;
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+.fee-mgmt-tab-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fee-mgmt-tab-panel__item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--background-paper, #fff);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.fee-mgmt-tab-panel__kv {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+@media (min-width: 960px) {
+  .fee-mgmt__cards {
+    flex-wrap: nowrap;
+  }
+
+  .fee-mgmt__card-slot {
+    flex: 1 1 0;
+  }
+}

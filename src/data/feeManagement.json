@@ -1,0 +1,84 @@
+{
+  "summaryCards": [
+    {
+      "id": "totalRevenue",
+      "title": "Total Revenue",
+      "icon": "dollar",
+      "iconBackground": "#FCE7F3",
+      "iconColor": "#DB2777",
+      "mainValue": "$125,430",
+      "footerChip": {
+        "label": "+12% from last month",
+        "colorScheme": "completed"
+      },
+      "select": {
+        "options": [
+          { "label": "January", "value": "january" },
+          { "label": "February", "value": "february" },
+          { "label": "March", "value": "march" }
+        ],
+        "defaultValue": "january"
+      }
+    },
+    {
+      "id": "activeStudents",
+      "title": "Active Students",
+      "icon": "people",
+      "iconBackground": "#EDE9FE",
+      "iconColor": "#7C3AED",
+      "mainValue": "1,234",
+      "footerChip": {
+        "label": "+5% this term",
+        "colorScheme": "primary"
+      },
+      "select": {
+        "options": [
+          { "label": "Term 1", "value": "term1" },
+          { "label": "Term 2", "value": "term2" },
+          { "label": "Term 3", "value": "term3" }
+        ],
+        "defaultValue": "term1"
+      }
+    },
+    {
+      "id": "pendingPayments",
+      "title": "Pending Payments",
+      "icon": "clock",
+      "iconBackground": "#FFEDD5",
+      "iconColor": "#EA580C",
+      "mainValue": "89",
+      "footerChip": {
+        "label": "Due this week",
+        "colorScheme": "yellow"
+      },
+      "select": {
+        "options": [
+          { "label": "This week", "value": "week" },
+          { "label": "This month", "value": "month" },
+          { "label": "This term", "value": "term" }
+        ],
+        "defaultValue": "week"
+      }
+    },
+    {
+      "id": "overdue",
+      "title": "Overdue",
+      "icon": "warning",
+      "iconBackground": "#FEE2E2",
+      "iconColor": "#DC2626",
+      "mainValue": "23",
+      "footerChip": {
+        "label": "Needs attention",
+        "colorScheme": "danger"
+      },
+      "select": {
+        "options": [
+          { "label": "January", "value": "january" },
+          { "label": "February", "value": "february" },
+          { "label": "March", "value": "march" }
+        ],
+        "defaultValue": "january"
+      }
+    }
+  ]
+}

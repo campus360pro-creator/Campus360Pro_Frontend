@@ -1,37 +1,36 @@
 import { Chip } from "@mui/material";
 
-// 🎨 Color Config
+// 🎨 Color Config — uses CSS vars from index.scss (:root / .dark)
 const COLOR_MAP = {
-  /** Surfaces with theme CSS variables — works in light and dark mode */
   muted: {
     bg: "var(--hover)",
     text: "var(--text-secondary)",
     border: "var(--border)",
   },
   primary: {
-    bg: "#EEF2FF",
-    text: "#4F46E5",
-    border: "#C7D2FE",
+    bg: "var(--chip-primary-bg)",
+    text: "var(--chip-primary-text)",
+    border: "var(--chip-primary-border)",
   },
   info: {
-    bg: "#E0F2FE",
-    text: "#0284C7",
-    border: "#BAE6FD",
+    bg: "var(--chip-info-bg)",
+    text: "var(--chip-info-text)",
+    border: "var(--chip-info-border)",
   },
   danger: {
-    bg: "#FEE2E2",
-    text: "#DC2626",
-    border: "#FCA5A5",
+    bg: "var(--chip-danger-bg)",
+    text: "var(--chip-danger-text)",
+    border: "var(--chip-danger-border)",
   },
   completed: {
-    bg: "#DCFCE7",
-    text: "#15803D",
-    border: "#86EFAC",
+    bg: "var(--chip-completed-bg)",
+    text: "var(--chip-completed-text)",
+    border: "var(--chip-completed-border)",
   },
   yellow: {
-    bg: "#FEF9C3",
-    text: "#A16207",
-    border: "#FDE047",
+    bg: "var(--chip-yellow-bg)",
+    text: "var(--chip-yellow-text)",
+    border: "var(--chip-yellow-border)",
   },
 };
 

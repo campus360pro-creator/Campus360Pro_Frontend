@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Box, IconButton, Typography } from "@mui/material";
 import Input from "../../components/Form/Input";
 import CalenderInput from "../../components/Form/Calender";
@@ -12,6 +12,10 @@ import AvatarComponent from "../../components/Avatar";
 import ProgressBar from "../../components/progressBar";
 import Tabs from "../../components/tabs";
 import Card from "../../components/Card";
+import DataTable, {
+  createChipStatusRenderCell,
+  createLinkRenderCell,
+} from "../../components/table";
 
 export default function Home() {
   const [date, setDate] = useState("");
@@ -48,6 +52,161 @@ export default function Home() {
     { label: "Fees", value: "fees" },
     { label: "Reports", value: "reports" },
   ];
+
+  const demoGridColumns = useMemo(
+    () => [
+      { field: "id", headerName: "ID", width: 70 },
+      {
+        field: "profile",
+        headerName: "Profile",
+        sortable: false,
+        width: 88,
+        renderCell: createLinkRenderCell({
+          getHref: (row) => `#student-${row.id}`,
+          getLabel: () => "View",
+        }),
+      },
+      {
+        field: "status",
+        headerName: "Status",
+        sortable: false,
+        width: 118,
+        renderCell: createChipStatusRenderCell({
+          mapValueToScheme: (v) => {
+            if (v === "Active") return "completed";
+            if (v === "Away") return "yellow";
+            if (v === "Inactive") return "danger";
+            return "muted";
+          },
+        }),
+      },
+      { field: "firstName", headerName: "First name", width: 130 },
+      { field: "lastName", headerName: "Last name", width: 130 },
+      {
+        field: "age",
+        headerName: "Age",
+        type: "number",
+        width: 90,
+      },
+      {
+        field: "fullName",
+        headerName: "Full name",
+        description: "This column has a value getter and is not sortable.",
+        sortable: false,
+        width: 160,
+        valueGetter: (value, row) =>
+          `${row.firstName || ""} ${row.lastName || ""}`.trim(),
+      },
+    ],
+    [],
+  );
+
+  const demoGridRows = [
+    { id: 1, lastName: "Snow", firstName: "Jon", age: 35, status: "Active" },
+    {
+      id: 2,
+      lastName: "Lannister",
+      firstName: "Cersei",
+      age: 42,
+      status: "Away",
+    },
+    {
+      id: 3,
+      lastName: "Lannister",
+      firstName: "Jaime",
+      age: 45,
+      status: "Active",
+    },
+    { id: 4, lastName: "Stark", firstName: "Arya", age: 16, status: "Active" },
+    {
+      id: 5,
+      lastName: "Targaryen",
+      firstName: "Daenerys",
+      age: null,
+      status: "Inactive",
+    },
+    {
+      id: 6,
+      lastName: "Melisandre",
+      firstName: null,
+      age: 150,
+      status: "Away",
+    },
+    {
+      id: 7,
+      lastName: "Clifford",
+      firstName: "Ferrara",
+      age: 44,
+      status: "Active",
+    },
+    {
+      id: 8,
+      lastName: "Frances",
+      firstName: "Rossini",
+      age: 36,
+      status: "Active",
+    },
+    { id: 9, lastName: "Roxie", firstName: "Harvey", age: 65, status: "Away" },
+  ];
+
+  const [editableGridRows, setEditableGridRows] = useState(() =>
+    demoGridRows.map((r) => ({ ...r })),
+  );
+
+  const editableGridColumns = useMemo(
+    () => [
+      { field: "id", headerName: "ID", width: 70, editable: false },
+      {
+        field: "firstName",
+        headerName: "First name",
+        width: 130,
+        editable: true,
+      },
+      {
+        field: "lastName",
+        headerName: "Last name",
+        width: 130,
+        editable: true,
+      },
+      {
+        field: "age",
+        headerName: "Age",
+        type: "number",
+        width: 90,
+        editable: true,
+      },
+      {
+        field: "status",
+        headerName: "Status",
+        width: 120,
+        editable: true,
+        type: "singleSelect",
+        valueOptions: ["Active", "Away", "Inactive"],
+      },
+      {
+        field: "fullName",
+        headerName: "Full name",
+        sortable: false,
+        width: 160,
+        editable: false,
+        valueGetter: (value, row) =>
+          `${row.firstName || ""} ${row.lastName || ""}`.trim(),
+      },
+    ],
+    [],
+  );
+
+  const handleProcessRowUpdate = useCallback((newRow) => {
+    setEditableGridRows((prev) =>
+      prev.map((r) => (r.id === newRow.id ? newRow : r)),
+    );
+    return newRow;
+  }, []);
+
+  const handleRowDelete = useCallback((row) => {
+    setEditableGridRows((prev) => prev.filter((r) => r.id !== row.id));
+  }, []);
+
   return (
     <div>
       Compenents
@@ -104,7 +263,11 @@ export default function Home() {
         height="70px"
       />
       <div>
-        <Button onClick={() => setOpen(true)} variant="outlined" endIcon={<BookOpen size={18} />}>
+        <Button
+          onClick={() => setOpen(true)}
+          variant="outlined"
+          endIcon={<BookOpen size={18} />}
+        >
           Open Popup
         </Button>
         <DraggablePopup
@@ -128,20 +291,60 @@ export default function Home() {
         Save
       </Button>
       <Button fullWidth>Submit</Button>
-      <Button size="sm" startIcon={<BookOpen size={18} />}>Small</Button>
+      <Button size="sm" startIcon={<BookOpen size={18} />}>
+        Small
+      </Button>
       <Button size="md">Medium</Button>
       <Button size="lg">Large</Button>
-
-      <ChipComponent label="Chip" variant="contained" colorScheme="danger" size="md" rounded="sm" startIcon={<BookOpen size={18} />} endIcon={<BookOpen size={18} />} />
-      <ChipComponent label="Chip" variant="outlined" colorScheme="danger" size="md" rounded="sm" startIcon={<BookOpen size={18} />} endIcon={<BookOpen size={18} />} />
-      <ChipComponent label="Chip" variant="contained" colorScheme="completed" size="md" rounded="sm" startIcon={<BookOpen size={18} />} endIcon={<BookOpen size={18} />} />
-      <ChipComponent label="Chip" variant="contained" colorScheme="primary" size="md" rounded="sm" startIcon={<BookOpen size={18} />} endIcon={<BookOpen size={18} />} />
-      <ChipComponent label="Chip" variant="contained" colorScheme="yellow" size="md" rounded="sm" startIcon={<BookOpen size={18} />} endIcon={<BookOpen size={18} />} />
-      <AvatarComponent name="John Doe" size="xs" shape="square"/>
-      <AvatarComponent name="John Doe" size="xs" shape="circle"/>
-      <AvatarComponent name="John Doe" size="xs" shape="rounded"/>
+      <ChipComponent
+        label="Chip"
+        variant="contained"
+        colorScheme="danger"
+        size="md"
+        rounded="sm"
+        startIcon={<BookOpen size={18} />}
+        endIcon={<BookOpen size={18} />}
+      />
+      <ChipComponent
+        label="Chip"
+        variant="outlined"
+        colorScheme="danger"
+        size="md"
+        rounded="sm"
+        startIcon={<BookOpen size={18} />}
+        endIcon={<BookOpen size={18} />}
+      />
+      <ChipComponent
+        label="Chip"
+        variant="contained"
+        colorScheme="completed"
+        size="md"
+        rounded="sm"
+        startIcon={<BookOpen size={18} />}
+        endIcon={<BookOpen size={18} />}
+      />
+      <ChipComponent
+        label="Chip"
+        variant="contained"
+        colorScheme="primary"
+        size="md"
+        rounded="sm"
+        startIcon={<BookOpen size={18} />}
+        endIcon={<BookOpen size={18} />}
+      />
+      <ChipComponent
+        label="Chip"
+        variant="contained"
+        colorScheme="yellow"
+        size="md"
+        rounded="sm"
+        startIcon={<BookOpen size={18} />}
+        endIcon={<BookOpen size={18} />}
+      />
+      <AvatarComponent name="John Doe" size="xs" shape="square" />
+      <AvatarComponent name="John Doe" size="xs" shape="circle" />
+      <AvatarComponent name="John Doe" size="xs" shape="rounded" />
       <AvatarComponent name="John Doe" size="lg" />
-
       <Box sx={{ mt: 4, mb: 2 }}>
         <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
           ProgressBar
@@ -159,7 +362,11 @@ export default function Home() {
           colorPreset="primary"
         />
 
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 3, mb: 1 }}>
+        <Typography
+          variant="subtitle2"
+          color="text.secondary"
+          sx={{ mt: 3, mb: 1 }}
+        >
           Custom height, rounded corners, explicit colors
         </Typography>
         <ProgressBar
@@ -170,7 +377,11 @@ export default function Home() {
           trackColor="var(--border)"
         />
 
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 3, mb: 1 }}>
+        <Typography
+          variant="subtitle2"
+          color="text.secondary"
+          sx={{ mt: 3, mb: 1 }}
+        >
           Square shape, thin bar, numeric borderRadius (px)
         </Typography>
         <ProgressBar
@@ -181,26 +392,69 @@ export default function Home() {
           trackColor="var(--hover)"
         />
 
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 3, mb: 1 }}>
+        <Typography
+          variant="subtitle2"
+          color="text.secondary"
+          sx={{ mt: 3, mb: 1 }}
+        >
           Presets: success / error / warning
         </Typography>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, maxWidth: 480 }}>
-          <ProgressBar value={82} height={9} shape="pill" colorPreset="success" />
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.5,
+            maxWidth: 480,
+          }}
+        >
+          <ProgressBar
+            value={82}
+            height={9}
+            shape="pill"
+            colorPreset="success"
+          />
           <ProgressBar value={38} height={9} shape="pill" colorPreset="error" />
-          <ProgressBar value={55} height={9} shape="pill" colorPreset="warning" />
+          <ProgressBar
+            value={55}
+            height={9}
+            shape="pill"
+            colorPreset="warning"
+          />
         </Box>
 
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 3, mb: 1 }}>
+        <Typography
+          variant="subtitle2"
+          color="text.secondary"
+          sx={{ mt: 3, mb: 1 }}
+        >
           Trailing only (right-aligned)
         </Typography>
-        <ProgressBar valueLabel="100%" value={100} height={8} colorPreset="success" />
+        <ProgressBar
+          valueLabel="100%"
+          value={100}
+          height={8}
+          colorPreset="success"
+        />
 
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 3, mb: 1 }}>
+        <Typography
+          variant="subtitle2"
+          color="text.secondary"
+          sx={{ mt: 3, mb: 1 }}
+        >
           Indeterminate
         </Typography>
-        <ProgressBar variant="indeterminate" height={8} shape="pill" colorPreset="primary" />
+        <ProgressBar
+          variant="indeterminate"
+          height={8}
+          shape="pill"
+          colorPreset="primary"
+        />
 
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 3, mb: 1 }}>
+        <Typography
+          variant="subtitle2"
+          color="text.secondary"
+          sx={{ mt: 3, mb: 1 }}
+        >
           Grouped row: month + stacked bars + values (groupLabel + rows)
         </Typography>
         <Box sx={{ maxWidth: 560, py: 1 }}>
@@ -225,7 +479,11 @@ export default function Home() {
           />
         </Box>
 
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 3, mb: 1 }}>
+        <Typography
+          variant="subtitle2"
+          color="text.secondary"
+          sx={{ mt: 3, mb: 1 }}
+        >
           Single bar with startLabel + endLabel (no extra Typography)
         </Typography>
         <Box sx={{ maxWidth: 560 }}>
@@ -240,23 +498,17 @@ export default function Home() {
           />
         </Box>
       </Box>
-
       <Box>
-      {/* Tabs */}
-      <Tabs
-        items={tabItems}
-        value={tab}
-        onChange={(e, val) => setTab(val)}
-      />
+        {/* Tabs */}
+        <Tabs items={tabItems} value={tab} onChange={(e, val) => setTab(val)} />
 
-      {/* Content */}
-      <Box mt={2}>
-        {tab === "students" && <div>Students Content</div>}
-        {tab === "fees" && <div> Fees Content</div>}
-        {tab === "reports" && <div> Reports Content</div>}
+        {/* Content */}
+        <Box mt={2}>
+          {tab === "students" && <div>Students Content</div>}
+          {tab === "fees" && <div> Fees Content</div>}
+          {tab === "reports" && <div> Reports Content</div>}
+        </Box>
       </Box>
-      </Box>
-
       <Box sx={{ mt: 4, mb: 2 }}>
         <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
           Card
@@ -345,6 +597,47 @@ export default function Home() {
               }
             />
           </Box>
+        </Box>
+      </Box>
+      <Box sx={{ mt: 4, mb: 2, maxWidth: "100%" }}>
+        <Typography variant="h6" sx={{ mb: 1, fontWeight: 600 }}>
+          DataTable (MUI X DataGrid)
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          Link + chip columns via <code>renderCell</code> helpers. Below: no
+          checkboxes. Then: optional Actions column (edit row → inline inputs,
+          delete removes row).
+        </Typography>
+        <DataTable
+          rows={demoGridRows}
+          columns={demoGridColumns}
+          checkboxSelection
+          height={440}
+          pageSizeOptions={[5, 10, 25]}
+          initialPaginationModel={{ page: 0, pageSize: 5 }}
+        />
+        <Box sx={{ mt: 3 }}>
+          <DataTable
+            rows={demoGridRows}
+            columns={demoGridColumns}
+            checkboxSelection={false}
+            height={380}
+            pageSizeOptions={[5, 10]}
+            initialPaginationModel={{ page: 0, pageSize: 10 }}
+          />
+        </Box>
+        <Box sx={{ mt: 3 }}>
+          <DataTable
+            rows={editableGridRows}
+            columns={editableGridColumns}
+            checkboxSelection
+            showActionsColumn
+            onProcessRowUpdate={handleProcessRowUpdate}
+            onRowDelete={handleRowDelete}
+            height={420}
+            pageSizeOptions={[5, 10]}
+            initialPaginationModel={{ page: 0, pageSize: 10 }}
+          />
         </Box>
       </Box>
     </div>

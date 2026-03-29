@@ -1,0 +1,194 @@
+{
+  "summaryCards": [
+    {
+      "id": "total-students",
+      "title": "Total Students",
+      "value": "1,247",
+      "trend": "+12% from last month",
+      "trendChipScheme": "completed",
+      "actions": {
+        "icon": "users",
+        "ariaLabel": "Students overview"
+      }
+    },
+    {
+      "id": "pending-fees",
+      "title": "Pending Fees",
+      "value": "₹2,45,000",
+      "trend": "-8% from last week",
+      "trendChipScheme": "danger",
+      "actions": {
+        "icon": "receipt",
+        "ariaLabel": "Fee documents",
+        "select": {
+          "value": "all",
+          "options": [
+            { "label": "All Terms", "value": "all" },
+            { "label": "Term 1", "value": "t1" },
+            { "label": "Term 2", "value": "t2" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "monthly-collection",
+      "title": "Monthly Collection",
+      "value": "₹8,95,000",
+      "trend": "+15% from last month",
+      "trendChipScheme": "completed",
+      "actions": {
+        "icon": "trending-up",
+        "ariaLabel": "Collection trend",
+        "select": {
+          "value": "this-month",
+          "options": [
+            { "label": "This Month", "value": "this-month" },
+            { "label": "Last Month", "value": "last-month" },
+            { "label": "This Year", "value": "this-year" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "staff-count",
+      "title": "Staff Count",
+      "value": "156",
+      "trend": "+3 new this month",
+      "trendChipScheme": "completed",
+      "actions": {
+        "icon": "user-plus",
+        "ariaLabel": "Staff overview"
+      }
+    }
+  ],
+  "financialOverview": {
+    "title": "Financial Overview",
+    "select": {
+      "value": "all",
+      "options": [
+        { "label": "All Terms", "value": "all" },
+        { "label": "Term 1", "value": "t1" },
+        { "label": "Term 2", "value": "t2" }
+      ]
+    },
+    "stats": [
+      { "label": "Fees Collected", "value": "78%", "tone": "success" },
+      { "label": "Pending", "value": "15%", "tone": "warning" },
+      { "label": "Overdue", "value": "7%", "tone": "error" }
+    ],
+    "collectionsTitle": "Recent Collections",
+    "recentCollections": [
+      { "label": "Today", "amount": "₹45,000" },
+      { "label": "Yesterday", "amount": "₹52,000" },
+      { "label": "2 days ago", "amount": "₹38,000" },
+      { "label": "3 days ago", "amount": "₹41,000" }
+    ]
+  },
+  "recentActivities": {
+    "title": "Recent Activities",
+    "liveChip": {
+      "label": "Live",
+      "colorScheme": "completed"
+    },
+    "items": [
+      {
+        "icon": "dollar-sign",
+        "iconBg": "green",
+        "title": "Fee Payment Received",
+        "subtitle": "John Doe - Class 10A",
+        "amount": "+₹15,000",
+        "time": "2 min ago"
+      },
+      {
+        "icon": "user",
+        "iconBg": "blue",
+        "title": "New Student Admission",
+        "subtitle": "Sarah Smith - Class 8B",
+        "time": "15 min ago"
+      },
+      {
+        "icon": "dollar-sign",
+        "iconBg": "green",
+        "title": "Monthly Fee Collection",
+        "subtitle": "Class 12 - Batch Payment",
+        "amount": "+₹45,000",
+        "time": "1 hour ago"
+      },
+      {
+        "icon": "activity",
+        "iconBg": "purple",
+        "title": "System Backup Completed",
+        "subtitle": "Daily backup successful",
+        "time": "2 hours ago"
+      },
+      {
+        "icon": "calendar-clock",
+        "iconBg": "orange",
+        "title": "Admission Interview Scheduled",
+        "subtitle": "Mike Johnson - Grade 9",
+        "time": "3 hours ago"
+      }
+    ]
+  },
+  "upcomingEvents": {
+    "title": "Upcoming Events",
+    "items": [
+      {
+        "title": "Parent-Teacher Night",
+        "meta": "Oct 21 • Auditorium",
+        "chip": { "label": "Parents", "colorScheme": "completed" }
+      },
+      {
+        "title": "Science Fair",
+        "meta": "Oct 30 • Gym",
+        "chip": { "label": "All", "colorScheme": "info" }
+      },
+      {
+        "title": "Semester Exams",
+        "meta": "Nov 05 • Various",
+        "chip": { "label": "Students", "colorScheme": "yellow" }
+      },
+      {
+        "title": "Semester Exams",
+        "meta": "Nov 05 • Various",
+        "chip": { "label": "Students", "colorScheme": "yellow" }
+      },
+      {
+        "title": "Semester Exams",
+        "meta": "Nov 05 • Various",
+        "chip": { "label": "Students", "colorScheme": "yellow" }
+      },
+      {
+        "title": "Semester Exams",
+        "meta": "Nov 05 • Various",
+        "chip": { "label": "Students", "colorScheme": "yellow" }
+      },
+      {
+        "title": "Staff Workshop",
+        "meta": "Nov 08 • Room 204",
+        "chip": { "label": "Staff", "colorScheme": "primary" }
+      },
+      {
+        "title": "Sports Day",
+        "meta": "Nov 15 • Field",
+        "chip": { "label": "All", "colorScheme": "info" }
+      }
+    ]
+  },
+  "attendanceOverview": {
+    "title": "Attendance Overview",
+    "rows": [
+      { "label": "Today's Attendance", "value": "94.2%" },
+      { "label": "This Week Average", "value": "92.8%" },
+      { "label": "This Month Average", "value": "93.5%" }
+    ]
+  },
+  "quickStats": {
+    "title": "Quick Stats",
+    "rows": [
+      { "label": "Active Classes", "value": "28" },
+      { "label": "Scheduled Events", "value": "12" },
+      { "label": "Pending Applications", "value": "8" }
+    ]
+  }
+}

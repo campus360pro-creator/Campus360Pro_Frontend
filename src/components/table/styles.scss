@@ -1,0 +1,50 @@
+.data-table-shell {
+  .MuiDataGrid-root {
+    --DataGrid-rowBorderColor: var(--border);
+    border: none;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  .MuiDataGrid-columnHeaders {
+    background: var(--hover);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .MuiDataGrid-columnHeaderTitle {
+    font-weight: 600;
+  }
+
+  .MuiDataGrid-cell {
+    border-color: var(--border);
+  }
+
+  .MuiDataGrid-footerContainer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+  }
+
+  .MuiTablePagination-root,
+  .MuiTablePagination-selectLabel,
+  .MuiTablePagination-displayedRows {
+    color: var(--text-secondary);
+  }
+
+  .MuiDataGrid-menuIconButton,
+  .MuiDataGrid-sortIcon,
+  .MuiDataGrid-columnSeparator {
+    color: var(--text-secondary);
+  }
+
+  .MuiDataGrid-columnSeparator--resizable:hover,
+  .MuiDataGrid-columnSeparator--resizing {
+    color: var(--primary);
+  }
+}
+
+.dark .data-table-shell {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}

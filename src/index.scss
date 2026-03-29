@@ -34,6 +34,27 @@ body, html{
   --sidebar-ring-soft: color-mix(in srgb, var(--primary) 15%, transparent);
   /* Active nav row (matches sidebar-item.active: #EEF2FF + 3px primary border) */
   --sidebar-nav-active-bg: #eef2ff;
+
+  /* Chips (semantic tints — light mode) */
+  --chip-primary-bg: #EEF2FF;
+  --chip-primary-text: #4F46E5;
+  --chip-primary-border: #C7D2FE;
+
+  --chip-info-bg: #E0F2FE;
+  --chip-info-text: #0284C7;
+  --chip-info-border: #BAE6FD;
+
+  --chip-danger-bg: #FEE2E2;
+  --chip-danger-text: #DC2626;
+  --chip-danger-border: #FCA5A5;
+
+  --chip-completed-bg: #DCFCE7;
+  --chip-completed-text: #15803D;
+  --chip-completed-border: #86EFAC;
+
+  --chip-yellow-bg: #FEF9C3;
+  --chip-yellow-text: #A16207;
+  --chip-yellow-border: #FDE047;
 }
 
 .dark {
@@ -49,4 +70,25 @@ body, html{
   --sidebar-tint-active: color-mix(in srgb, var(--primary) 18%, var(--surface));
   /* Same idea as reference rgba(99, 102, 241, 0.15) on dark surface */
   --sidebar-nav-active-bg: color-mix(in srgb, var(--primary) 15%, var(--surface));
+
+  /* Chips — tinted surfaces on dark; text stays readable without light “pills” */
+  --chip-primary-bg: color-mix(in srgb, #818CF8 20%, var(--surface));
+  --chip-primary-text: #C7D2FE;
+  --chip-primary-border: color-mix(in srgb, #818CF8 42%, transparent);
+
+  --chip-info-bg: color-mix(in srgb, #38BDF8 18%, var(--surface));
+  --chip-info-text: #7DD3FC;
+  --chip-info-border: color-mix(in srgb, #38BDF8 40%, transparent);
+
+  --chip-danger-bg: color-mix(in srgb, #F87171 20%, var(--surface));
+  --chip-danger-text: #FECACA;
+  --chip-danger-border: color-mix(in srgb, #F87171 42%, transparent);
+
+  --chip-completed-bg: color-mix(in srgb, #4ADE80 18%, var(--surface));
+  --chip-completed-text: #BBF7D0;
+  --chip-completed-border: color-mix(in srgb, #4ADE80 40%, transparent);
+
+  --chip-yellow-bg: color-mix(in srgb, #FACC15 16%, var(--surface));
+  --chip-yellow-text: #FEF08A;
+  --chip-yellow-border: color-mix(in srgb, #EAB308 38%, transparent);
 }

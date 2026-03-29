@@ -82,7 +82,7 @@ export default function Card({
                 as="div"
                 size="lg"
                 weight="medium"
-                color="value"
+                color="label"
                 className="dash-card__title"
               >
                 {title}
