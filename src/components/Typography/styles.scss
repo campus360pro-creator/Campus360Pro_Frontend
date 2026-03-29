@@ -1,0 +1,96 @@
+.typography {
+    font-family: var(--font-primary);
+    line-height: 1.5;
+  
+    &--size-xxs {
+      font-size: 0.625rem;
+      /* 10px */
+    }
+  
+    &--size-xs {
+      font-size: 0.6875rem;
+      /* 11px */
+    }
+  
+    &--size-sm {
+      font-size: 0.75rem;
+      /* 12px */
+    }
+  
+    &--size-md {
+      font-size: 0.8125rem;
+      /* 13px */
+    }
+  
+    &--size-lg {
+      font-size: 0.875rem;
+      /* 14px */
+    }
+  
+    &--size-xl {
+      font-size: 1rem;
+      /* 16px */
+    }
+  
+    &--size-2xl {
+      font-size: 1.125rem;
+      /* 18px */
+    }
+  
+    /* Weights */
+    &--weight-regular {
+      font-weight: 400;
+    }
+  
+    &--weight-medium {
+      font-weight: 500;
+    }
+  
+    &--weight-semibold {
+      font-weight: 600;
+    }
+  
+    &--weight-bold {
+      font-weight: 700;
+    }
+  
+    color: var(--text);
+  
+    /* Colors */
+    &--color-label {
+      color: var(--text-secondary);
+    }
+  
+    &--color-value {
+      color: var(--text);
+    }
+  
+    &--color-approved {
+      color: #24B259;
+    }
+  
+    &--color-pending {
+      color: #E47C13;
+    }
+  
+    &--color-link {
+      color: #1E4FE7;
+    }
+  
+    &--color-warning {
+      color: #E65100;
+    }
+  
+    &--color-error {
+      color: #D32F2F;
+    }
+  
+    &--color-primary {
+      color: var(--color-primary);
+    }
+  
+    &--color-light {
+      color: var(--text-secondary);
+      font-weight: 400 !important;
+    }
+  }

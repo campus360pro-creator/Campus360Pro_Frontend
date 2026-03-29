@@ -1,7 +1,14 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { useState, useEffect } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useState, useEffect, useCallback } from "react";
+import {
+  Box,
+  List,
+  ListItemButton,
+  ListItemText,
+  Popover,
+} from "@mui/material";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import CustomListInput from "../Form/Select";
 import { SIDEBAR_ITEMS } from "../../helpers/sidebarItems";
 import "./styles.scss";
@@ -15,12 +22,33 @@ const BRANCH_OPTIONS = [
   "Central Branch",
 ];
 
+function pathMatches(basePath, currentPath) {
+  if (!basePath) return false;
+  return (
+    currentPath === basePath || currentPath.startsWith(`${basePath}/`)
+  );
+}
+
+function sectionHasActiveChild(item, pathname) {
+  if (!item.subItems?.length) return false;
+  return item.subItems.some((sub) => pathMatches(sub.href, pathname));
+}
+
 export default function Sidebar() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [selectedBranches, setSelectedBranches] = useState([]);
   const [expandedSections, setExpandedSections] = useState([]);
+  const [popover, setPopover] = useState({
+    anchorEl: null,
+    item: null,
+  });
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const closePopover = useCallback(() => {
+    setPopover({ anchorEl: null, item: null });
+  }, []);
 
   const handleAddBranch = (branch) => {
     if (branch && !selectedBranches.includes(branch)) {
@@ -51,7 +79,28 @@ export default function Sidebar() {
     );
   }, [isSidebarOpen]);
 
+  useEffect(() => {
+    if (isSidebarOpen) closePopover();
+  }, [isSidebarOpen, closePopover]);
+
+  useEffect(() => {
+    closePopover();
+  }, [location.pathname, closePopover]);
+
   const sidebarStateClass = isSidebarOpen ? "sidebar--open" : "sidebar--collapsed";
+
+  const handleCollapsedSectionClick = (event, item) => {
+    if (popover.item?.name === item.name && popover.anchorEl) {
+      closePopover();
+      return;
+    }
+    setPopover({ anchorEl: event.currentTarget, item });
+  };
+
+  const handleExpandSidebarToggle = () => {
+    setIsSidebarOpen((prev) => !prev);
+    closePopover();
+  };
 
   return (
     <motion.div
@@ -82,7 +131,7 @@ export default function Sidebar() {
             type="button"
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.94 }}
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            onClick={handleExpandSidebarToggle}
             className="sidebar__toggle"
             aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
           >
@@ -138,6 +187,9 @@ export default function Sidebar() {
         <nav className="sidebar__nav">
           {SIDEBAR_ITEMS.map((item) => {
             const ItemIcon = item.icon;
+            const childActive =
+              item.subItems &&
+              sectionHasActiveChild(item, location.pathname);
 
             return (
               <div key={item.name} className="sidebar__section">
@@ -149,8 +201,33 @@ export default function Sidebar() {
                         isSectionExpanded(item.name)
                           ? "sidebar__dropdown-header--expanded"
                           : ""
+                      } ${
+                        !isSidebarOpen && childActive
+                          ? "sidebar__dropdown-header--child-active"
+                          : ""
+                      } ${
+                        !isSidebarOpen &&
+                        popover.item?.name === item.name &&
+                        popover.anchorEl
+                          ? "sidebar__dropdown-header--popover-open"
+                          : ""
                       }`}
-                      onClick={() => toggleSection(item.name)}
+                      aria-expanded={
+                        !isSidebarOpen
+                          ? Boolean(
+                              popover.item?.name === item.name &&
+                                popover.anchorEl,
+                            )
+                          : isSectionExpanded(item.name)
+                      }
+                      aria-haspopup={!isSidebarOpen ? "true" : undefined}
+                      onClick={(e) => {
+                        if (!isSidebarOpen) {
+                          handleCollapsedSectionClick(e, item);
+                        } else {
+                          toggleSection(item.name);
+                        }
+                      }}
                     >
                       {!isSidebarOpen && (
                         <ItemIcon
@@ -235,6 +312,90 @@ export default function Sidebar() {
           })}
         </nav>
       </div>
+
+      <Popover
+        open={Boolean(popover.anchorEl && popover.item?.subItems?.length)}
+        anchorEl={popover.anchorEl}
+        onClose={closePopover}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "left" }}
+        disableRestoreFocus
+        slotProps={{
+          paper: {
+            className: "sidebar__popover-paper",
+            elevation: 8,
+            sx: {
+              pointerEvents: "auto",
+              mt: -0.5,
+              ml: 1.5,
+              borderRadius: "10px",
+              overflow: "hidden",
+              width: 260,
+              maxHeight: 420,
+              bgcolor: "var(--surface)",
+              color: "var(--text)",
+              border: "1px solid var(--border)",
+              boxShadow: "0 10px 40px rgba(0,0,0,0.12)",
+            },
+          },
+        }}
+      >
+        {popover.item && (
+          <Box>
+            <Box className="sidebar__popover-title">
+              <ListItemText
+                primary={popover.item.name}
+                primaryTypographyProps={{
+                  fontSize: 16,
+                  fontWeight: 600,
+                  color: "var(--text)",
+                }}
+              />
+            </Box>
+            <Box className="sidebar__popover-scroll">
+              <List disablePadding>
+                {popover.item.subItems?.map((subItem) => {
+                  const isSubActive = pathMatches(
+                    subItem.href,
+                    location.pathname,
+                  );
+                  return (
+                    <ListItemButton
+                      key={subItem.href}
+                      component={NavLink}
+                      to={subItem.href}
+                      className="sidebar__popover-item"
+                      selected={isSubActive}
+                      onClick={closePopover}
+                      sx={{
+                        py: 1.3,
+                        px: 2,
+                        color: "var(--text)",
+                        "&.Mui-selected": {
+                          backgroundColor: "var(--sidebar-nav-active-bg)",
+                          borderLeft: "3px solid var(--primary)",
+                          "&:hover": {
+                            backgroundColor: "var(--sidebar-nav-active-bg)",
+                          },
+                        },
+                      }}
+                    >
+                      <ListItemText
+                        primary={subItem.name}
+                        primaryTypographyProps={{
+                          fontSize: 14,
+                          fontWeight: isSubActive ? 600 : 400,
+                          color: "inherit",
+                        }}
+                      />
+                    </ListItemButton>
+                  );
+                })}
+              </List>
+            </Box>
+          </Box>
+        )}
+      </Popover>
     </motion.div>
   );
 }

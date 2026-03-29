@@ -1,0 +1,14 @@
+.tabs-root {
+  width: 100%;
+}
+
+.tabs-nav.MuiTabs-root {
+  border-bottom: 1px solid var(--border);
+
+  .MuiTab-root {
+    text-transform: none;
+    font-weight: 500;
+    font-size: 0.875rem;
+    min-height: 48px;
+  }
+}

@@ -1,0 +1,101 @@
+.dash-card {
+  border-radius: 20px;
+  box-shadow: none;
+
+  &.MuiPaper-elevation {
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+
+  .dark &.MuiPaper-elevation {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  &__content.MuiCardContent-root {
+    padding: 24px;
+
+    &:last-child {
+      padding-bottom: 24px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    line-height: 1.3;
+    min-width: 0;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &__metric,
+  &__stat-value {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
+  &__title + &__stat-value {
+    margin-top: 4px;
+  }
+
+  &__subtitle {
+    line-height: 1.4;
+    margin-top: 0;
+  }
+
+  &__metric + &__subtitle {
+    margin-top: 0;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__leading,
+  &__trailing {
+    flex-shrink: 0;
+  }
+}
+
+/* Compact Form/Select (CustomListInput) in metric card actions */
+.card-metric-select.custom-list-input {
+  .custom-list-input__select .MuiOutlinedInput-root {
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .custom-list-input__select .MuiSelect-select {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    font-size: 0.8125rem;
+  }
+}

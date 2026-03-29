@@ -42,7 +42,7 @@ export const SIDEBAR_ITEMS = [
       {
         name: "Administration",
         icon: DollarSign,
-        href: "/employee-adminstration",
+        href: "/administration",
       },
       {
         name: "Operational Staff",

@@ -1,0 +1,45 @@
+.progress-bar {
+  width: 100%;
+
+  &--group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+  }
+
+  &--with-header {
+    margin-bottom: 0;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  &__body {
+    width: 100%;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  &__track-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__side-text {
+    line-height: 1;
+  }
+
+  &__track {
+    width: 100%;
+  }
+}
