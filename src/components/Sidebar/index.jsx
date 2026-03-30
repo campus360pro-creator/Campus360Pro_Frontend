@@ -7,6 +7,7 @@ import {
   ListItemButton,
   ListItemText,
   Popover,
+  Tooltip,
 } from "@mui/material";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import CustomListInput from "../Form/Select";
@@ -32,6 +33,16 @@ function pathMatches(basePath, currentPath) {
 function sectionHasActiveChild(item, pathname) {
   if (!item.subItems?.length) return false;
   return item.subItems.some((sub) => pathMatches(sub.href, pathname));
+}
+
+/** Tooltip for collapsed top-level links; optional parentName (or parent) prefixes the label. */
+function sidebarLeafTooltip(item) {
+  const parent = item.parentName ?? item.parent;
+  return parent ? `${parent} · ${item.name}` : item.name;
+}
+
+function sidebarSubItemTooltip(sectionItem, subItem) {
+  return `${sectionItem.name} — ${subItem.name}`;
 }
 
 export default function Sidebar() {
@@ -230,11 +241,19 @@ export default function Sidebar() {
                       }}
                     >
                       {!isSidebarOpen && (
-                        <ItemIcon
-                          size={20}
-                          className="sidebar__icon"
-                          aria-hidden
-                        />
+                        <Tooltip
+                          title={item.name}
+                          arrow
+                          placement="right"
+                        >
+                          <span className="sidebar__tooltip-icon-wrap">
+                            <ItemIcon
+                              size={20}
+                              className="sidebar__icon"
+                              aria-hidden
+                            />
+                          </span>
+                        </Tooltip>
                       )}
                       {isSidebarOpen && (
                         <span className="sidebar__text sidebar__dropdown-label">
@@ -267,19 +286,27 @@ export default function Sidebar() {
                           transition={{ duration: 0.2 }}
                         >
                           {item.subItems.map((subItem) => (
-                            <NavLink
-                              to={subItem.href}
+                            <Tooltip
                               key={subItem.href}
-                              className={({ isActive }) =>
-                                `sidebar__link${isActive ? " sidebar__link--active" : ""}`
-                              }
+                              title={sidebarSubItemTooltip(item, subItem)}
+                              arrow
+                              placement="right"
                             >
-                              <div className="sidebar__item sidebar__subitem">
-                                <span className="sidebar__text sidebar__subitem-text">
-                                  {subItem.name}
-                                </span>
-                              </div>
-                            </NavLink>
+                              <span className="sidebar__tooltip-row-wrap">
+                                <NavLink
+                                  to={subItem.href}
+                                  className={({ isActive }) =>
+                                    `sidebar__link${isActive ? " sidebar__link--active" : ""}`
+                                  }
+                                >
+                                  <div className="sidebar__item sidebar__subitem">
+                                    <span className="sidebar__text sidebar__subitem-text">
+                                      {subItem.name}
+                                    </span>
+                                  </div>
+                                </NavLink>
+                              </span>
+                            </Tooltip>
                           ))}
                         </motion.div>
                       )}
@@ -295,11 +322,13 @@ export default function Sidebar() {
                   >
                     <div className="sidebar__item">
                       {!isSidebarOpen && (
-                        <ItemIcon
+                      <Tooltip title={item.name} arrow placement="right">
+                          <ItemIcon
                           size={20}
                           className="sidebar__icon"
                           aria-hidden
                         />
+                      </Tooltip>
                       )}
                       {isSidebarOpen && (
                         <span className="sidebar__text">{item.name}</span>
@@ -320,7 +349,13 @@ export default function Sidebar() {
         anchorOrigin={{ vertical: "top", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "left" }}
         disableRestoreFocus
+        hideBackdrop
         slotProps={{
+          root: {
+            sx: {
+              pointerEvents: "none",
+            },
+          },
           paper: {
             className: "sidebar__popover-paper",
             elevation: 8,
@@ -365,6 +400,7 @@ export default function Sidebar() {
                       component={NavLink}
                       to={subItem.href}
                       className="sidebar__popover-item"
+                      title={sidebarSubItemTooltip(popover.item, subItem)}
                       selected={isSubActive}
                       onClick={closePopover}
                       sx={{

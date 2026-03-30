@@ -110,6 +110,18 @@
     margin-bottom: 0.25rem;
   }
 
+  &__tooltip-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+
+  &__tooltip-row-wrap {
+    display: block;
+    width: 100%;
+  }
+
   &__dropdown {
     margin-bottom: 0.25rem;
   }

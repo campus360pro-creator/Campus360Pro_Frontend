@@ -138,7 +138,6 @@ export default function DataTable({
               key="delete"
               icon={<DeleteOutlineIcon />}
               label="Delete"
-              sx={{ color: "error.main" }}
               onClick={() => handleDelete(id)}
             />,
           );
@@ -225,6 +224,7 @@ export default function DataTable({
         columns={mergedColumns}
         checkboxSelection={checkboxSelection}
         disableRowSelectionOnClick
+        showToolbar 
         {...rowEditProps}
         initialState={mergedInitialState}
         pageSizeOptions={pageSizeOptions}

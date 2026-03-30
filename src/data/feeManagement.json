@@ -80,5 +80,285 @@
         "defaultValue": "january"
       }
     }
-  ]
+  ],
+  "overview": {
+    "recentPayments": [
+      {
+        "studentName": "Alice Johnson",
+        "subtitle": "Tuition Fee",
+        "amount": "$5000",
+        "status": "Paid",
+        "statusColorScheme": "completed"
+      },
+      {
+        "studentName": "Alice Johnson",
+        "subtitle": "Tuition Fee",
+        "amount": "$5000",
+        "status": "Paid",
+        "statusColorScheme": "completed"
+      },
+      {
+        "studentName": "Alice Johnson",
+        "subtitle": "Tuition Fee",
+        "amount": "$5000",
+        "status": "Paid",
+        "statusColorScheme": "completed"
+      },
+      {
+        "studentName": "Alice Johnson",
+        "subtitle": "Tuition Fee",
+        "amount": "$5000",
+        "status": "Paid",
+        "statusColorScheme": "completed"
+      },
+      {
+        "studentName": "Alice Johnson",
+        "subtitle": "Tuition Fee",
+        "amount": "$5000",
+        "status": "Paid",
+        "statusColorScheme": "completed"
+      },
+      {
+        "studentName": "Bob Smith",
+        "subtitle": "Tuition Fee",
+        "amount": "$3000",
+        "status": "Partial",
+        "statusColorScheme": "yellow"
+      }
+    ],
+    "overduePayments": [
+      {
+        "studentName": "Carol White",
+        "subtitle": "Grade 11",
+        "amount": "$5500",
+        "status": "Overdue",
+        "statusColorScheme": "danger"
+      },
+      {
+        "studentName": "Frank Wilson",
+        "subtitle": "Grade 9",
+        "amount": "$4500",
+        "status": "Overdue",
+        "statusColorScheme": "danger"
+      }
+    ]
+  },
+  "students": {
+    "gradeOptions": [
+      { "label": "All Grades", "value": "" },
+      { "label": "Grade 9", "value": "9" },
+      { "label": "Grade 10", "value": "10" },
+      { "label": "Grade 11", "value": "11" },
+      { "label": "Grade 12", "value": "12" }
+    ],
+    "sectionOptions": [
+      { "label": "All Sections", "value": "" },
+      { "label": "Section A", "value": "A" },
+      { "label": "Section B", "value": "B" },
+      { "label": "Section C", "value": "C" }
+    ],
+    "statusOptions": [
+      { "label": "All Status", "value": "" },
+      { "label": "Active", "value": "Active" },
+      { "label": "Pending", "value": "Pending" },
+      { "label": "Overdue", "value": "Overdue" }
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "studentId": "STU-1001",
+        "studentLink": "/student-management/stu-1001",
+        "name": "Priya Sharma",
+        "grade": "10",
+        "section": "A",
+        "totalFee": "$5,200",
+        "paid": "$4,800",
+        "balance": "$400",
+        "totalDiscount": "$150",
+        "status": "Active",
+        "statusScheme": "completed",
+        "lastPayment": "Mar 12, 2026"
+      },
+      {
+        "id": 2,
+        "studentId": "STU-1024",
+        "studentLink": "/student-management/stu-1024",
+        "name": "Arjun Mehta",
+        "grade": "11",
+        "section": "B",
+        "totalFee": "$6,100",
+        "paid": "$3,200",
+        "balance": "$2,900",
+        "totalDiscount": "$0",
+        "status": "Pending",
+        "statusScheme": "yellow",
+        "lastPayment": "Feb 28, 2026"
+      },
+      {
+        "id": 3,
+        "studentId": "STU-1088",
+        "studentLink": "/student-management/stu-1088",
+        "name": "Sofia Garcia",
+        "grade": "9",
+        "section": "A",
+        "totalFee": "$4,850",
+        "paid": "$4,850",
+        "balance": "$0",
+        "totalDiscount": "$275",
+        "status": "Active",
+        "statusScheme": "completed",
+        "lastPayment": "Mar 5, 2026"
+      },
+      {
+        "id": 4,
+        "studentId": "STU-1156",
+        "studentLink": "/student-management/stu-1156",
+        "name": "James Okonkwo",
+        "grade": "12",
+        "section": "C",
+        "totalFee": "$7,400",
+        "paid": "$2,000",
+        "balance": "$5,400",
+        "totalDiscount": "$100",
+        "status": "Overdue",
+        "statusScheme": "danger",
+        "lastPayment": "Jan 18, 2026"
+      },
+      {
+        "id": 5,
+        "studentId": "STU-1192",
+        "studentLink": "/student-management/stu-1192",
+        "name": "Hina Ahmed",
+        "grade": "10",
+        "section": "B",
+        "totalFee": "$5,000",
+        "paid": "$2,500",
+        "balance": "$2,500",
+        "totalDiscount": "$50",
+        "status": "Pending",
+        "statusScheme": "yellow",
+        "lastPayment": "Mar 1, 2026"
+      }
+    ]
+  },
+  "payments": {
+    "feeTypeOptions": [
+      { "label": "All fee types", "value": "" },
+      { "label": "Tuition", "value": "Tuition" },
+      { "label": "Transport", "value": "Transport" },
+      { "label": "Lab", "value": "Lab" },
+      { "label": "Sports", "value": "Sports" }
+    ],
+    "statusOptions": [
+      { "label": "All status", "value": "" },
+      { "label": "Paid", "value": "Paid" },
+      { "label": "Pending", "value": "Pending" },
+      { "label": "Failed", "value": "Failed" }
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "student": "Priya Sharma",
+        "studentLink": "/student-management/stu-1001",
+        "feeType": "Tuition",
+        "amount": "$2,400",
+        "date": "Mar 10, 2026",
+        "status": "Paid",
+        "statusScheme": "completed",
+        "transactionId": "TXN-88421"
+      },
+      {
+        "id": 2,
+        "student": "Arjun Mehta",
+        "studentLink": "/student-management/stu-1024",
+        "feeType": "Transport",
+        "amount": "$480",
+        "date": "Mar 8, 2026",
+        "status": "Pending",
+        "statusScheme": "yellow",
+        "transactionId": "TXN-88409"
+      },
+      {
+        "id": 3,
+        "student": "Sofia Garcia",
+        "studentLink": "/student-management/stu-1088",
+        "feeType": "Tuition",
+        "amount": "$1,200",
+        "date": "Mar 5, 2026",
+        "status": "Paid",
+        "statusScheme": "completed",
+        "transactionId": "TXN-88352"
+      },
+      {
+        "id": 4,
+        "student": "James Okonkwo",
+        "studentLink": "/student-management/stu-1156",
+        "feeType": "Lab",
+        "amount": "$350",
+        "date": "Mar 1, 2026",
+        "status": "Failed",
+        "statusScheme": "danger",
+        "transactionId": "TXN-88201"
+      },
+      {
+        "id": 5,
+        "student": "Hina Ahmed",
+        "studentLink": "/student-management/stu-1192",
+        "feeType": "Sports",
+        "amount": "$200",
+        "date": "Feb 26, 2026",
+        "status": "Paid",
+        "statusScheme": "completed",
+        "transactionId": "TXN-88188"
+      },
+      {
+        "id": 6,
+        "student": "Carol White",
+        "studentLink": "/student-management/stu-2001",
+        "feeType": "Tuition",
+        "amount": "$3,100",
+        "date": "Feb 20, 2026",
+        "status": "Pending",
+        "statusScheme": "yellow",
+        "transactionId": "TXN-88140"
+      }
+    ]
+  },
+  "reports": {
+    "revenueAnalytics": [
+      {
+        "label": "This Month",
+        "value": "$45,230"
+      },
+      {
+        "label": "Last Month",
+        "value": "$38,450"
+      },
+      {
+        "label": "Growth",
+        "value": "+17.6%",
+        "emphasis": "positive"
+      }
+    ],
+    "collectionEfficiency": [
+      {
+        "label": "On-time Payments",
+        "percentage": 79,
+        "barColor": "#ca8a04",
+        "trackColor": "var(--hover)"
+      },
+      {
+        "label": "Partial Payments",
+        "percentage": 42,
+        "barColor": "#ea580c",
+        "trackColor": "var(--hover)"
+      },
+      {
+        "label": "Overdue",
+        "percentage": 5,
+        "barColor": "#dc2626",
+        "trackColor": "var(--hover)"
+      }
+    ]
+  }
 }
