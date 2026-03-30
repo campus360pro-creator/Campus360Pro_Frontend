@@ -1,9 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 import { Box } from "@mui/material";
-import MuiLink from "@mui/material/Link";
-import { Link as RouterLink } from "react-router-dom";
 import DataTable, { createChipStatusRenderCell } from "../../../../components/table";
 import feeManagementData from "../../../../data/feeManagement.json";
+import Typography from "../../../../components/Typography";
 import "../styles.scss";
 
 const PAYMENT_STATUS_TO_SCHEME = {
@@ -70,18 +69,15 @@ export default function Payments() {
         flex: 1,
         editable: false,
         renderCell: (params) => (
-          <MuiLink
-            component={RouterLink}
+          <Typography
             to={params.row.studentLink || "#"}
             underline="hover"
-            sx={{
-              color: "var(--primary)",
-              fontWeight: 500,
-              fontSize: "0.8125rem",
-            }}
+            customColor="var(--primary)"
+            weight="medium"
+            size="md"
           >
             {params.value}
-          </MuiLink>
+          </Typography>
         ),
       },
       {

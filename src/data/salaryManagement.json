@@ -4,6 +4,199 @@
     "monthlyPayroll": "₹2.4L",
     "pendingAdvances": 1,
     "processedThisMonth": 0
+  },
+  "employees": {
+    "rows": [
+      {
+        "id": 1,
+        "employee": "Ananya Reddy",
+        "employeeLink": "/hr/employees/emp-2401",
+        "designation": "Senior Teacher",
+        "basicSalary": "₹55,000",
+        "allowances": "₹12,500",
+        "deductions": "₹8,200",
+        "netSalary": "₹59,300",
+        "status": "Active",
+        "statusScheme": "completed"
+      },
+      {
+        "id": 2,
+        "employee": "Karthik Nair",
+        "employeeLink": "/hr/employees/emp-2402",
+        "designation": "Lab Assistant",
+        "basicSalary": "₹28,000",
+        "allowances": "₹4,200",
+        "deductions": "₹3,100",
+        "netSalary": "₹29,100",
+        "status": "Active",
+        "statusScheme": "completed"
+      },
+      {
+        "id": 3,
+        "employee": "Meera Iyer",
+        "employeeLink": "/hr/employees/emp-2403",
+        "designation": "Accounts Officer Payroll",
+        "basicSalary": "₹62,000",
+        "allowances": "₹10,000",
+        "deductions": "₹14,500",
+        "netSalary": "₹57,500",
+        "status": "On Leave",
+        "statusScheme": "yellow"
+      },
+      {
+        "id": 4,
+        "employee": "Rahul Verma",
+        "employeeLink": "/hr/employees/emp-2404",
+        "designation": "Junior Administrator",
+        "basicSalary": "₹35,000",
+        "allowances": "₹5,500",
+        "deductions": "₹4,800",
+        "netSalary": "₹35,700",
+        "status": "Probation review",
+        "statusScheme": "muted"
+      },
+      {
+        "id": 5,
+        "employee": "Sunita Joshi",
+        "employeeLink": "/hr/employees/emp-2405",
+        "designation": "Head of Department",
+        "basicSalary": "₹78,000",
+        "allowances": "₹18,000",
+        "deductions": "₹22,400",
+        "netSalary": "₹73,600",
+        "status": "Active",
+        "statusScheme": "completed"
+      }
+    ]
+  },
+  "advances": {
+    "rows": [
+      {
+        "id": 1,
+        "employee": "Karthik Nair",
+        "amount": "₹15,000",
+        "requestDate": "Mar 12, 2026",
+        "approvedDate": "—",
+        "reason": "Medical emergency",
+        "status": "Pending",
+        "statusScheme": "yellow"
+      },
+      {
+        "id": 2,
+        "employee": "Meera Iyer",
+        "amount": "₹8,500",
+        "requestDate": "Mar 8, 2026",
+        "approvedDate": "Mar 9, 2026",
+        "reason": "Family travel",
+        "status": "Approved",
+        "statusScheme": "completed"
+      },
+      {
+        "id": 3,
+        "employee": "Ananya Reddy",
+        "amount": "₹20,000",
+        "requestDate": "Mar 5, 2026",
+        "approvedDate": "—",
+        "reason": "Home repairs",
+        "status": "Pending",
+        "statusScheme": "yellow"
+      },
+      {
+        "id": 4,
+        "employee": "Rahul Verma",
+        "amount": "₹5,000",
+        "requestDate": "Feb 28, 2026",
+        "approvedDate": "Feb 28, 2026",
+        "reason": "Short-term need",
+        "status": "Rejected",
+        "statusScheme": "danger"
+      }
+    ]
+  },
+  "reports": {
+    "cards": [
+      {
+        "id": "monthlyPayroll",
+        "title": "Monthly Payroll Report",
+        "subtitle": "Detailed salary breakdown",
+        "buttonText": "Generate Report"
+      },
+      {
+        "id": "taxSummary",
+        "title": "Tax Summary",
+        "subtitle": "Tax deductions report",
+        "buttonText": "Generate Report"
+      },
+      {
+        "id": "advancePayments",
+        "title": "Advance Payments",
+        "subtitle": "Advance salary report",
+        "buttonText": "Generate Report"
+      }
+    ],
+    "analytics": {
+      "title": "Payroll Analytics",
+      "subtitle": "Monthly salary distribution and trends",
+      "placeholderText": "Analytics chart would be displayed here"
+    }
+  },
+  "history": {
+    "monthOptions": [
+      { "label": "October", "value": "october" },
+      { "label": "November", "value": "november" }
+    ],
+    "yearOptions": [
+      { "label": "2025", "value": "2025" },
+      { "label": "2026", "value": "2026" }
+    ],
+    "selectedPeriod": {
+      "title": "October 2025",
+      "subtitle": "Selected Period"
+    },
+    "summary": {
+      "totalEmployees": 3,
+      "processed": 1,
+      "pending": 1,
+      "totalAmount": "₹252,725",
+      "buttonText": "Generate Report"
+    },
+    "table": {
+      "toolbarText": "3 employees • Total: ₹252,725",
+      "processAllText": "Process All",
+      "processButtonText": "Process",
+      "rows": [
+        {
+          "id": 1,
+          "employeeName": "John Smith",
+          "employeeId": "EMP001",
+          "netSalary": "₹81,375",
+          "status": "Processed",
+          "statusScheme": "completed",
+          "processable": false,
+          "avatarText": "JS"
+        },
+        {
+          "id": 2,
+          "employeeName": "Sarah Johnson",
+          "employeeId": "EMP002",
+          "netSalary": "₹99,425",
+          "status": "Approved",
+          "statusScheme": "primary",
+          "processable": false,
+          "avatarText": "SJ"
+        },
+        {
+          "id": 3,
+          "employeeName": "Mike Davis",
+          "employeeId": "EMP003",
+          "netSalary": "₹71,925",
+          "status": "Pending",
+          "statusScheme": "yellow",
+          "processable": true,
+          "avatarText": "MD"
+        }
+      ]
+    }
   }
 }
 

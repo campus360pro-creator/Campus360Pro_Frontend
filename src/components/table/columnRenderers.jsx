@@ -1,5 +1,5 @@
-import Link from "@mui/material/Link";
 import ChipComponent from "../Chips";
+import Typography from "../Typography";
 
 /**
  * Use as column.renderCell — e.g. `renderCell: createLinkRenderCell({ getHref: (row) => \`/users/\${row.id}\` })`
@@ -13,15 +13,17 @@ export function createLinkRenderCell({
     const href = getHref(params.row);
     const label = getLabel(params);
     return (
-      <Link
-        href={href}
+      <Typography
+        // Use SPA navigation for internal links; fallback to normal href for external.
+        to={!external ? href : undefined}
+        href={external ? href : undefined}
         underline="hover"
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener noreferrer" : undefined}
-        sx={{ color: "var(--primary)", fontWeight: 500, fontSize: "0.8125rem" }}
+        customColor="var(--primary)"
+        weight="medium"
+        size="md"
       >
         {label}
-      </Link>
+      </Typography>
     );
   };
 }

@@ -11,6 +11,10 @@ import Typography from "../../../components/Typography";
 import salaryManagementData from "../../../data/salaryManagement.json";
 import Popup from "../../../components/Popup";
 import { validateForm } from "../../../helpers/validation";
+import Employees from "./tabs/employees";
+import Advances from "./tabs/advances";
+import Reports from "./tabs/reports";
+import History from "./tabs/history";
 
 const SALARY_TAB_ITEMS = [
   { value: "employees", label: "Employees" },
@@ -321,10 +325,10 @@ export default function SalaryManagement() {
         />
 
         <Box mt={2} className="salary-mgmt__tab-body">
-          {activeTab === "employees" && <div>Employees Content</div>}
-          {activeTab === "advances" && <div>Advances Content</div>}
-          {activeTab === "reports" && <div>Reports Content</div>}
-          {activeTab === "history" && <div>History Content</div>}
+          {activeTab === "employees" && <Employees />}
+          {activeTab === "advances" && <Advances />}
+          {activeTab === "reports" && <Reports />}
+          {activeTab === "history" && <History />}
         </Box>
       </Box>
     </Box>

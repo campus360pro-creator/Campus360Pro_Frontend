@@ -15,10 +15,7 @@ import "./styles.scss";
 export const DATA_GRID_ACTIONS_FIELD = "__actions";
 
 /**
- * MUI X DataGrid wrapper.
- *
- * Custom cells: set `renderCell` on column defs, or use `createLinkRenderCell` / `createChipStatusRenderCell`
- * from `./columnRenderers.jsx` (re-exported below).
+
  *
  * @param {boolean} [showActionsColumn=false] — Edit / Delete (and Save / Cancel in row edit mode). Shown only if at least one handler is provided.
  * @param {(newRow, oldRow) => any | Promise<any>} [onProcessRowUpdate] — Enables row edit mode; Edit opens inline inputs for columns with `editable: true`.

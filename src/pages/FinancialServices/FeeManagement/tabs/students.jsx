@@ -1,12 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
 import { Box } from "@mui/material";
-import MuiLink from "@mui/material/Link";
 import { Search } from "lucide-react";
-import { Link as RouterLink } from "react-router-dom";
 import DataTable, { createChipStatusRenderCell } from "../../../../components/table";
 import Button from "../../../../components/Form/Button";
 import Input from "../../../../components/Form/Input";
 import CustomListInput from "../../../../components/Form/Select";
+import Typography from "../../../../components/Typography";
 import feeManagementData from "../../../../data/feeManagement.json";
 import "../styles.scss";
 
@@ -98,18 +97,15 @@ export default function Students() {
         flex: 0.6,
         editable: false,
         renderCell: (params) => (
-          <MuiLink
-            component={RouterLink}
+          <Typography
             to={params.row.studentLink || "#"}
             underline="hover"
-            sx={{
-              color: "var(--primary)",
-              fontWeight: 500,
-              fontSize: "0.8125rem",
-            }}
+            customColor="var(--primary)"
+            weight="medium"
+            size="md"
           >
             {params.value}
-          </MuiLink>
+          </Typography>
         ),
       },
       {
