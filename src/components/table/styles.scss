@@ -1,4 +1,8 @@
 .data-table-shell {
+  .MuiDataGrid-columnsManagementScrollArea {
+    max-height: min(70vh, 520px);
+  }
+
   .MuiDataGrid-root {
     --DataGrid-rowBorderColor: var(--border);
     border: none;
