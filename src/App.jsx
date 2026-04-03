@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import PageLayout from "./layout/PageLayout";
 import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
@@ -25,6 +25,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="/home" element={<Home />} />
           <Route path="/admission" element={<Admissions />} />
+          <Route path="/employees" element={<Navigate to="/teachers" replace />} />
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/administration" element={<Administration />} />
           <Route path="/operational-staff" element={<OperationalStaff />} />

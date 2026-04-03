@@ -1,0 +1,250 @@
+.admissions-stepper {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  &__dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid #cfd8e3;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    color: #5a667a;
+    background: #fff;
+  }
+
+  &__dot--active,
+  &__dot--done {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  &__label {
+    font-size: 12px;
+    color: #5a667a;
+  }
+}
+
+.admission-card {
+  background: #fff;
+  border: 1px solid #e5ebf2;
+  border-radius: 12px;
+  padding: 20px;
+
+  &__title {
+    margin: 0 0 16px;
+    font-size: 22px;
+    color: #1f2937;
+  }
+
+  &--success {
+    text-align: center;
+  }
+}
+
+.admission-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  &--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__full {
+    grid-column: 1 / -1;
+  }
+}
+
+.admission-section-title {
+  margin: 18px 0 10px;
+  font-size: 16px;
+  color: #334155;
+}
+
+.admission-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.admission-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  margin: 8px 0 12px;
+}
+
+.admission-radio-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0;
+}
+
+.admission-radio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admission-label {
+  font-weight: 600;
+}
+
+.admission-error {
+  margin: 4px 0 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.admission-note {
+  font-size: 14px;
+  color: #475569;
+}
+
+.admission-docs {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  &__row {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+.admission-total {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.review-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+
+  &__item {
+    border: 1px solid #d1d9e6;
+    background: #fff;
+    color: #475569;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  &__item--active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #eef2ff;
+  }
+}
+
+.review-content {
+  border: 1px solid #e5ebf2;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.review-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef2f7;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 32px;
+}
+
+.success-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+
+  div {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  span {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  strong {
+    color: #0f172a;
+  }
+}
+
+@media (max-width: 992px) {
+  .admissions-stepper {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .admission-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .admission-grid--2,
+  .admission-grid--3,
+  .success-grid {
+    grid-template-columns: 1fr;
+  }
+  .admission-actions {
+    justify-content: stretch;
+    > button {
+      flex: 1;
+    }
+  }
+}
