@@ -1,0 +1,219 @@
+﻿.teachers-table {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  &__back {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #374151;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #f9fafb;
+    }
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  &__stats {
+    display: flex;
+    gap: 12px;
+    color: #374151;
+    font-size: 13px;
+
+    span {
+      color: #6b7280;
+      margin-right: 4px;
+    }
+  }
+
+  &__container {
+    overflow-x: auto;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    max-height: 360px;
+    -webkit-overflow-scrolling: touch;
+
+    // Custom horizontal scrollbar for beauty and visibility
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+
+      &:hover {
+        background: #94a3b8;
+      }
+    }
+
+    // Vertical scrollbar
+    &::-webkit-scrollbar:vertical {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track:vertical {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb:vertical {
+      background: #cbd5e1;
+      border-radius: 4px;
+
+      &:hover {
+        background: #94a3b8;
+      }
+    }
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto; // Auto layout to size columns based on content
+
+    thead th {
+      text-align: left;
+      font-weight: 600;
+      color: #6b7280;
+      font-size: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      white-space: nowrap; // Keep headers non-wrapping as they are short
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 14px;
+      color: #111827;
+      white-space: nowrap; // Prevent wrapping to force horizontal scroll for long content
+      // Removed overflow: hidden and text-overflow: ellipsis to show full content via scroll
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: #f9fafb;
+      }
+    }
+  }
+
+  // Mobile responsiveness
+  @media (max-width: 768px) {
+    &__container {
+      overflow-x: auto; // Ensure horizontal scroll on mobile
+      border-radius: 8px;
+    }
+
+    &__table {
+      thead th {
+        font-size: 11px;
+        padding: 10px 12px;
+        white-space: nowrap;
+      }
+
+      tbody td {
+        font-size: 13px;
+        padding: 10px 12px;
+        white-space: nowrap; // Maintain no wrapping on mobile
+      }
+    }
+  }
+
+  // Very small screens
+  @media (max-width: 480px) {
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    &__stats {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  // Desktop: increase visible table height
+  @media (min-width: 1024px) {
+    &__container {
+      max-height: 520px;
+    }
+  }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e0e7ff;
+    color: #3730a3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &--active {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    &--on-duty {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    &--on-leave {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    &--inactive {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+  }
+}

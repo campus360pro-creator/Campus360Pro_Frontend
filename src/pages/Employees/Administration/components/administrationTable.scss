@@ -1,0 +1,259 @@
+﻿.administration-table {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  &__stats {
+    display: flex;
+    gap: 12px;
+    color: #374151;
+    font-size: 13px;
+
+    span {
+      color: #6b7280;
+      margin-right: 4px;
+    }
+  }
+
+  &__container {
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    max-height: 360px;
+    -webkit-overflow-scrolling: touch;
+    // Add subtle shadow for beauty on scroll
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  &__table {
+    width: max-content; // Allows table to expand based on content for horizontal scroll
+    min-width: 100%; // Ensures it takes at least full container width
+    border-collapse: collapse;
+    table-layout: auto; // Auto layout so columns size to content, no clipping
+
+    thead th {
+      text-align: left;
+      font-weight: 600;
+      color: #6b7280;
+      font-size: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      white-space: nowrap; // Prevent wrapping in header
+      position: sticky;
+      top: 0;
+      background: #fff; // Ensure header background on scroll
+      z-index: 2; // Layer above body
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); // Subtle shadow for fixed header beauty
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 14px;
+      color: #111827;
+      white-space: nowrap; // Keep nowrap for full content visibility on horizontal scroll
+      // Removed: overflow: hidden; text-overflow: ellipsis; ΓÇö now content drives width
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background-color 0.2s ease; // Smooth hover for beauty
+
+      &:hover {
+        background-color: #f9fafb;
+      }
+    }
+  }
+
+  // Mobile responsiveness: allow wrapping to reduce horizontal scroll need, but keep xscroll if content is very long
+  @media (max-width: 640px) {
+    &__table {
+      min-width: auto; // Let it fit more naturally
+    }
+
+    &__table thead th {
+      font-size: 11px;
+      padding: 10px 12px;
+    }
+
+    &__table tbody td {
+      font-size: 13px;
+      padding: 10px 12px;
+      white-space: normal; // Allow wrapping on mobile for better UX
+      word-break: break-word;
+    }
+  }
+
+  // Desktop: increase visible table height
+  @media (min-width: 1024px) {
+    &__container {
+      max-height: 520px;
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    &--active { background: #d1fae5; color: #065f46; }
+    &--inactive { background: #fee2e2; color: #991b1b; }
+  }
+}
+// .administration-table {
+//   &__header {
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+//     gap: 12px;
+//     flex-wrap: wrap;
+//     margin-bottom: 12px;
+//   }
+
+//   &__title {
+//     font-size: 16px;
+//     font-weight: 600;
+//     color: #111827;
+//   }
+
+//   &__stats {
+//     display: flex;
+//     gap: 12px;
+//     color: #374151;
+//     font-size: 13px;
+
+//     span {
+//       color: #6b7280;
+//       margin-right: 4px;
+//     }
+//   }
+
+//   &__container {
+//     overflow: auto;
+//     background: #fff;
+//     border: 1px solid #e5e7eb;
+//     border-radius: 12px;
+//     max-height: 360px;
+//     display: grid;
+//     grid-template-rows: auto 1fr;
+//     -webkit-overflow-scrolling: touch;
+//   }
+
+//   &__table {
+//     width: 100%;
+//     min-width: 700px;
+//     border-collapse: collapse;
+//     table-layout: fixed;
+
+//     thead th {
+//       text-align: left;
+//       font-weight: 600;
+//       color: #6b7280;
+//       font-size: 12px;
+//       padding: 12px 16px;
+//       border-bottom: 1px solid #e5e7eb;
+//       white-space: nowrap;
+//       overflow: hidden;
+//       text-overflow: ellipsis;
+//     }
+
+//     // Column widths
+//     thead th:nth-child(1) { width: 12%; } // ID
+//     thead th:nth-child(2) { width: 25%; } // Name
+//     thead th:nth-child(3) { width: 20%; } // Position
+//     thead th:nth-child(4) { width: 20%; } // Department
+//     thead th:nth-child(5) { width: 13%; } // Contact
+//     thead th:nth-child(6) { width: 10%; } // Status
+
+//     tbody {
+//       display: block;
+//       overflow-y: auto;
+//       max-height: 312px;
+//     }
+
+//     thead, tbody tr {
+//       display: table;
+//       width: 100%;
+//       table-layout: fixed;
+//     }
+
+//     tbody td {
+//       padding: 12px 16px;
+//       border-bottom: 1px solid #f3f4f6;
+//       font-size: 14px;
+//       color: #111827;
+//       white-space: nowrap;
+//       overflow: hidden;
+//       text-overflow: ellipsis;
+//     }
+
+//     // Match column widths
+//     tbody td:nth-child(1) { width: 12%; }
+//     tbody td:nth-child(2) { width: 25%; }
+//     tbody td:nth-child(3) { width: 20%; }
+//     tbody td:nth-child(4) { width: 20%; }
+//     tbody td:nth-child(5) { width: 13%; }
+//     tbody td:nth-child(6) { width: 10%; }
+
+//     tbody tr {
+//       cursor: pointer;
+//       transition: background-color 0.2s;
+
+//       &:hover {
+//         background-color: #f9fafb;
+//       }
+//     }
+//   }
+
+//   // Mobile responsiveness
+//   @media (max-width: 640px) {
+//     &__table {
+//       table-layout: auto;
+//       min-width: 600px;
+//     }
+
+//     &__table thead th {
+//       font-size: 11px;
+//       padding: 10px 12px;
+//     }
+
+//     &__table tbody td {
+//       font-size: 13px;
+//       padding: 10px 12px;
+//       white-space: normal;
+//       word-break: break-word;
+//     }
+//   }
+
+//   // Desktop: increase visible table height
+//   @media (min-width: 1024px) {
+//     &__container {
+//       max-height: 520px;
+//     }
+//     &__table tbody {
+//       max-height: 472px;
+//     }
+//   }
+
+//   &__badge {
+//     display: inline-block;
+//     padding: 4px 8px;
+//     border-radius: 999px;
+//     font-size: 12px;
+//     &--active { background: #d1fae5; color: #065f46; }
+//     &--inactive { background: #fee2e2; color: #991b1b; }
+//   }
+// }
+

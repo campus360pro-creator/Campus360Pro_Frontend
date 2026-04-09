@@ -1,0 +1,679 @@
+.container {
+  padding: 0;
+  max-height: 100vh;
+}
+
+.contentWrapper {
+  width: 100%;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  
+  @media (max-width: 768px) {
+    font-size: 24px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 20px;
+  }
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6B7280;
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #E5E7EB;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  @media (max-width: 768px) {
+    padding: 20px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 16px;
+    border-radius: 10px;
+  }
+}
+
+.cardContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.iconWrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  @media (max-width: 480px) {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+  
+  @media (max-width: 480px) {
+    font-size: 14px;
+  }
+}
+
+.cardCount {
+  font-size: 14px;
+  color: #6B7280;
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+  }
+}
+
+.tableHeader {
+  margin-bottom: 24px;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 16px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.btnPrimary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  &:hover {
+    background-color: var(--light-primary);
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  
+  @media (min-width: 700px) {
+    flex-wrap: nowrap;
+  }
+}
+
+.searchBox {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+  
+  @media (min-width: 700px) {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9CA3AF;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 14px 10px 42px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.select {
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  min-width: 150px;
+  
+  @media (min-width: 700px) {
+    min-width: 150px;
+    flex: 0 1 auto;
+    max-width: 200px;
+  }
+}
+
+.tableWrapper {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #E5E7EB;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  padding: 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.td {
+  padding: 16px;
+  font-size: 14px;
+  color: #111827;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.nameTd {
+  font-weight: 600;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.statusActive {
+  background-color: #D1FAE5;
+  color: #065F46;
+}
+
+.statusInactive {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.viewBtn {
+  background: none;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.empty {
+  padding: 48px;
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 14px;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modalContent {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 0; // Allow flex shrinking
+
+  &.addStaffModal {
+    max-width: 800px;
+    max-height: 90vh;
+  }
+}
+
+.modalHeader {
+  padding: 24px;
+  padding-top: 24px;
+  padding-right: 48px;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0; // Prevent header from shrinking
+}
+
+.modalHeaderInfo {
+  flex: 1;
+}
+
+.modalName {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.modalRole {
+  font-size: 14px;
+  color: #6B7280;
+  margin-bottom: 8px;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f5f5f7;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #6B7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #e5e5e5;
+    color: #333;
+  }
+}
+
+.modalBody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px;
+  min-height: 0; // Allow flex shrinking
+  -webkit-overflow-scrolling: touch; // Smooth scrolling on iOS
+}
+
+// Ensure form inside modal participates in flex layout
+.modalContent form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  max-height: calc(90vh - 80px); // Total modal height minus header
+}
+
+.modalContent.addStaffModal form {
+  max-height: calc(90vh - 80px); // Same for add staff modal
+}
+
+.modalContent form .modalBody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  max-height: 100%; // Take available space in form
+}
+
+.modalContent form .modalFooter {
+  flex-shrink: 0;
+  margin-top: 0; // Remove auto margin since form handles layout
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infoGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.infoLabel {
+  font-size: 12px;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.infoValue {
+  font-size: 14px;
+  color: #111827;
+  font-weight: 400;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.badgePermanent {
+  background-color: #DBEAFE;
+  color: #1E40AF;
+}
+
+.badgeContract {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.badgeDaily {
+  background-color: #FCE7F3;
+  color: #831843;
+}
+
+.badgeOutsourced {
+  background-color: #E0E7FF;
+  color: #3730A3;
+}
+
+.modalFooter {
+  padding: 20px 24px;
+  border-top: 1px solid #E5E7EB;
+  display: flex;
+  gap: 12px;
+  background-color: #F9FAFB;
+  flex-shrink: 0; // Prevent footer from shrinking
+  margin-top: auto; // Push footer to bottom
+}
+
+.btnFooterPrimary {
+  flex: 1;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btnSecondary {
+  flex: 1;
+  background-color: #FFFFFF;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+// Responsive styles for modal
+@media (min-width: 701px) {
+  .modalContent form .modalBody {
+    // Ensure scrolling works on larger screens
+    // The flex layout will handle the height, but we need overflow
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 40px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modalContent {
+    max-width: 100%;
+    max-height: calc(100vh - 80px);
+    min-height: auto;
+  }
+  
+  .modalBody {
+    max-height: calc(100vh - 200px); // Reserve space for header and footer
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modalHeader {
+    padding: 20px;
+    padding-right: 44px;
+  }
+
+  .closeBtn {
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .modalBody {
+    padding: 20px;
+  }
+
+  .modalFooter {
+    padding: 16px 20px;
+    flex-direction: column;
+  }
+
+  .btnFooterPrimary,
+  .btnSecondary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 12px;
+    padding-top: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modalContent {
+    border-radius: 10px;
+    max-height: calc(100vh - 40px);
+    min-height: auto;
+  }
+  
+  .modalBody {
+    max-height: calc(100vh - 180px); // Reserve space for header and footer
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 20px; // Extra padding at bottom for better scrolling
+  }
+
+  .modalHeader {
+    padding: 16px;
+    padding-right: 40px;
+  }
+
+  .modalName {
+    font-size: 18px;
+  }
+
+  .closeBtn {
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    padding: 6px;
+  }
+
+  .modalBody {
+    padding: 16px;
+  }
+
+  .section {
+    margin-bottom: 24px;
+  }
+
+  .modalFooter {
+    padding: 12px 16px;
+  }
+}
+
+// Form styles for Add Staff Dialog
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 4px;
+
+  // Style red asterisk for required fields
+  .required-asterisk {
+    color: #DC2626;
+    font-weight: 600;
+    margin-left: 2px;
+  }
+}
+
+.errorMessage {
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+  display: block;
+}
+
+
+
+
+

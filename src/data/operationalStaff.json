@@ -1,0 +1,294 @@
+{
+  "categories": [
+    {
+      "id": "support-housekeeping",
+      "title": "Support & Housekeeping",
+      "count": 12,
+      "color": "#10B981"
+    },
+    {
+      "id": "security-safety",
+      "title": "Security & Safety",
+      "count": 8,
+      "color": "#F59E0B"
+    },
+    {
+      "id": "transport",
+      "title": "Transport",
+      "count": 6,
+      "color": "#3B82F6"
+    },
+    {
+      "id": "library-support",
+      "title": "Library Support",
+      "count": 4,
+      "color": "#8B5CF6"
+    },
+    {
+      "id": "lab-support",
+      "title": "Lab Support",
+      "count": 5,
+      "color": "#EC4899"
+    },
+    {
+      "id": "ground-event",
+      "title": "Ground & Event Support",
+      "count": 7,
+      "color": "#14B8A6"
+    }
+  ],
+  "staffByCategory": {
+    "transport": [
+      {
+        "id": 1,
+        "name": "Rajesh Kumar",
+        "role": "Driver",
+        "department": "Transport",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "15 Jan 2020",
+        "phone": "+91 98765 43210",
+        "emergencyContact": "+91 98765 43211",
+        "address": "H.No 12-3-45, Madhapur, Hyderabad, Telangana - 500081",
+        "assignedArea": "Route 3 - Gachibowli to School",
+        "supervisor": "Ramesh Reddy"
+      },
+      {
+        "id": 2,
+        "name": "Suresh Babu",
+        "role": "Driver",
+        "department": "Transport",
+        "employmentType": "Contract",
+        "shift": "Evening",
+        "status": "Active",
+        "joiningDate": "22 Mar 2021",
+        "phone": "+91 98765 43212",
+        "emergencyContact": "+91 98765 43213",
+        "address": "H.No 8-2-120, Banjara Hills, Hyderabad, Telangana - 500034",
+        "assignedArea": "Route 1 - Jubilee Hills to School",
+        "supervisor": "Ramesh Reddy"
+      },
+      {
+        "id": 3,
+        "name": "Venkat Rao",
+        "role": "Bus Attendant",
+        "department": "Transport",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "10 Jul 2019",
+        "phone": "+91 98765 43214",
+        "emergencyContact": "+91 98765 43215",
+        "address": "H.No 5-9-88, Kondapur, Hyderabad, Telangana - 500084",
+        "assignedArea": "Route 3 - Gachibowli to School",
+        "supervisor": "Ramesh Reddy"
+      },
+      {
+        "id": 4,
+        "name": "Mahesh Singh",
+        "role": "Driver",
+        "department": "Transport",
+        "employmentType": "Daily Wage",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "05 Sep 2022",
+        "phone": "+91 98765 43216",
+        "emergencyContact": "+91 98765 43217",
+        "address": null,
+        "assignedArea": "Route 2 - Miyapur to School",
+        "supervisor": "Ramesh Reddy"
+      },
+      {
+        "id": 5,
+        "name": "Ramesh Reddy",
+        "role": "Transport Supervisor",
+        "department": "Transport",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "01 Apr 2018",
+        "phone": "+91 98765 43218",
+        "emergencyContact": "+91 98765 43219",
+        "address": "H.No 15-7-203, Ameerpet, Hyderabad, Telangana - 500016",
+        "assignedArea": "All Routes - Transport Department",
+        "supervisor": "N/A"
+      },
+      {
+        "id": 6,
+        "name": "Krishna Murthy",
+        "role": "Bus Attendant",
+        "department": "Transport",
+        "employmentType": "Contract",
+        "shift": "Evening",
+        "status": "Inactive",
+        "joiningDate": "12 Nov 2020",
+        "phone": "+91 98765 43220",
+        "emergencyContact": "+91 98765 43221",
+        "address": "H.No 22-1-67, Begumpet, Hyderabad, Telangana - 500003",
+        "assignedArea": "Route 1 - Jubilee Hills to School",
+        "supervisor": "Ramesh Reddy"
+      }
+    ],
+    "support-housekeeping": [
+      {
+        "id": 7,
+        "name": "Lakshmi Devi",
+        "role": "Housekeeping Staff",
+        "department": "Support & Housekeeping",
+        "employmentType": "Outsourced",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "20 Mar 2021",
+        "phone": "+91 98765 43222",
+        "emergencyContact": "+91 98765 43223",
+        "address": "H.No 5-8-123, Kukatpally, Hyderabad, Telangana - 500072",
+        "assignedArea": "Building A - Ground Floor",
+        "supervisor": "Saritha Rani"
+      },
+      {
+        "id": 8,
+        "name": "Saritha Rani",
+        "role": "Housekeeping Supervisor",
+        "department": "Support & Housekeeping",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "15 Jan 2019",
+        "phone": "+91 98765 43224",
+        "emergencyContact": "+91 98765 43225",
+        "address": "H.No 9-3-45, Miyapur, Hyderabad, Telangana - 500049",
+        "assignedArea": "All Buildings - Housekeeping Department",
+        "supervisor": "N/A"
+      }
+    ],
+    "security-safety": [
+      {
+        "id": 9,
+        "name": "Prakash Kumar",
+        "role": "Security Guard",
+        "department": "Security & Safety",
+        "employmentType": "Contract",
+        "shift": "Night",
+        "status": "Active",
+        "joiningDate": "10 Aug 2019",
+        "phone": "+91 98765 43226",
+        "emergencyContact": "+91 98765 43227",
+        "address": null,
+        "assignedArea": "Main Gate",
+        "supervisor": "Ravi Shankar"
+      },
+      {
+        "id": 10,
+        "name": "Ravi Shankar",
+        "role": "Security Supervisor",
+        "department": "Security & Safety",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "01 Jun 2017",
+        "phone": "+91 98765 43228",
+        "emergencyContact": "+91 98765 43229",
+        "address": "H.No 18-4-90, SR Nagar, Hyderabad, Telangana - 500038",
+        "assignedArea": "Security Department - All Gates",
+        "supervisor": "N/A"
+      }
+    ],
+    "library-support": [
+      {
+        "id": 11,
+        "name": "Anitha Reddy",
+        "role": "Library Assistant",
+        "department": "Library Support",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "15 Aug 2020",
+        "phone": "+91 98765 43230",
+        "emergencyContact": "+91 98765 43231",
+        "address": "H.No 12-5-78, Secunderabad, Telangana - 500003",
+        "assignedArea": "Main Library",
+        "supervisor": "Priya Sharma"
+      },
+      {
+        "id": 12,
+        "name": "Priya Sharma",
+        "role": "Library Coordinator",
+        "department": "Library Support",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "10 Apr 2018",
+        "phone": "+91 98765 43232",
+        "emergencyContact": "+91 98765 43233",
+        "address": "H.No 7-2-99, Somajiguda, Hyderabad, Telangana - 500082",
+        "assignedArea": "Library Department",
+        "supervisor": "N/A"
+      }
+    ],
+    "lab-support": [
+      {
+        "id": 13,
+        "name": "Mohan Rao",
+        "role": "Lab Assistant",
+        "department": "Lab Support",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "01 Jul 2019",
+        "phone": "+91 98765 43234",
+        "emergencyContact": "+91 98765 43235",
+        "address": "H.No 10-3-56, Masab Tank, Hyderabad, Telangana - 500028",
+        "assignedArea": "Chemistry Lab",
+        "supervisor": "Srinivas Kumar"
+      },
+      {
+        "id": 14,
+        "name": "Srinivas Kumar",
+        "role": "Lab Technician",
+        "department": "Lab Support",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "15 Mar 2017",
+        "phone": "+91 98765 43236",
+        "emergencyContact": "+91 98765 43237",
+        "address": "H.No 14-8-120, Punjagutta, Hyderabad, Telangana - 500082",
+        "assignedArea": "All Labs",
+        "supervisor": "N/A"
+      }
+    ],
+    "ground-event": [
+      {
+        "id": 15,
+        "name": "Naresh Babu",
+        "role": "Groundskeeper",
+        "department": "Ground & Event Support",
+        "employmentType": "Contract",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "20 Jun 2020",
+        "phone": "+91 98765 43238",
+        "emergencyContact": "+91 98765 43239",
+        "address": "H.No 6-1-88, Erragadda, Hyderabad, Telangana - 500018",
+        "assignedArea": "Main Playground",
+        "supervisor": "Vijay Kumar"
+      },
+      {
+        "id": 16,
+        "name": "Vijay Kumar",
+        "role": "Event Coordinator",
+        "department": "Ground & Event Support",
+        "employmentType": "Permanent",
+        "shift": "Morning",
+        "status": "Active",
+        "joiningDate": "05 Jan 2019",
+        "phone": "+91 98765 43240",
+        "emergencyContact": "+91 98765 43241",
+        "address": "H.No 19-2-45, Lakdikapool, Hyderabad, Telangana - 500004",
+        "assignedArea": "Events & Grounds Department",
+        "supervisor": "N/A"
+      }
+    ]
+  }
+}
