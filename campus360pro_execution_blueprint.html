@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus360Pro — Complete Execution Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --bg2: #111827;
+    --bg3: #1a2236;
+    --border: #1f2d47;
+    --border2: #253450;
+    --accent: #3b82f6;
+    --accent2: #6366f1;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --accent6: #8b5cf6;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --tag-bg: #1e3a5f;
+    --tag-text: #60a5fa;
+    --green-bg: #064e3b;
+    --green-text: #34d399;
+    --yellow-bg: #451a03;
+    --yellow-text: #fbbf24;
+    --red-bg: #450a0a;
+    --red-text: #f87171;
+    --purple-bg: #2e1065;
+    --purple-text: #a78bfa;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── TOP NAV ── */
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,15,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; align-items: center; gap: 16px;
+    height: 56px;
+  }
+  .top-bar .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--accent); letter-spacing: -0.5px; }
+  .top-bar .logo span { color: var(--text3); }
+  .nav-pills { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+  .nav-pill {
+    font-size: 12px; font-weight: 500;
+    padding: 4px 12px; border-radius: 20px;
+    color: var(--text2); cursor: pointer; text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-pill:hover { background: var(--bg3); border-color: var(--border2); color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 48px 48px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0b0f1a 0%, #0f172a 50%, #0b0f1a 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--tag-bg); border: 1px solid rgba(59,130,246,0.3); border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; color: var(--tag-text); margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 16px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-meta { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 24px; }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat .val { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--accent); }
+  .hero-stat .lbl { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── LAYOUT ── */
+  .shell { display: flex; }
+  .sidebar {
+    width: 260px; min-width: 260px;
+    position: sticky; top: 56px;
+    height: calc(100vh - 56px); overflow-y: auto;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  .sb-section { margin-bottom: 24px; }
+  .sb-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); padding: 0 8px; margin-bottom: 8px; }
+  .sb-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: var(--radius-sm);
+    color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 500;
+    transition: all 0.15s; cursor: pointer;
+  }
+  .sb-link:hover { background: var(--bg3); color: var(--text); }
+  .sb-link .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .main-content { flex: 1; min-width: 0; padding: 0; }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-header { margin-bottom: 32px; }
+  .section-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .section-sub { color: var(--text2); font-size: 14px; max-width: 700px; }
+
+  /* ── CARDS ── */
+  .cards { display: grid; gap: 16px; }
+  .cards-2 { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .cards-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .cards-4 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-accent { border-left: 3px solid var(--accent); }
+  .card-green { border-left: 3px solid var(--accent3); }
+  .card-yellow { border-left: 3px solid var(--accent4); }
+  .card-red { border-left: 3px solid var(--accent5); }
+  .card-purple { border-left: 3px solid var(--accent6); }
+
+  .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .card-body { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── SPRINT TABLE ── */
+  .sprint-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .sprint-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .sprint-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+    background: var(--tag-bg); color: var(--tag-text);
+    white-space: nowrap;
+  }
+  .sprint-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; }
+  .sprint-milestone { margin-left: auto; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+  .ms-green { background: var(--green-bg); color: var(--green-text); }
+  .ms-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+  .ms-red { background: var(--red-bg); color: var(--red-text); }
+  .ms-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .ms-blue { background: var(--tag-bg); color: var(--tag-text); }
+
+  .sprint-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0;
+  }
+  .sprint-cell {
+    padding: 16px 20px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .sprint-cell:last-child { border-right: none; }
+  .sprint-cell-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-bottom: 8px; }
+  .sprint-items { list-style: none; }
+  .sprint-items li { font-size: 12px; color: var(--text2); padding: 2px 0; display: flex; align-items: flex-start; gap: 6px; }
+  .sprint-items li::before { content: '▸'; color: var(--accent); flex-shrink: 0; font-size: 10px; margin-top: 3px; }
+
+  /* ── MODULE ACCORDION ── */
+  .module-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .module-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .module-head:hover { background: var(--bg3); }
+  .module-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .module-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; }
+  .module-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .module-toggle { margin-left: auto; font-size: 18px; color: var(--text3); transition: transform 0.2s; }
+  .module-body { display: none; padding: 20px; border-top: 1px solid var(--border); }
+  .module-body.open { display: block; }
+  .module-toggle.open { transform: rotate(90deg); }
+
+  /* ── SCREEN SPEC ── */
+  .screen-spec {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .screen-spec-title { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 10px 16px; background: rgba(59,130,246,0.08); border-bottom: 1px solid var(--border2); color: var(--accent); }
+  .screen-spec-body { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .spec-group-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; color: var(--text3); margin-bottom: 6px; }
+  .spec-list { list-style: none; }
+  .spec-list li { font-size: 12px; color: var(--text2); padding: 2px 0; }
+  .spec-list li::before { content: '·  '; color: var(--text3); }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: #050810;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin: 12px 0;
+    white-space: pre;
+    color: #e2e8f0;
+  }
+  .code-block .kw { color: #818cf8; }
+  .code-block .str { color: #34d399; }
+  .code-block .cmt { color: #475569; }
+  .code-block .type { color: #60a5fa; }
+  .code-block .num { color: #fb923c; }
+  .code-block .fn { color: #f472b6; }
+
+  /* ── TAGS ── */
+  .tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; }
+  .tag-blue { background: var(--tag-bg); color: var(--tag-text); }
+  .tag-green { background: var(--green-bg); color: var(--green-text); }
+  .tag-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+  .tag-red { background: var(--red-bg); color: var(--red-text); }
+  .tag-purple { background: var(--purple-bg); color: var(--purple-text); }
+
+  /* ── TABLES ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; color: var(--text3); padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--bg3); }
+  .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .table-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 12px 0; }
+
+  /* ── API ENDPOINT ── */
+  .api-endpoint {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    margin: 6px 0;
+  }
+  .method { font-weight: 700; min-width: 44px; text-align: center; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+  .m-get { background: rgba(16,185,129,0.15); color: #34d399; }
+  .m-post { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  .m-put { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .m-delete { background: rgba(239,68,68,0.15); color: #f87171; }
+  .m-patch { background: rgba(139,92,246,0.15); color: #a78bfa; }
+  .api-path { color: var(--text); flex: 1; }
+  .api-desc { color: var(--text3); font-size: 11px; }
+
+  /* ── PRISMA SCHEMA ── */
+  .prisma-model {
+    background: #050810;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; line-height: 1.8;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 24px; }
+  .tl-dot { position: absolute; left: -25px; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--bg2); }
+  .tl-dot-blue { background: var(--accent); }
+  .tl-dot-green { background: var(--accent3); }
+  .tl-dot-yellow { background: var(--accent4); }
+  .tl-dot-red { background: var(--accent5); }
+  .tl-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+  .tl-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .tl-body { font-size: 13px; color: var(--text2); }
+
+  /* ── STITCH PROMPT ── */
+  .stitch-prompt {
+    background: linear-gradient(135deg, #0f1b35 0%, #0d1626 100%);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 12px 0;
+    font-size: 13px; color: var(--text2); line-height: 1.7;
+  }
+  .stitch-prompt-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .stitch-prompt-label::after { content: ''; flex: 1; height: 1px; background: rgba(99,102,241,0.2); }
+
+  /* ── RISK ── */
+  .risk-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-severity { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; margin-top: 2px; }
+  .risk-title { font-weight: 600; font-size: 13px; }
+  .risk-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .risk-mitigation { font-size: 12px; color: var(--accent3); margin-top: 4px; }
+
+  /* ── UTIL ── */
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+  .flex-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .w-full { width: 100%; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mb-8 { margin-bottom: 8px; }
+  .mb-16 { margin-bottom: 16px; }
+  .text-sm { font-size: 13px; }
+  .text-xs { font-size: 12px; }
+  .text-muted { color: var(--text2); }
+  .text-dim { color: var(--text3); }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .font-heading { font-family: 'Syne', sans-serif; }
+  .bold { font-weight: 700; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width: 900px) { .grid-2,.grid-3{grid-template-columns:1fr;} .sidebar{display:none;} .hero{padding:32px 24px;} .section{padding:32px 24px;} }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 13px; color: var(--text2); border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .checklist li::before { content: '✓'; color: var(--accent3); font-size: 11px; font-weight: 700; margin-top: 3px; flex-shrink: 0; }
+
+  .warning-box { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: var(--text2); margin: 12px 0; }
+  .info-box { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.2); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: var(--text2); margin: 12px 0; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-row { margin: 8px 0; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .progress-bar-bg { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 3px; }
+
+  /* PRINT */
+  @media print { .sidebar,.top-bar{display:none;} .main-content{padding:0;} }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="logo">Campus360Pro <span>/ Blueprint</span></div>
+  <nav class="nav-pills">
+    <a class="nav-pill" href="#s1">Strategy</a>
+    <a class="nav-pill" href="#s2">Sprints</a>
+    <a class="nav-pill" href="#s3">Modules</a>
+    <a class="nav-pill" href="#s4">UI Prompts</a>
+    <a class="nav-pill" href="#s5">DB</a>
+    <a class="nav-pill" href="#s6">APIs</a>
+    <a class="nav-pill" href="#s7">Backend</a>
+    <a class="nav-pill" href="#s8">Frontend</a>
+    <a class="nav-pill" href="#s9">Deploy</a>
+    <a class="nav-pill" href="#s10">QA</a>
+    <a class="nav-pill" href="#s11">Structure</a>
+    <a class="nav-pill" href="#s12">Cache</a>
+    <a class="nav-pill" href="#s13">Arch</a>
+    <a class="nav-pill" href="#s14">Summary</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 PRODUCTION EXECUTION BLUEPRINT · v1.0 · April 2026</div>
+  <h1>Campus360Pro<br><em>Complete Rebuild Blueprint</em></h1>
+  <p class="text-muted" style="max-width:640px; font-size:15px;">A full-stack School ERP rebuild plan — from discarded mock UI to production-grade system — covering every module, sprint, schema, API, and deployment detail. Built for Cursor + Claude vibe-coding with strict developer supervision.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><span class="val">8 wks</span><span class="lbl">Execution Window</span></div>
+    <div class="hero-stat"><span class="val">14</span><span class="lbl">Major Sections</span></div>
+    <div class="hero-stat"><span class="val">12</span><span class="lbl">Core Modules</span></div>
+    <div class="hero-stat"><span class="val">~60+</span><span class="lbl">API Endpoints</span></div>
+    <div class="hero-stat"><span class="val">3</span><span class="lbl">Branches · ~3200 Users</span></div>
+    <div class="hero-stat"><span class="val">Apr 10</span><span class="lbl">→ June 1st Week</span></div>
+  </div>
+</div>
+
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-section">
+    <div class="sb-title">Blueprint Sections</div>
+    <a class="sb-link" href="#s1"><span class="dot" style="background:#3b82f6"></span>1. Rebuild Strategy</a>
+    <a class="sb-link" href="#s2"><span class="dot" style="background:#10b981"></span>2. Sprint Plan</a>
+    <a class="sb-link" href="#s3"><span class="dot" style="background:#f59e0b"></span>3. Module Breakdown</a>
+    <a class="sb-link" href="#s4"><span class="dot" style="background:#8b5cf6"></span>4. UI Prompts (Stitch)</a>
+    <a class="sb-link" href="#s5"><span class="dot" style="background:#06b6d4"></span>5. Database Design</a>
+    <a class="sb-link" href="#s6"><span class="dot" style="background:#ec4899"></span>6. API Plan</a>
+    <a class="sb-link" href="#s7"><span class="dot" style="background:#f97316"></span>7. Backend Flow</a>
+    <a class="sb-link" href="#s8"><span class="dot" style="background:#84cc16"></span>8. Frontend Integration</a>
+    <a class="sb-link" href="#s9"><span class="dot" style="background:#a78bfa"></span>9. Deployment</a>
+    <a class="sb-link" href="#s10"><span class="dot" style="background:#34d399"></span>10. QA & UAT</a>
+    <a class="sb-link" href="#s11"><span class="dot" style="background:#60a5fa"></span>11. Project Structure</a>
+    <a class="sb-link" href="#s12"><span class="dot" style="background:#fbbf24"></span>12. Caching Strategy</a>
+    <a class="sb-link" href="#s13"><span class="dot" style="background:#f472b6"></span>13. Architecture Best Practices</a>
+    <a class="sb-link" href="#s14"><span class="dot" style="background:#ef4444"></span>14. Final Summary</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-title">Quick Context</div>
+    <div style="font-size:12px; color:var(--text3); padding:0 8px; line-height:1.8;">
+      <div>Stack: React + Node/Express</div>
+      <div>ORM: Prisma + PostgreSQL</div>
+      <div>Tooling: Cursor + Claude</div>
+      <div>Current: ~25% complete</div>
+      <div>API layer: 0% (mock only)</div>
+      <div>Deadline: June 1st week</div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-content">
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 1 — REBUILD STRATEGY
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">Section 01</div>
+    <div class="section-title">🔥 System Rebuild Strategy</div>
+    <div class="section-sub">Complete module taxonomy, scope definition, and what gets discarded vs rebuilt from scratch.</div>
+  </div>
+
+  <div class="warning-box">⚠️ <strong>Current state:</strong> The existing codebase is a ~25–35% complete UI shell with zero API integration, no auth layer, and all data sourced from local JSON mocks. The entire frontend is being discarded. Zero code is being carried forward.</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Full Module & Screen Taxonomy</h3>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Module</th><th>Submodule</th><th>Screens</th><th>Existing?</th><th>Status</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Auth</td><td>—</td><td>Login, Forgot Password, Reset Password</td><td>❌ None</td><td><span class="tag tag-red">MISSING</span></td><td><span class="tag tag-red">P0</span></td></tr>
+        <tr><td>Dashboard</td><td>—</td><td>Main KPI Dashboard (per branch)</td><td>⚠️ Mock only</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-red">P0</span></td></tr>
+        <tr><td>Admissions</td><td>—</td><td>Application Wizard (7 steps), Applications List, Application Detail</td><td>⚠️ UI shell</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-red">P0</span></td></tr>
+        <tr><td>Academics</td><td>Student Management</td><td>Student List, Student Profile, Add/Edit Student, Promotion</td><td>⚠️ Hierarchy only</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-red">P0</span></td></tr>
+        <tr><td>Academics</td><td>Attendance</td><td>Daily Marking, Reports, Calendar, Analytics</td><td>⚠️ Shell only</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-blue">P1</span></td></tr>
+        <tr><td>Academics</td><td>Grades / Exams</td><td>Exam Setup, Marks Entry, Grade Reports, Analytics</td><td>⚠️ Shell only</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-blue">P1</span></td></tr>
+        <tr><td>Academics</td><td>Timetable</td><td>Weekly Timetable, Period Management</td><td>❌ None</td><td><span class="tag tag-red">NEW</span></td><td><span class="tag tag-blue">P1</span></td></tr>
+        <tr><td>Employees</td><td>Teachers</td><td>Teacher List, Teacher Profile, Add/Edit, Category View</td><td>⚠️ UI shell</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-red">P0</span></td></tr>
+        <tr><td>Employees</td><td>Administration</td><td>Staff List, Staff Detail, Add/Edit Admin Staff</td><td>⚠️ UI shell</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-blue">P1</span></td></tr>
+        <tr><td>Employees</td><td>Operational Staff</td><td>Staff List, Staff Detail, Add/Edit</td><td>⚠️ UI shell</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-blue">P1</span></td></tr>
+        <tr><td>Finance</td><td>Fee Management</td><td>Overview, Fee Structure Config, Student Ledger, Record Payment, Receipts</td><td>⚠️ Partial</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-red">P0</span></td></tr>
+        <tr><td>Finance</td><td>Salary Management</td><td>Payroll List, Process Payroll, Payslips, Advances</td><td>⚠️ Shell only</td><td><span class="tag tag-yellow">REBUILD</span></td><td><span class="tag tag-blue">P1</span></td></tr>
+        <tr><td>Finance</td><td>Other Expenses</td><td>Expense List, Add Expense, Category Config</td><td>❌ Placeholder</td><td><span class="tag tag-red">NEW</span></td><td><span class="tag tag-purple">P2</span></td></tr>
+        <tr><td>Finance</td><td>Financial Reports</td><td>P&L, Fee Collection Report, Expense Summary</td><td>❌ Placeholder</td><td><span class="tag tag-red">NEW</span></td><td><span class="tag tag-purple">P2</span></td></tr>
+        <tr><td>User Management</td><td>—</td><td>Users List, Roles & Permissions, Add User, Branch Assignment</td><td>❌ Placeholder</td><td><span class="tag tag-red">NEW</span></td><td><span class="tag tag-red">P0</span></td></tr>
+        <tr><td>Settings</td><td>—</td><td>School Info, Branch Config, Academic Year, Notification Settings</td><td>❌ Placeholder</td><td><span class="tag tag-red">NEW</span></td><td><span class="tag tag-blue">P1</span></td></tr>
+        <tr><td>Communication</td><td>—</td><td>Circular Board, SMS/Email Blast</td><td>❌ None</td><td><span class="tag tag-red">NEW</span></td><td><span class="tag tag-purple">P2</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">What is Discarded vs Rebuilt</h3>
+  <div class="cards cards-2">
+    <div class="card card-red">
+      <div class="card-title">🗑 Completely Discarded</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>All SCSS styling (replacing with Stitch AI generated Tailwind/CSS)</li>
+          <li>All mock JSON data files in src/data/</li>
+          <li>MUI + MUI X DataGrid dependency (replacing with clean custom components)</li>
+          <li>All in-component mock state logic</li>
+          <li>Existing routing table (App.jsx)</li>
+          <li>Home showcase/demo page</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">✅ Concepts Preserved (Logic Reference)</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Admissions 7-step wizard UX concept (rebuild clean)</li>
+          <li>Validation logic structure from helpers/validation.js</li>
+          <li>Fee computation formulas (discount + plan amounts)</li>
+          <li>Module taxonomy / sidebar navigation structure</li>
+          <li>Teacher category → assignment heuristic (backend now)</li>
+          <li>Student hierarchy: category → class → section → student</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Critical Systems to Build (No Existing Foundation)</h3>
+  <div class="cards cards-3">
+    <div class="card card-accent"><div class="card-title">🔐 Auth + RBAC</div><div class="card-body">JWT auth, refresh tokens, role-based route guards, permission middleware. Roles: Super Admin, Branch Admin, Principal, Teacher, Accountant, Parent.</div></div>
+    <div class="card card-accent"><div class="card-title">🌐 API Layer</div><div class="card-body">Full REST API with Express routers, Prisma service layer, validation (Zod), error handling, pagination, and env-based config.</div></div>
+    <div class="card card-accent"><div class="card-title">🏫 Multi-Branch Architecture</div><div class="card-body">All entities scoped to branchId. Branch-level data isolation, cross-branch super admin view, branch switcher in UI.</div></div>
+    <div class="card card-green"><div class="card-title">📋 Fee Structure Engine</div><div class="card-body">Fee categories, installment plans, due date tracking, late fee computation, receipt generation.</div></div>
+    <div class="card card-green"><div class="card-title">📊 Real Reporting</div><div class="card-body">Fee collection, attendance, payroll, and financial reports with date range filters and CSV/PDF export.</div></div>
+    <div class="card card-yellow"><div class="card-title">🔔 Notifications</div><div class="card-body">In-app notifications system. Phase 2: SMS/Email via external provider (MSG91 or Twilio).</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 2 — SPRINT PLAN
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">Section 02</div>
+    <div class="section-title">📅 Weekly Sprint Plan (Apr 10 → June 1)</div>
+    <div class="section-sub">8 weeks, detailed sprint-by-sprint with modules, screens, APIs, DB tables, frontend tasks, and milestones. Backend-first approach with parallel frontend UI generation via Stitch AI.</div>
+  </div>
+
+  <div class="info-box">🧠 <strong>Developer Split Recommended:</strong> Backend Dev (BE) focuses on API + DB. Frontend Dev (FE) generates screens in Stitch AI and integrates. Tech Lead (TL) reviews PRs, enforces patterns, unblocks. Cursor + Claude subscriptions handle AI-assisted coding. TL supervises all merges.</div>
+
+  <!-- WEEK 1 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 1 · Apr 10–16</span>
+      <span class="sprint-title">Foundation — Infrastructure, Auth, DB Bootstrap</span>
+      <span class="sprint-milestone ms-red">🏁 Milestone: System Boots</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>Init Express project structure (routes/controllers/services/middleware)</li>
+          <li>Install Prisma + PostgreSQL connection</li>
+          <li>Write base Prisma schema: School, Branch, AcademicYear</li>
+          <li>Implement JWT auth: login, refresh, logout endpoints</li>
+          <li>Write RBAC middleware (role guard)</li>
+          <li>Seed DB: 1 school, 3 branches, admin user</li>
+          <li>Error handling middleware (global try/catch)</li>
+          <li>Zod validation middleware setup</li>
+          <li>Setup .env + config module</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">DB Tables Created</div>
+        <ul class="sprint-items">
+          <li>School</li>
+          <li>Branch</li>
+          <li>AcademicYear</li>
+          <li>User</li>
+          <li>Role</li>
+          <li>Permission</li>
+          <li>RolePermission</li>
+          <li>UserBranch (many-many)</li>
+          <li>RefreshToken</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">APIs Completed</div>
+        <ul class="sprint-items">
+          <li>POST /auth/login</li>
+          <li>POST /auth/refresh</li>
+          <li>POST /auth/logout</li>
+          <li>GET /auth/me</li>
+          <li>GET /branches (scoped)</li>
+          <li>GET /academic-years</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>Init React + Vite + TypeScript project</li>
+          <li>Setup TanStack Query + Axios interceptors</li>
+          <li>Generate Login screen in Stitch AI</li>
+          <li>Implement auth context + token storage</li>
+          <li>Protected route wrapper</li>
+          <li>App shell (Sidebar + Navbar layout) from Stitch AI</li>
+          <li>Branch switcher component</li>
+          <li>Route table setup (React Router v7)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 2 · Apr 17–23</span>
+      <span class="sprint-title">User Management + Dashboard + Settings Foundation</span>
+      <span class="sprint-milestone ms-blue">🏁 Milestone: Admin Can Login + Manage Users</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>User CRUD API (create/list/update/deactivate)</li>
+          <li>Role assignment API</li>
+          <li>School + Branch settings API</li>
+          <li>Academic Year CRUD</li>
+          <li>Dashboard aggregation endpoints (KPI counts)</li>
+          <li>Upload middleware (Multer + local/S3)</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">DB Tables Created</div>
+        <ul class="sprint-items">
+          <li>UserProfile</li>
+          <li>SchoolSettings</li>
+          <li>BranchSettings</li>
+          <li>Department</li>
+          <li>Class (Grade)</li>
+          <li>Section</li>
+          <li>Subject</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">APIs Completed</div>
+        <ul class="sprint-items">
+          <li>GET/POST/PUT/DELETE /users</li>
+          <li>POST /users/:id/assign-role</li>
+          <li>GET/PUT /settings/school</li>
+          <li>GET/PUT /settings/branch/:branchId</li>
+          <li>GET/POST/PUT /academic-years</li>
+          <li>GET /dashboard/kpis</li>
+          <li>GET /dashboard/charts</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>Dashboard screen (Stitch AI) + KPI integration</li>
+          <li>User Management list + add/edit screens (Stitch AI)</li>
+          <li>Role assignment UI</li>
+          <li>Settings — school info form</li>
+          <li>Academic year config screen</li>
+          <li>Class/Section/Subject config screens</li>
+          <li>Reusable DataTable component</li>
+          <li>Reusable Modal component</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 3 · Apr 24–30</span>
+      <span class="sprint-title">Admissions Module — Full End-to-End</span>
+      <span class="sprint-milestone ms-green">🏁 Milestone: Student Can Be Admitted</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>Student model + Admission model</li>
+          <li>7-step admission form API (draft + submit)</li>
+          <li>File upload for documents</li>
+          <li>Admission status flow (pending → approved → enrolled)</li>
+          <li>Guardian model + address model</li>
+          <li>Transport assignment at admission</li>
+          <li>Fee plan linkage at admission</li>
+          <li>Auto-generate student roll number</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">DB Tables Created</div>
+        <ul class="sprint-items">
+          <li>Student</li>
+          <li>AdmissionApplication</li>
+          <li>Guardian</li>
+          <li>Address</li>
+          <li>StudentDocument</li>
+          <li>TransportRoute</li>
+          <li>TransportAssignment</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">APIs Completed</div>
+        <ul class="sprint-items">
+          <li>POST /admissions (create draft)</li>
+          <li>PUT /admissions/:id/step/:n (save step)</li>
+          <li>GET /admissions (list with filters)</li>
+          <li>GET /admissions/:id</li>
+          <li>PUT /admissions/:id/approve</li>
+          <li>POST /admissions/:id/enroll</li>
+          <li>POST /admissions/:id/documents</li>
+          <li>GET /students/:id (full profile)</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>7-step wizard rebuild (Stitch AI per step)</li>
+          <li>Step 1-7 API integration with draft save</li>
+          <li>Applications list screen</li>
+          <li>Application detail + approval action</li>
+          <li>File upload component</li>
+          <li>Fee plan selector with live discount calculation</li>
+          <li>Review step with tabbed summary</li>
+          <li>Success screen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 4 · May 1–7</span>
+      <span class="sprint-title">Employee Modules — Teachers, Admin Staff, Ops Staff</span>
+      <span class="sprint-milestone ms-yellow">🏁 Milestone: Full Staff Directory Live</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>Staff model (unified + type discriminator)</li>
+          <li>Teacher CRUD with subject + class assignments</li>
+          <li>Admin staff CRUD</li>
+          <li>Operational staff CRUD</li>
+          <li>Staff leave balance initialization</li>
+          <li>Department CRUD</li>
+          <li>Staff document upload</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">DB Tables Created</div>
+        <ul class="sprint-items">
+          <li>Staff</li>
+          <li>TeacherProfile</li>
+          <li>StaffDocument</li>
+          <li>TeacherSubjectAssignment</li>
+          <li>TeacherClassAssignment</li>
+          <li>EmergencyContact</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">APIs Completed</div>
+        <ul class="sprint-items">
+          <li>GET/POST/PUT/DELETE /staff/teachers</li>
+          <li>GET/POST/PUT/DELETE /staff/admin</li>
+          <li>GET/POST/PUT/DELETE /staff/operational</li>
+          <li>POST /staff/:id/subjects</li>
+          <li>POST /staff/:id/classes</li>
+          <li>GET /staff/:id/profile</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>Teachers list screen (Stitch AI — category card + table view)</li>
+          <li>Teacher add/edit form (Stitch AI)</li>
+          <li>Teacher profile modal</li>
+          <li>Admin staff list + form</li>
+          <li>Operational staff list + form</li>
+          <li>Subject + class multi-select assignment UI</li>
+          <li>Search + filter integration</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 5 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 5 · May 8–14</span>
+      <span class="sprint-title">Student Management + Attendance Module</span>
+      <span class="sprint-milestone ms-green">🏁 Milestone: Students Manageable + Attendance Markable</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>Student Management full CRUD (enrolled students)</li>
+          <li>Student profile API (fee + attendance + grades linked)</li>
+          <li>Student promotion API</li>
+          <li>Attendance model + daily marking API</li>
+          <li>Attendance bulk mark (class/section)</li>
+          <li>Attendance report aggregation</li>
+          <li>Attendance calendar data</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">DB Tables Created</div>
+        <ul class="sprint-items">
+          <li>StudentEnrollment</li>
+          <li>AttendanceRecord</li>
+          <li>AttendanceSummary</li>
+          <li>AttendanceStatus (enum)</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">APIs Completed</div>
+        <ul class="sprint-items">
+          <li>GET /students (hierarchy filter: branch/class/section)</li>
+          <li>GET /students/:id (full profile)</li>
+          <li>PUT /students/:id (edit)</li>
+          <li>POST /students/:id/promote</li>
+          <li>POST /attendance/mark (bulk)</li>
+          <li>GET /attendance?date&class&section</li>
+          <li>GET /attendance/reports</li>
+          <li>GET /attendance/calendar/:studentId</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>Student list (hierarchy: category→class→section) Stitch AI</li>
+          <li>Student profile page /students/:id</li>
+          <li>Add/Edit student form</li>
+          <li>Attendance daily marking UI (class/section date picker)</li>
+          <li>Bulk mark present/absent actions</li>
+          <li>Attendance calendar view</li>
+          <li>Attendance analytics charts</li>
+          <li>Fix fee→student cross-linking (now routable)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 6 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 6 · May 15–21</span>
+      <span class="sprint-title">Finance — Fee Management (Full) + Grades Module</span>
+      <span class="sprint-milestone ms-purple">🏁 Milestone: Fees Collectible + Exams Manageable</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>Fee structure config (category, amount, frequency)</li>
+          <li>Student fee ledger API</li>
+          <li>Record payment + receipt generation</li>
+          <li>Installment + due date engine</li>
+          <li>Late fee computation</li>
+          <li>Discount application</li>
+          <li>Exam model + schedule</li>
+          <li>Marks entry + grade computation</li>
+          <li>Result publishing</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">DB Tables Created</div>
+        <ul class="sprint-items">
+          <li>FeeCategory</li>
+          <li>FeeStructure</li>
+          <li>StudentFeeRecord</li>
+          <li>Payment</li>
+          <li>Receipt</li>
+          <li>Discount</li>
+          <li>Exam</li>
+          <li>ExamSchedule</li>
+          <li>Marks</li>
+          <li>Grade</li>
+          <li>GradeRule</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">APIs Completed</div>
+        <ul class="sprint-items">
+          <li>GET/POST /fee-structures</li>
+          <li>GET /students/:id/fees (ledger)</li>
+          <li>POST /payments (record payment)</li>
+          <li>GET /payments (list + filter)</li>
+          <li>GET /receipts/:id (PDF receipt)</li>
+          <li>POST /exams</li>
+          <li>POST /exams/:id/marks (bulk entry)</li>
+          <li>GET /exams/:id/results</li>
+          <li>POST /exams/:id/publish</li>
+          <li>GET /grade-rules</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>Fee structure config screen (Stitch AI)</li>
+          <li>Student fee ledger table (live from API)</li>
+          <li>Record Payment popup + receipt preview</li>
+          <li>Payments history tab</li>
+          <li>Fee overview dashboard</li>
+          <li>Exam setup form</li>
+          <li>Marks entry table (bulk entry)</li>
+          <li>Grade reports screen</li>
+          <li>Result publish action</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 7 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 7 · May 22–28</span>
+      <span class="sprint-title">Salary Management + Reports + Other Expenses</span>
+      <span class="sprint-milestone ms-blue">🏁 Milestone: Finance Module Complete</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>Payroll model + monthly payroll run</li>
+          <li>Deduction / allowance engine</li>
+          <li>Payslip generation (PDF)</li>
+          <li>Advance management</li>
+          <li>Expense category + expense entry</li>
+          <li>Financial report aggregation (P&L, fee collection)</li>
+          <li>Export APIs (CSV)</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">DB Tables Created</div>
+        <ul class="sprint-items">
+          <li>Payroll</li>
+          <li>PayrollItem</li>
+          <li>Deduction</li>
+          <li>Allowance</li>
+          <li>SalaryAdvance</li>
+          <li>Expense</li>
+          <li>ExpenseCategory</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">APIs Completed</div>
+        <ul class="sprint-items">
+          <li>POST /payroll/run (monthly)</li>
+          <li>GET /payroll (list)</li>
+          <li>GET /payroll/:staffId/payslip</li>
+          <li>POST /advances</li>
+          <li>GET /expenses + POST /expenses</li>
+          <li>GET /reports/fee-collection</li>
+          <li>GET /reports/payroll</li>
+          <li>GET /reports/expenses</li>
+          <li>GET /reports/export?type=csv</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>Salary management — employee list with payroll data</li>
+          <li>Run payroll UI (month picker + confirm)</li>
+          <li>Payslip preview + download</li>
+          <li>Salary advances tab</li>
+          <li>Other expenses — add/list screen</li>
+          <li>Financial reports screen (charts + export)</li>
+          <li>All export buttons wired to CSV download</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 8 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <span class="sprint-badge">Week 8 · May 29 – June 4</span>
+      <span class="sprint-title">Buffer + QA + Bug Fixes + Deployment + UAT</span>
+      <span class="sprint-milestone ms-green">🏁 MILESTONE: Production Launch</span>
+    </div>
+    <div class="sprint-grid">
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Backend Tasks</div>
+        <ul class="sprint-items">
+          <li>Complete API test coverage (Postman collections)</li>
+          <li>Security hardening (rate limiting, CORS, helmet)</li>
+          <li>DB migrations review + indexing</li>
+          <li>Seed script for demo data</li>
+          <li>Performance review on slow queries</li>
+          <li>Environment variables audit</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Frontend Tasks</div>
+        <ul class="sprint-items">
+          <li>All screens cross-browser check</li>
+          <li>Loading states + empty states audit</li>
+          <li>Error boundary implementation</li>
+          <li>Mobile responsive check</li>
+          <li>Accessibility (a11y) quick audit</li>
+          <li>Timetable module (if time permits)</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">QA + UAT</div>
+        <ul class="sprint-items">
+          <li>End-to-end scenario tests (admission → fee → report)</li>
+          <li>Role-based access tests (each role)</li>
+          <li>Multi-branch isolation tests</li>
+          <li>UAT session with school admin</li>
+          <li>Bug triage + priority fix</li>
+        </ul>
+      </div>
+      <div class="sprint-cell">
+        <div class="sprint-cell-title">Deployment</div>
+        <ul class="sprint-items">
+          <li>Backend: Railway / Render deploy</li>
+          <li>Frontend: Vercel deploy</li>
+          <li>DB: Supabase / Neon production migration</li>
+          <li>CI/CD pipeline (GitHub Actions)</li>
+          <li>SSL, custom domain setup</li>
+          <li>Monitor: Sentry error tracking</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">📌 <strong>Timetable Module</strong> (Timetable management, period config, teacher-class allocation) is scoped for Week 8 buffer or Sprint 9 post-launch as it has no existing UI and requires careful multi-constraint scheduling logic.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 3 — MODULE BREAKDOWN
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">Section 03</div>
+    <div class="section-title">🧩 Module-Wise Deep Breakdown</div>
+    <div class="section-sub">Every module, submodule, screen, field, button, tab, filter, and UI state — implementation-ready.</div>
+  </div>
+
+  <!-- AUTH MODULE -->
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(239,68,68,0.15);">🔐</div>
+      <div><div class="module-name">Authentication & RBAC</div><div class="module-sub">Login · Route protection · Role-based access · Session management</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Login</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Fields</div><ul class="spec-list"><li>Email (text input, required)</li><li>Password (password input, toggle visibility)</li><li>Remember me (checkbox)</li></ul></div>
+          <div><div class="spec-group-title">Buttons</div><ul class="spec-list"><li>Login (primary, submit)</li><li>Forgot Password (link)</li></ul></div>
+          <div><div class="spec-group-title">UI States</div><ul class="spec-list"><li>Loading: spinner on button</li><li>Error: inline error message (invalid credentials)</li><li>Success: redirect to dashboard</li></ul></div>
+          <div><div class="spec-group-title">Post-Login Logic</div><ul class="spec-list"><li>Store access token in memory</li><li>Store refresh token in httpOnly cookie</li><li>Redirect based on role + assigned branch</li><li>If multi-branch user: show branch picker modal</li></ul></div>
+        </div>
+      </div>
+      <div class="screen-spec">
+        <div class="screen-spec-title">RBAC Roles Matrix</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Super Admin</div><ul class="spec-list"><li>All modules, all branches</li><li>User management, system settings</li><li>Financial reports (all branches)</li></ul></div>
+          <div><div class="spec-group-title">Branch Admin / Principal</div><ul class="spec-list"><li>All modules within branch</li><li>Cannot manage other branches</li><li>Cannot create system users</li></ul></div>
+          <div><div class="spec-group-title">Accountant</div><ul class="spec-list"><li>Finance module only</li><li>Cannot access employee HR data</li><li>Can generate reports</li></ul></div>
+          <div><div class="spec-group-title">Teacher</div><ul class="spec-list"><li>Attendance (marking for own classes)</li><li>Grades (marks entry for own subjects)</li><li>View own students only</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD MODULE -->
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(59,130,246,0.15);">📊</div>
+      <div><div class="module-name">Dashboard</div><div class="module-sub">KPI cards · Charts · Recent activity · Branch overview</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Main Dashboard</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">KPI Cards</div><ul class="spec-list"><li>Total Students (+ branch filter)</li><li>Total Active Staff</li><li>Fee Collected (this month)</li><li>Fee Pending (this month)</li><li>Attendance % (today)</li><li>New Admissions (this month)</li></ul></div>
+          <div><div class="spec-group-title">Charts</div><ul class="spec-list"><li>Fee Collection trend (12 months bar)</li><li>Attendance % trend (30 days line)</li><li>Student enrollment by class (donut)</li><li>Gender distribution (pie)</li></ul></div>
+          <div><div class="spec-group-title">Tables / Feeds</div><ul class="spec-list"><li>Recent payments (last 5)</li><li>Upcoming fee due dates</li><li>Recent admissions</li><li>Today's absent students (top 10)</li></ul></div>
+          <div><div class="spec-group-title">Filters / Controls</div><ul class="spec-list"><li>Branch selector (for Super Admin)</li><li>Academic year selector</li><li>Date range picker for charts</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMISSIONS MODULE -->
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(16,185,129,0.15);">📝</div>
+      <div><div class="module-name">Admissions</div><div class="module-sub">7-step wizard · Application list · Approval workflow · Enrollment</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Applications List</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Table Columns</div><ul class="spec-list"><li>Application ID</li><li>Student Name</li><li>Class Applied For</li><li>Guardian Name</li><li>Applied Date</li><li>Status (chip: Pending/Approved/Enrolled/Rejected)</li></ul></div>
+          <div><div class="spec-group-title">Filters</div><ul class="spec-list"><li>Search (name/ID)</li><li>Status filter</li><li>Class filter</li><li>Date range</li></ul></div>
+          <div><div class="spec-group-title">Actions</div><ul class="spec-list"><li>New Application (button)</li><li>Row click → detail view</li><li>Approve / Reject / Enroll actions</li></ul></div>
+          <div><div class="spec-group-title">States</div><ul class="spec-list"><li>Loading skeleton</li><li>Empty: "No applications yet"</li><li>Error: retry button</li></ul></div>
+        </div>
+      </div>
+      <div class="screen-spec">
+        <div class="screen-spec-title">Wizard Step 1: Student Information</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Required Fields</div><ul class="spec-list"><li>First Name (text)</li><li>Last Name (text)</li><li>Gender (select: Male/Female/Other)</li><li>Date of Birth (date picker, age 3-18)</li></ul></div>
+          <div><div class="spec-group-title">Optional Fields</div><ul class="spec-list"><li>Blood Group (select)</li><li>Religion (text)</li><li>Nationality (select, default India)</li><li>Previous School (text)</li><li>Academic Year (select, from API)</li></ul></div>
+          <div><div class="spec-group-title">Validation Rules</div><ul class="spec-list"><li>firstName, lastName, gender, dob: required</li><li>DOB: age must be 3–18</li><li>Auto-derive fullName</li></ul></div>
+          <div><div class="spec-group-title">Step Nav</div><ul class="spec-list"><li>Next button (disabled if validation fails)</li><li>Progress bar: 1/7</li><li>Draft auto-save on Next</li></ul></div>
+        </div>
+      </div>
+      <div class="screen-spec">
+        <div class="screen-spec-title">Wizard Steps 2–7 (Summary)</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Step 2: Academic</div><ul class="spec-list"><li>Class Applied (select from API)</li><li>Section preference, medium</li><li>Previous class, grade %, TC number</li></ul></div>
+          <div><div class="spec-group-title">Step 3: Guardian</div><ul class="spec-list"><li>Father: name, occ, phone, email</li><li>Mother: name, occ, phone, email</li><li>At least one parent required</li><li>Emergency contact: name, phone, relation</li><li>Annual income (select)</li></ul></div>
+          <div><div class="spec-group-title">Step 4: Address</div><ul class="spec-list"><li>Present address, city, state, PIN</li><li>"Same as present" toggle for permanent</li><li>Transport: Yes/No radio</li><li>If Yes: pickup + drop points</li></ul></div>
+          <div><div class="spec-group-title">Step 5: Fee & Docs</div><ul class="spec-list"><li>Fee plan radio (Tuition / +Transport / +Hostel)</li><li>Document checklist with file upload</li><li>Initial payment amount + method</li><li>Discount toggle + type + value</li><li>Live total calculation</li></ul></div>
+          <div><div class="spec-group-title">Step 6: Review</div><ul class="spec-list"><li>Tabbed review (all sections)</li><li>Terms acceptance checkbox</li><li>Submit button (disabled until checked)</li><li>Previous to go back</li></ul></div>
+          <div><div class="spec-group-title">Step 7: Success</div><ul class="spec-list"><li>Application number display</li><li>New Application button</li><li>View Application link</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT MANAGEMENT -->
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(245,158,11,0.15);">🎓</div>
+      <div><div class="module-name">Academics — Student Management</div><div class="module-sub">Hierarchy browse · Student profile · CRUD · Promotion</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Student List (Hierarchy)</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Nav Levels</div><ul class="spec-list"><li>Level 1: Category cards (Primary/Secondary/Senior)</li><li>Level 2: Class cards (with student count)</li><li>Level 3: Section list</li><li>Level 4: Student table</li></ul></div>
+          <div><div class="spec-group-title">Student Table Columns</div><ul class="spec-list"><li>Roll No</li><li>Student Name (→ profile link)</li><li>Guardian Name</li><li>Phone</li><li>Attendance %</li><li>Fee Status (chip)</li><li>Status (Active/Inactive)</li></ul></div>
+          <div><div class="spec-group-title">Actions</div><ul class="spec-list"><li>Add Student</li><li>Edit (row)</li><li>View Profile (→ /students/:id)</li><li>Promote (select students + new class)</li><li>Export list (CSV)</li></ul></div>
+          <div><div class="spec-group-title">Filters</div><ul class="spec-list"><li>Global search (name/roll/ID)</li><li>Status filter</li><li>Fee status filter</li></ul></div>
+        </div>
+      </div>
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Student Profile /students/:id</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Sections</div><ul class="spec-list"><li>Header: photo, name, roll, class, status badge</li><li>Personal Info tab</li><li>Guardian Info tab</li><li>Attendance tab (calendar + % summary)</li><li>Fee Ledger tab (payments + balance)</li><li>Grades tab (exam results)</li><li>Documents tab</li></ul></div>
+          <div><div class="spec-group-title">Actions</div><ul class="spec-list"><li>Edit Profile</li><li>Record Payment (shortcut)</li><li>Promote</li><li>Mark Inactive / TC Issue</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEE MANAGEMENT -->
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(16,185,129,0.15);">💰</div>
+      <div><div class="module-name">Finance — Fee Management</div><div class="module-sub">Fee structure · Ledger · Payments · Receipts · Reports</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Fee Management (Tabs)</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Overview Tab</div><ul class="spec-list"><li>KPI: Total Collected, Total Pending, Total Discounts, Overdue</li><li>Collection trend chart (monthly)</li><li>Overdue students list (top 10)</li></ul></div>
+          <div><div class="spec-group-title">Fee Structure Tab</div><ul class="spec-list"><li>Category list (Tuition, Transport, Hostel, Activity)</li><li>Per-class fee assignment</li><li>Installment plan config</li><li>Due date rules</li><li>Late fee % setting</li></ul></div>
+          <div><div class="spec-group-title">Students Tab</div><ul class="spec-list"><li>Filter: search, grade, section, status</li><li>Columns: student, class, total fee, paid, balance, discount, status, last payment</li><li>Action: Record Payment (popup)</li><li>Row click → student profile fee tab</li></ul></div>
+          <div><div class="spec-group-title">Payments Tab</div><ul class="spec-list"><li>Columns: student, fee type, amount, date, method, txn ID, status</li><li>Filter: date range, method, status</li><li>Download receipt (per row)</li></ul></div>
+        </div>
+      </div>
+      <div class="screen-spec">
+        <div class="screen-spec-title">Popup: Record Payment</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Fields</div><ul class="spec-list"><li>Student search (autocomplete)</li><li>Fee type (select)</li><li>Amount (numeric, required, > 0)</li><li>Payment method (Cash/Online/Cheque/DD)</li><li>Transaction ID (if Online)</li><li>Payment date (date picker, default today)</li><li>Apply discount (toggle)</li><li>Discount type + value</li><li>Notes (textarea)</li></ul></div>
+          <div><div class="spec-group-title">Live Computation</div><ul class="spec-list"><li>Show: Total, Discount, Net Payable</li><li>Balance after payment</li></ul></div>
+          <div><div class="spec-group-title">Actions</div><ul class="spec-list"><li>Submit Payment (POST /payments)</li><li>Print / Download Receipt</li><li>Cancel</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- More modules summarized for brevity -->
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(139,92,246,0.15);">📅</div>
+      <div><div class="module-name">Academics — Attendance</div><div class="module-sub">Daily marking · Calendar view · Reports · Analytics</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Attendance (Tabs)</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Daily Marking Tab</div><ul class="spec-list"><li>Branch selector (Super Admin)</li><li>Class + Section selectors (required)</li><li>Date picker (default today)</li><li>Student list: roll, name, P/A/L radio (or toggle)</li><li>Bulk: Mark All Present button</li><li>Save Attendance (POST /attendance/mark)</li><li>Shows: already marked status if exists</li></ul></div>
+          <div><div class="spec-group-title">Reports Tab</div><ul class="spec-list"><li>Filter: date range, class, section</li><li>Table: student, total days, present, absent, late, %</li><li>Below threshold highlight (< 75%)</li><li>Export CSV button</li></ul></div>
+          <div><div class="spec-group-title">Calendar Tab</div><ul class="spec-list"><li>Student search/select</li><li>Monthly calendar grid</li><li>Color: green=Present, red=Absent, yellow=Late, grey=Holiday</li></ul></div>
+          <div><div class="spec-group-title">Analytics Tab</div><ul class="spec-list"><li>Overall attendance % trend (line chart)</li><li>Class-wise comparison (bar chart)</li><li>Most absent students (table)</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(251,146,60,0.15);">📋</div>
+      <div><div class="module-name">Academics — Grades & Exams</div><div class="module-sub">Exam setup · Marks entry · Grading · Reports · Analytics</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Grades (Tabs)</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Schedule Tab</div><ul class="spec-list"><li>Upcoming exams list (name, class, date, subject)</li><li>Create Exam button → form modal</li><li>Exam form: name, class, section, subject, date, total marks, duration</li></ul></div>
+          <div><div class="spec-group-title">Marks Entry Tab</div><ul class="spec-list"><li>Select Exam → class → section</li><li>Student marks table: roll, name, marks obtained (editable input)</li><li>Auto-compute grade per row from grade rules</li><li>Save All Marks button</li></ul></div>
+          <div><div class="spec-group-title">Results Tab</div><ul class="spec-list"><li>Select Exam → view published results</li><li>Table: rank, roll, name, per-subject marks, total, %, grade</li><li>Publish Results button (changes status)</li><li>Export PDF / CSV</li></ul></div>
+          <div><div class="spec-group-title">Analytics Tab</div><ul class="spec-list"><li>Grade distribution chart (A/B/C/D/F)</li><li>Class-wise average comparison</li><li>Top 10 performers table</li><li>Subject-wise difficulty analysis</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(59,130,246,0.15);">👤</div>
+      <div><div class="module-name">User Management</div><div class="module-sub">Users list · Role assignment · Branch assignment · Permissions</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Users</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">Table Columns</div><ul class="spec-list"><li>Name</li><li>Email</li><li>Role (chip)</li><li>Branch(es)</li><li>Status (Active/Inactive)</li><li>Last Login</li></ul></div>
+          <div><div class="spec-group-title">Add/Edit User Form</div><ul class="spec-list"><li>Full name, email, phone</li><li>Role (select from roles list)</li><li>Branch assignment (multi-select)</li><li>Password (set / reset)</li><li>Status toggle</li></ul></div>
+          <div><div class="spec-group-title">Actions</div><ul class="spec-list"><li>Add User, Edit, Deactivate, Reset Password</li><li>Filter: role, status, branch</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-head" onclick="toggleModule(this)">
+      <div class="module-icon" style="background:rgba(100,116,139,0.15);">⚙️</div>
+      <div><div class="module-name">Settings</div><div class="module-sub">School info · Branch config · Academic years · Departments · Classes</div></div>
+      <span class="module-toggle">▶</span>
+    </div>
+    <div class="module-body">
+      <div class="screen-spec">
+        <div class="screen-spec-title">Screen: Settings (Tabs)</div>
+        <div class="screen-spec-body">
+          <div><div class="spec-group-title">School Info Tab</div><ul class="spec-list"><li>School name, logo upload, address, email, phone, website</li><li>Board affiliation, school type</li></ul></div>
+          <div><div class="spec-group-title">Branch Config Tab</div><ul class="spec-list"><li>List of branches: name, address, principal, phone</li><li>Add/Edit branch</li></ul></div>
+          <div><div class="spec-group-title">Academic Config Tab</div><ul class="spec-list"><li>Academic years (list, active toggle)</li><li>Classes + sections CRUD</li><li>Subjects CRUD</li><li>Departments CRUD</li></ul></div>
+          <div><div class="spec-group-title">Grade Rules Tab</div><ul class="spec-list"><li>Grade boundaries (e.g., A: 90-100, B: 80-89)</li><li>Per-academic year configuration</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 4 — UI PROMPTS FOR STITCH AI
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">Section 04</div>
+    <div class="section-title">🎨 UI Prompt Generation — Google Stitch AI</div>
+    <div class="section-sub">Copy-paste ready prompts for each screen. Each prompt produces a complete, production-grade component.</div>
+  </div>
+
+  <div class="warning-box">⚙️ <strong>Stitch AI Usage Note:</strong> Generate each screen independently. Export as React components. Integrate Tailwind CSS or plain CSS. Replace any hardcoded data with props/API calls during integration step. Never import MUI — use clean semantic HTML + custom CSS only.</div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 01 · Login Screen</div>
+    Design a modern school ERP admin login screen. Dark theme with navy (#0f172a) background. Centered card layout with the school logo placeholder at top. Card width 400px, rounded-xl, subtle border (#1e293b), soft box shadow. Fields: Email and Password with floating labels, password visibility toggle icon. "Remember me" checkbox row. Primary login button full-width, indigo (#4f46e5), with loading spinner state. "Forgot Password?" link below. Footer text: "Campus360Pro Admin Portal". Typography: clean sans-serif, generous spacing. Include subtle left-side illustration panel on desktop (school/learning themed abstract). Responsive: single column on mobile. States: default, error (red border + message below field), loading (button spinner).
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 02 · App Shell (Sidebar + Navbar)</div>
+    Design a full-screen school ERP admin dashboard shell. Left sidebar 240px, dark (#111827), with school logo + name at top. Sidebar nav items with icon + label: Dashboard, Admissions, Student Management, Employees (with sub-items: Teachers/Administration/Ops Staff), Financial Services (sub-items: Fee Management/Salary/Expenses/Reports), Academics (sub-items: Attendance/Grades), User Management, Settings. Active state: indigo accent (#4f46e5) with left border indicator. Top navbar 56px: page title (left), search icon, notification bell (with badge), user avatar + name + dropdown (right), branch selector chip (center-right). Main content area: white/light bg with padding 24px. Dark/light mode toggle in navbar. Collapsible sidebar on mobile (hamburger menu). Clean SaaS aesthetic similar to Linear or Notion admin.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 03 · Main Dashboard</div>
+    Design a school ERP dashboard page. Top row: 6 KPI metric cards in a responsive grid. Each card: icon (left, colored circle), metric label, large number value, percentage change badge (green/red arrow + %). Cards for: Total Students, Active Staff, Fee Collected (this month), Fee Pending, Attendance % (today), New Admissions. Second row: Two charts side by side — left: bar chart "Monthly Fee Collection" (12-month bars, blue), right: line chart "Attendance Trend" (30 days, teal). Third row: Two tables side by side — "Recent Payments" (5 rows: student name, amount, date, method, status chip) and "Overdue Fees" (student, class, overdue amount, days overdue). Branch selector dropdown in top-right of page header. Clean white cards with subtle shadows. Use Recharts-compatible structure in JSX.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 04 · Admissions Wizard</div>
+    Design a 7-step admission form wizard for a school ERP. Top: horizontal step indicator showing steps 1-7 with labels (Student Info / Academic / Guardian / Address / Fee & Docs / Review / Success). Active step: filled indigo circle. Completed steps: green checkmark. Step content area: clean form with labeled fields, proper spacing (32px between fields), two-column grid on desktop. Navigation: Previous (outline) and Next (filled) buttons fixed at bottom-right of form. Progress: "Step 2 of 7" text. Step 5 includes fee plan radio buttons (card-style with price displayed), document upload boxes (drag-drop style with file icon). Step 6: tabbed review layout with read-only summary. Step 7: success state with large green checkmark animation, application number displayed prominently, two CTA buttons. Form validation: red border + helper text below invalid fields.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 05 · Student Management List</div>
+    Design a student management screen with breadcrumb hierarchy navigation at top (Category → Class → Section → Students). When at the students level: show a data table with columns — Roll No, Photo (avatar), Student Name (clickable link), Guardian, Phone, Attendance % (progress bar pill), Fee Status (chip: Paid/Partial/Pending), Status (Active chip). Table has: search input, filter dropdowns (Status, Fee Status), Add Student button (top right). Rows have action icons: View Profile, Edit, more options menu. Table pagination at bottom. When at higher levels (category/class/section): show responsive card grid instead of table — each card shows the name, student count, and a chevron arrow. Breadcrumb at top to navigate back. Clean white/light theme.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 06 · Student Profile Page</div>
+    Design a student full profile page at /students/:id. Top hero section: student avatar (large, 80px), name, roll number, class + section badge, status badge (Active). Below: tab navigation — Personal Info, Guardian, Attendance, Fee Ledger, Grades, Documents. Personal Info tab: two-column info grid (label: value pairs). Attendance tab: top KPI (present%, absent, late), monthly calendar heatmap below. Fee Ledger tab: summary row (total, paid, balance), payment history table (date, type, amount, method, receipt download link). Grades tab: exam results accordion (expand each exam to see per-subject marks + grade chip). All tabs are lazy-loaded. Action buttons top-right: Edit Profile, Record Payment, Promote. Breadcrumb navigation back to class list.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 07 · Fee Management Screen</div>
+    Design a fee management screen with 4 tabs: Overview, Fee Structure, Students, Payments. Overview: KPI cards (collected, pending, overdue, discount total) + monthly bar chart. Fee Structure tab: left panel list of fee categories (Tuition, Transport, Hostel, Activity Fee). Right panel: per-class fee table (class, amount, frequency, installments). Edit inline. Students tab: search + grade/section/status filters row, then a data table with student name, class, total fee, paid, balance, discount, status chip, last payment date. Action button: "Record Payment" opens a drawer/modal. Payments tab: transaction table with date, student, amount, type, method, transaction ID, status chip, receipt download button. Record Payment modal: student autocomplete, fee type, amount, method radio, date, notes, live total calculation footer.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 08 · Teacher Management Screen</div>
+    Design a teacher management screen. Top row: "Add Teacher" button (right), 4 KPI cards (Total Teachers, Active, Leadership, Avg Salary). Below: category cards (Primary/Secondary/Senior) shown as clickable horizontal cards with teacher count. When a category is selected: switch to a data table view with breadcrumb. Table columns: Avatar, Name, Employee ID, Department, Designation, Subjects (comma list), Status (chip), Join Date, Actions (View/Edit/Delete). Search bar + Status filter + Designation filter above table. Teacher Form modal (Add/Edit): two-column layout, tabs: Personal | Professional | Assignments | Emergency. Professional tab: experience, salary, qualification inputs. Assignments tab: subject multi-select and class assignment multi-select. Save and Cancel at bottom. Teacher detail modal: read-only view same layout.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 09 · Attendance Marking Screen</div>
+    Design a daily attendance marking screen for teachers/admins. Top toolbar: Branch select (if admin), Class select, Section select, Date picker (default today). "Load Students" button. Below: student attendance table. Columns: Roll No, Student Name, Status radio group (P = Present, A = Absent, L = Late, HD = Half Day). Pre-selected as Present by default. Bulk actions row: "Mark All Present", "Mark All Absent". Submit Attendance button (primary, large, bottom-right). If attendance already marked for that date/class: show marked status, "Edit" toggle to allow changes. Above table: KPI row — Today: Present X, Absent Y, Late Z. Right sidebar (collapsible): attendance summary chart for the class for current month.
+  </div>
+
+  <div class="stitch-prompt">
+    <div class="stitch-prompt-label">Prompt 10 · Financial Reports Screen</div>
+    Design a financial reports screen with clean tabbed layout. Tabs: Fee Collection Report, Payroll Report, Expense Report. Each tab: date range picker (from/to) + branch filter + class filter (for fee). Generate Report button. Below: summary KPI bar (totals), then a sortable/filterable table with relevant columns. Export buttons: "Download CSV" and "Download PDF" (top-right of table). Fee Collection Report table: student, class, total fee, collected, pending, payment method breakdown. Payroll Report: staff name, designation, basic salary, deductions, allowances, net salary. Expense Report: date, category, description, amount, approved by. All tables have pagination. Totals row at bottom. Charts below each table (optional toggle). Light, professional, SaaS style.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 5 — DATABASE DESIGN
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">Section 05</div>
+    <div class="section-title">🗄️ Database Design — Prisma + PostgreSQL</div>
+    <div class="section-sub">Complete schema for all modules. Normalized, multi-branch aware, scalable. All tables with columns, types, relations, and constraints.</div>
+  </div>
+
+  <div class="info-box">📌 All tables include: <code>id String @id @default(cuid())</code>, <code>createdAt DateTime @default(now())</code>, <code>updatedAt DateTime @updatedAt</code>, <code>isDeleted Boolean @default(false)</code> (soft delete). Multi-branch: most entities have a <code>branchId</code> foreign key.</div>
+
+  <div class="prisma-model"><span style="color:#818cf8">model</span> <span style="color:#60a5fa">School</span> {
+  id          String   <span style="color:#f472b6">@id @default(cuid())</span>
+  name        String
+  logo        String?
+  address     String?
+  phone       String?
+  email       String?
+  website     String?
+  boardType   String?  <span style="color:#475569">// CBSE, ICSE, State</span>
+  branches    Branch[]
+  settings    SchoolSettings?
+  createdAt   DateTime <span style="color:#f472b6">@default(now())</span>
+  updatedAt   DateTime <span style="color:#f472b6">@updatedAt</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Branch</span> {
+  id            String   <span style="color:#f472b6">@id @default(cuid())</span>
+  schoolId      String
+  name          String
+  address       String?
+  phone         String?
+  email         String?
+  principalName String?
+  school        School   <span style="color:#f472b6">@relation(fields: [schoolId], references: [id])</span>
+  students      Student[]
+  staff         Staff[]
+  academicYears AcademicYear[]
+  classes       Class[]
+  userBranches  UserBranch[]
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">User</span> {
+  id           String       <span style="color:#f472b6">@id @default(cuid())</span>
+  email        String       <span style="color:#f472b6">@unique</span>
+  passwordHash String
+  name         String
+  phone        String?
+  avatar       String?
+  roleId       String
+  isActive     Boolean      <span style="color:#f472b6">@default(true)</span>
+  role         Role         <span style="color:#f472b6">@relation(fields: [roleId], references: [id])</span>
+  branches     UserBranch[]
+  tokens       RefreshToken[]
+  createdAt    DateTime     <span style="color:#f472b6">@default(now())</span>
+  updatedAt    DateTime     <span style="color:#f472b6">@updatedAt</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Role</span> {
+  id          String           <span style="color:#f472b6">@id @default(cuid())</span>
+  name        String           <span style="color:#f472b6">@unique</span> <span style="color:#475569">// SUPER_ADMIN, BRANCH_ADMIN, TEACHER, ACCOUNTANT</span>
+  permissions RolePermission[]
+  users       User[]
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Student</span> {
+  id              String     <span style="color:#f472b6">@id @default(cuid())</span>
+  branchId        String
+  rollNumber      String     <span style="color:#f472b6">@unique</span>
+  firstName       String
+  lastName        String
+  gender          Gender
+  dob             DateTime
+  bloodGroup      String?
+  religion        String?
+  nationality     String     <span style="color:#f472b6">@default("Indian")</span>
+  photo           String?
+  status          StudentStatus <span style="color:#f472b6">@default(ACTIVE)</span>
+  classId         String
+  sectionId       String
+  academicYearId  String
+  branch          Branch     <span style="color:#f472b6">@relation(...)</span>
+  class           Class      <span style="color:#f472b6">@relation(...)</span>
+  section         Section    <span style="color:#f472b6">@relation(...)</span>
+  guardians       Guardian[]
+  address         Address?
+  feeRecords      StudentFeeRecord[]
+  attendance      AttendanceRecord[]
+  documents       StudentDocument[]
+  marks           Marks[]
+  createdAt       DateTime   <span style="color:#f472b6">@default(now())</span>
+  updatedAt       DateTime   <span style="color:#f472b6">@updatedAt</span>
+  isDeleted       Boolean    <span style="color:#f472b6">@default(false)</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">AdmissionApplication</span> {
+  id              String            <span style="color:#f472b6">@id @default(cuid())</span>
+  applicationNo   String            <span style="color:#f472b6">@unique</span>
+  branchId        String
+  status          AdmissionStatus   <span style="color:#f472b6">@default(DRAFT)</span>
+  currentStep     Int               <span style="color:#f472b6">@default(1)</span>
+  studentData     Json              <span style="color:#475569">// serialized step data</span>
+  feePlanId       String?
+  discountType    String?
+  discountValue   Float?
+  initialPayment  Float?
+  paymentMethod   String?
+  submittedAt     DateTime?
+  approvedAt      DateTime?
+  enrolledAt      DateTime?
+  studentId       String?           <span style="color:#475569">// set after enrollment</span>
+  createdAt       DateTime          <span style="color:#f472b6">@default(now())</span>
+  updatedAt       DateTime          <span style="color:#f472b6">@updatedAt</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Staff</span> {
+  id              String      <span style="color:#f472b6">@id @default(cuid())</span>
+  branchId        String
+  employeeId      String      <span style="color:#f472b6">@unique</span>
+  firstName       String
+  lastName        String
+  gender          Gender?
+  dob             DateTime?
+  email           String      <span style="color:#f472b6">@unique</span>
+  phone           String?
+  address         String?
+  staffType       StaffType   <span style="color:#475569">// TEACHER, ADMIN, OPERATIONAL</span>
+  departmentId    String?
+  designation     String?
+  basicSalary     Float?
+  joinDate        DateTime?
+  status          StaffStatus <span style="color:#f472b6">@default(ACTIVE)</span>
+  teacherProfile  TeacherProfile?
+  payrollItems    PayrollItem[]
+  department      Department? <span style="color:#f472b6">@relation(...)</span>
+  emergencyContact EmergencyContact?
+  createdAt       DateTime    <span style="color:#f472b6">@default(now())</span>
+  updatedAt       DateTime    <span style="color:#f472b6">@updatedAt</span>
+  isDeleted       Boolean     <span style="color:#f472b6">@default(false)</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">TeacherProfile</span> {
+  id              String   <span style="color:#f472b6">@id @default(cuid())</span>
+  staffId         String   <span style="color:#f472b6">@unique</span>
+  qualification   String?
+  experience      Int?     <span style="color:#475569">// years</span>
+  teacherLevel    String?  <span style="color:#475569">// Junior/Senior/Lead/Head</span>
+  workHours       Float?
+  staff           Staff    <span style="color:#f472b6">@relation(...)</span>
+  subjects        TeacherSubjectAssignment[]
+  classes         TeacherClassAssignment[]
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">AttendanceRecord</span> {
+  id          String           <span style="color:#f472b6">@id @default(cuid())</span>
+  studentId   String
+  branchId    String
+  classId     String
+  sectionId   String
+  date        DateTime         <span style="color:#f472b6">@db.Date</span>
+  status      AttendanceStatus <span style="color:#475569">// PRESENT, ABSENT, LATE, HALF_DAY</span>
+  markedById  String           <span style="color:#475569">// userId of teacher/admin</span>
+  student     Student          <span style="color:#f472b6">@relation(...)</span>
+  createdAt   DateTime         <span style="color:#f472b6">@default(now())</span>
+  <span style="color:#f472b6">@@unique([studentId, date])</span>
+  <span style="color:#f472b6">@@index([date, classId, sectionId])</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">FeeStructure</span> {
+  id            String      <span style="color:#f472b6">@id @default(cuid())</span>
+  branchId      String
+  academicYearId String
+  classId       String
+  feeCategoryId String
+  amount        Float
+  frequency     FeeFrequency <span style="color:#475569">// MONTHLY, QUARTERLY, ANNUAL, ONE_TIME</span>
+  dueDay        Int?         <span style="color:#475569">// day of month when due</span>
+  lateFeeRate   Float        <span style="color:#f472b6">@default(0)</span>
+  feeCategory   FeeCategory  <span style="color:#f472b6">@relation(...)</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Payment</span> {
+  id              String        <span style="color:#f472b6">@id @default(cuid())</span>
+  studentId       String
+  branchId        String
+  feeStructureId  String?
+  amount          Float
+  discountAmount  Float         <span style="color:#f472b6">@default(0)</span>
+  netAmount       Float
+  method          PaymentMethod <span style="color:#475569">// CASH, ONLINE, CHEQUE, DD</span>
+  transactionId   String?
+  paymentDate     DateTime
+  status          PaymentStatus <span style="color:#f472b6">@default(COMPLETED)</span>
+  receiptNumber   String        <span style="color:#f472b6">@unique</span>
+  notes           String?
+  collectedById   String
+  student         Student       <span style="color:#f472b6">@relation(...)</span>
+  createdAt       DateTime      <span style="color:#f472b6">@default(now())</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Exam</span> {
+  id             String       <span style="color:#f472b6">@id @default(cuid())</span>
+  branchId       String
+  academicYearId String
+  name           String       <span style="color:#475569">// Unit Test 1, Mid Term, Final</span>
+  examType       String
+  startDate      DateTime
+  endDate        DateTime
+  status         ExamStatus   <span style="color:#f472b6">@default(SCHEDULED)</span>
+  schedules      ExamSchedule[]
+  createdAt      DateTime     <span style="color:#f472b6">@default(now())</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Marks</span> {
+  id           String   <span style="color:#f472b6">@id @default(cuid())</span>
+  studentId    String
+  examScheduleId String
+  marksObtained Float
+  totalMarks   Float
+  grade        String?
+  remarks      String?
+  student      Student  <span style="color:#f472b6">@relation(...)</span>
+  schedule     ExamSchedule <span style="color:#f472b6">@relation(...)</span>
+  <span style="color:#f472b6">@@unique([studentId, examScheduleId])</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">Payroll</span> {
+  id            String        <span style="color:#f472b6">@id @default(cuid())</span>
+  branchId      String
+  month         Int           <span style="color:#475569">// 1-12</span>
+  year          Int
+  status        PayrollStatus <span style="color:#f472b6">@default(DRAFT)</span>
+  processedAt   DateTime?
+  processedById String?
+  items         PayrollItem[]
+  <span style="color:#f472b6">@@unique([branchId, month, year])</span>
+}
+
+<span style="color:#818cf8">model</span> <span style="color:#60a5fa">PayrollItem</span> {
+  id           String  <span style="color:#f472b6">@id @default(cuid())</span>
+  payrollId    String
+  staffId      String
+  basicSalary  Float
+  allowances   Float   <span style="color:#f472b6">@default(0)</span>
+  deductions   Float   <span style="color:#f472b6">@default(0)</span>
+  advanceDeduction Float <span style="color:#f472b6">@default(0)</span>
+  netSalary    Float
+  payslipUrl   String?
+  payroll      Payroll <span style="color:#f472b6">@relation(...)</span>
+  staff        Staff   <span style="color:#f472b6">@relation(...)</span>
+}</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Key Enums</h3>
+  <div class="code-block"><span class="kw">enum</span> <span class="type">Gender</span>          { MALE FEMALE OTHER }
+<span class="kw">enum</span> <span class="type">StudentStatus</span>   { ACTIVE INACTIVE TRANSFERRED GRADUATED }
+<span class="kw">enum</span> <span class="type">StaffType</span>       { TEACHER ADMIN OPERATIONAL }
+<span class="kw">enum</span> <span class="type">StaffStatus</span>     { ACTIVE INACTIVE ON_LEAVE RESIGNED }
+<span class="kw">enum</span> <span class="type">AdmissionStatus</span> { DRAFT PENDING APPROVED REJECTED ENROLLED }
+<span class="kw">enum</span> <span class="type">AttendanceStatus</span>{ PRESENT ABSENT LATE HALF_DAY HOLIDAY }
+<span class="kw">enum</span> <span class="type">PaymentMethod</span>   { CASH ONLINE CHEQUE DD UPI }
+<span class="kw">enum</span> <span class="type">PaymentStatus</span>   { PENDING COMPLETED FAILED REFUNDED }
+<span class="kw">enum</span> <span class="type">FeeFrequency</span>    { MONTHLY QUARTERLY ANNUAL ONE_TIME }
+<span class="kw">enum</span> <span class="type">ExamStatus</span>      { SCHEDULED ONGOING COMPLETED PUBLISHED }
+<span class="kw">enum</span> <span class="type">PayrollStatus</span>   { DRAFT PROCESSED PAID }</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">DB Indexes (Performance Critical)</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Table</th><th>Index</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Student</td><td>(branchId, classId, sectionId, status)</td><td>Hierarchy browse queries</td></tr>
+        <tr><td>AttendanceRecord</td><td>(date, classId, sectionId)</td><td>Daily marking fetch</td></tr>
+        <tr><td>Payment</td><td>(studentId, paymentDate)</td><td>Student ledger queries</td></tr>
+        <tr><td>Payment</td><td>(branchId, paymentDate)</td><td>Fee collection reports</td></tr>
+        <tr><td>PayrollItem</td><td>(payrollId, staffId)</td><td>Payslip generation</td></tr>
+        <tr><td>Marks</td><td>(examScheduleId)</td><td>Results by exam</td></tr>
+        <tr><td>User</td><td>(email)</td><td>Login lookup</td></tr>
+        <tr><td>AdmissionApplication</td><td>(branchId, status)</td><td>Application list filtering</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 6 — API PLAN
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">Section 06</div>
+    <div class="section-title">🔌 API Development Plan</div>
+    <div class="section-sub">All REST endpoints, request/response shapes, validation, pagination, and error handling.</div>
+  </div>
+
+  <h3 class="font-heading mb-16" style="font-size:16px;">Auth Endpoints</h3>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/auth/login</span><span class="api-desc">Body: {email, password} → {accessToken, user, branches[]}</span></div>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/auth/refresh</span><span class="api-desc">Cookie: refreshToken → {accessToken}</span></div>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/auth/logout</span><span class="api-desc">Clears refresh token cookie, invalidates token in DB</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/auth/me</span><span class="api-desc">Auth required → {user, role, permissions, branches[]}</span></div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Student Endpoints</h3>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/students</span><span class="api-desc">Query: branchId, classId, sectionId, status, search, page, limit → paginated list</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/students/:id</span><span class="api-desc">Full profile including guardian, address, recent attendance, fee summary</span></div>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/students</span><span class="api-desc">Create enrolled student (after admission approval)</span></div>
+  <div class="api-endpoint"><span class="method m-put">PUT</span><span class="api-path">/api/students/:id</span><span class="api-desc">Update student fields. Partial updates allowed.</span></div>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/students/:id/promote</span><span class="api-desc">Body: {newClassId, newSectionId, academicYearId} → creates new enrollment</span></div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Admissions Endpoints</h3>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/admissions</span><span class="api-desc">Create draft application → {id, applicationNo}</span></div>
+  <div class="api-endpoint"><span class="method m-put">PUT</span><span class="api-path">/api/admissions/:id/step/:stepNumber</span><span class="api-desc">Save step data. Body: step-specific JSON.</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/admissions</span><span class="api-desc">Query: status, classId, search, dateFrom, dateTo, page, limit</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/admissions/:id</span><span class="api-desc">Full application detail with all step data</span></div>
+  <div class="api-endpoint"><span class="method m-put">PUT</span><span class="api-path">/api/admissions/:id/approve</span><span class="api-desc">Role: BRANCH_ADMIN. Changes status to APPROVED.</span></div>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/admissions/:id/enroll</span><span class="api-desc">Creates Student record from application data. Sets status ENROLLED.</span></div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Attendance Endpoints</h3>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/attendance/mark</span><span class="api-desc">Body: {classId, sectionId, date, records:[{studentId, status}]}</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/attendance</span><span class="api-desc">Query: classId, sectionId, date → list of student attendance for that day</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/attendance/report</span><span class="api-desc">Query: classId, sectionId, from, to → aggregated per-student stats</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/attendance/student/:studentId</span><span class="api-desc">Query: month, year → calendar data {date, status}</span></div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Fee & Payment Endpoints</h3>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/fee-structures</span><span class="api-desc">Query: branchId, academicYearId, classId → fee structure list</span></div>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/fee-structures</span><span class="api-desc">Create fee structure for class + category + year</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/students/:id/fee-ledger</span><span class="api-desc">All fee records for a student: dues, payments, balance</span></div>
+  <div class="api-endpoint"><span class="method m-post">POST</span><span class="api-path">/api/payments</span><span class="api-desc">Record payment. Body: {studentId, amount, method, feeStructureId?, discountAmount, transactionId, paymentDate, notes}</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/payments</span><span class="api-desc">Query: branchId, studentId, from, to, status, method, page → paginated</span></div>
+  <div class="api-endpoint"><span class="method m-get">GET</span><span class="api-path">/api/payments/:id/receipt</span><span class="api-desc">Returns PDF receipt (uses puppeteer or html-pdf)</span></div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Standard Response Envelope</h3>
+  <div class="code-block"><span class="cmt">// Success</span>
+{
+  <span class="str">"success"</span>: <span class="num">true</span>,
+  <span class="str">"data"</span>: { ... },
+  <span class="str">"pagination"</span>: { <span class="str">"page"</span>: <span class="num">1</span>, <span class="str">"limit"</span>: <span class="num">20</span>, <span class="str">"total"</span>: <span class="num">150</span>, <span class="str">"totalPages"</span>: <span class="num">8</span> }
+}
+
+<span class="cmt">// Error</span>
+{
+  <span class="str">"success"</span>: <span class="num">false</span>,
+  <span class="str">"error"</span>: {
+    <span class="str">"code"</span>: <span class="str">"VALIDATION_ERROR"</span>,
+    <span class="str">"message"</span>: <span class="str">"Email is required"</span>,
+    <span class="str">"fields"</span>: { <span class="str">"email"</span>: <span class="str">"Required field"</span> }
+  }
+}</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Error Code Reference</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>HTTP</th><th>Code</th><th>Scenario</th></tr></thead>
+      <tbody>
+        <tr><td>400</td><td>VALIDATION_ERROR</td><td>Zod validation failed — field-level errors returned</td></tr>
+        <tr><td>401</td><td>UNAUTHORIZED</td><td>No token / expired token</td></tr>
+        <tr><td>403</td><td>FORBIDDEN</td><td>Valid token but insufficient role/permission</td></tr>
+        <tr><td>404</td><td>NOT_FOUND</td><td>Resource doesn't exist or soft-deleted</td></tr>
+        <tr><td>409</td><td>CONFLICT</td><td>Unique constraint violation (duplicate email, roll no, etc.)</td></tr>
+        <tr><td>422</td><td>BUSINESS_RULE_ERROR</td><td>Passes validation but fails business rule (e.g., attendance already marked)</td></tr>
+        <tr><td>500</td><td>INTERNAL_ERROR</td><td>Unexpected server error — log + generic message to client</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 7 — BACKEND IMPLEMENTATION FLOW
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">Section 07</div>
+    <div class="section-title">⚙️ Backend Implementation Flow</div>
+    <div class="section-sub">Step-by-step implementation sequence for every feature. This is the developer's execution guide.</div>
+  </div>
+
+  <div class="info-box">🧠 <strong>AI-Assisted Coding:</strong> Use Cursor with Claude for each step. Open the relevant file, describe the task in a comment, let Cursor generate, then review and adjust. Never blindly accept AI output for security-critical code (auth, RBAC, payment recording).</div>
+
+  <h3 class="font-heading mb-16" style="font-size:16px;">Per-Feature Implementation Sequence (Apply to EVERY Feature)</h3>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot tl-dot-blue"></div>
+      <div class="tl-label">Step 1</div>
+      <div class="tl-title">Validate & Finalize DB Schema</div>
+      <div class="tl-body">Review the Prisma model for the feature. Ensure all required fields, relations, enums, and indexes are present. Run <code>npx prisma migrate dev --name feature_name</code>. Verify migration SQL. Check for missing unique constraints.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot tl-dot-blue"></div>
+      <div class="tl-label">Step 2</div>
+      <div class="tl-title">Write Prisma Service Layer</div>
+      <div class="tl-body">Create <code>src/services/feature.service.ts</code>. Functions: create, findMany (with pagination), findById, update, softDelete. All queries include branchId scoping where applicable. No raw SQL — Prisma only. Handle Prisma errors (P2002 unique, P2025 not found) and translate to app errors.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot tl-dot-blue"></div>
+      <div class="tl-label">Step 3</div>
+      <div class="tl-title">Define Zod Validation Schemas</div>
+      <div class="tl-body">Create <code>src/schemas/feature.schema.ts</code>. Define createSchema, updateSchema (partial), querySchema (for list endpoints). Export inferred types. Validation middleware wraps controller and calls schema.parse(req.body / req.query).</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot tl-dot-blue"></div>
+      <div class="tl-label">Step 4</div>
+      <div class="tl-title">Write Controller</div>
+      <div class="tl-body">Create <code>src/controllers/feature.controller.ts</code>. Each function: extract validated data from req.body / req.query / req.params, call service, return standardized response with <code>res.json(apiSuccess(data))</code>. Controllers must not contain business logic — delegate to service.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot tl-dot-blue"></div>
+      <div class="tl-label">Step 5</div>
+      <div class="tl-title">Define Routes + Apply Middleware</div>
+      <div class="tl-body">Create <code>src/routes/feature.routes.ts</code>. Apply: <code>authenticate</code> (JWT check) → <code>requireRole(['BRANCH_ADMIN', 'TEACHER'])</code> → <code>validate(schema)</code> → <code>controller</code>. Register routes in <code>src/routes/index.ts</code>.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot tl-dot-green"></div>
+      <div class="tl-label">Step 6</div>
+      <div class="tl-title">Test with Postman / Thunder Client</div>
+      <div class="tl-body">Create a Postman collection request per endpoint. Test: happy path, validation error path, auth failure, not found. Save test cases. For attendance: test duplicate mark scenario returns 422. For payments: test amount ≤ 0 returns 400.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot tl-dot-yellow"></div>
+      <div class="tl-label">Step 7</div>
+      <div class="tl-title">Code Review Checklist (TL Gate)</div>
+      <div class="tl-body">Before merging: ✓ branchId scoping present ✓ No raw password in logs ✓ Soft delete not hard delete ✓ Pagination applied ✓ Error responses use standard envelope ✓ No console.log in production code ✓ Prisma relations are correct ✓ Auth middleware applied</div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Critical Business Logic — Attendance Marking</h3>
+  <div class="code-block"><span class="cmt">// attendance.service.ts — markAttendance()</span>
+<span class="kw">async function</span> <span class="fn">markAttendance</span>(data: MarkAttendanceDto) {
+  <span class="kw">const</span> { classId, sectionId, date, records, markedById } = data;
+  
+  <span class="cmt">// 1. Check if already marked for this date/class/section</span>
+  <span class="kw">const</span> existing = <span class="kw">await</span> prisma.attendanceRecord.findFirst({
+    where: { classId, sectionId, date: <span class="kw">new</span> Date(date) }
+  });
+  
+  <span class="cmt">// 2. If exists, allow update only if within edit window (e.g., same day)</span>
+  <span class="kw">if</span> (existing && !isSameDay(<span class="kw">new</span> Date(date), <span class="kw">new</span> Date())) {
+    <span class="kw">throw new</span> <span class="fn">BusinessError</span>(<span class="str">'Attendance can only be edited on the same day'</span>);
+  }
+  
+  <span class="cmt">// 3. Upsert all records atomically using transaction</span>
+  <span class="kw">await</span> prisma.$transaction(
+    records.map(r => prisma.attendanceRecord.upsert({
+      where: { studentId_date: { studentId: r.studentId, date: <span class="kw">new</span> Date(date) } },
+      create: { ...r, classId, sectionId, date: <span class="kw">new</span> Date(date), markedById },
+      update: { status: r.status, markedById }
+    }))
+  );
+  
+  <span class="kw">return</span> { marked: records.length };
+}</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Critical Business Logic — Record Payment</h3>
+  <div class="code-block"><span class="cmt">// payment.service.ts — recordPayment()</span>
+<span class="kw">async function</span> <span class="fn">recordPayment</span>(data: RecordPaymentDto, collectedById: string) {
+  <span class="kw">const</span> { studentId, amount, discountAmount = 0, feeStructureId, ... } = data;
+  
+  <span class="cmt">// 1. Validate student exists in branch</span>
+  <span class="cmt">// 2. Compute netAmount = amount - discountAmount (floor at 0)</span>
+  <span class="kw">const</span> netAmount = Math.max(0, amount - discountAmount);
+  
+  <span class="cmt">// 3. Generate receipt number (branch-prefix + sequential)</span>
+  <span class="kw">const</span> receiptNumber = <span class="kw">await</span> <span class="fn">generateReceiptNumber</span>(branchId);
+  
+  <span class="cmt">// 4. Create payment record in transaction</span>
+  <span class="kw">const</span> payment = <span class="kw">await</span> prisma.$transaction(<span class="kw">async</span> (tx) => {
+    <span class="kw">const</span> p = <span class="kw">await</span> tx.payment.create({ data: { ..., netAmount, receiptNumber, collectedById }});
+    <span class="cmt">// 5. Update StudentFeeRecord balance</span>
+    <span class="kw">await</span> tx.studentFeeRecord.updateMany({
+      where: { studentId, feeStructureId },
+      data: { paidAmount: { increment: netAmount } }
+    });
+    <span class="kw">return</span> p;
+  });
+  
+  <span class="kw">return</span> payment;
+}</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 8 — FRONTEND INTEGRATION PLAN
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">Section 08</div>
+    <div class="section-title">🔗 Frontend Integration Plan</div>
+    <div class="section-sub">TanStack Query patterns, API client setup, state management, error/loading handling per screen.</div>
+  </div>
+
+  <h3 class="font-heading mb-16" style="font-size:16px;">API Client Setup (Axios + TanStack Query)</h3>
+  <div class="code-block"><span class="cmt">// src/lib/apiClient.ts</span>
+<span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+
+<span class="kw">const</span> api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
+  withCredentials: <span class="num">true</span>, <span class="cmt">// for refresh token cookie</span>
+});
+
+<span class="cmt">// Request interceptor: attach access token from memory</span>
+api.interceptors.request.use(config => {
+  <span class="kw">const</span> token = authStore.getAccessToken();
+  <span class="kw">if</span> (token) config.headers.Authorization = <span class="str">`Bearer ${token}`</span>;
+  <span class="kw">return</span> config;
+});
+
+<span class="cmt">// Response interceptor: handle 401 → refresh → retry</span>
+api.interceptors.response.use(
+  res => res,
+  <span class="kw">async</span> (error) => {
+    <span class="kw">if</span> (error.response?.status === <span class="num">401</span> && !error.config._retry) {
+      error.config._retry = <span class="num">true</span>;
+      <span class="kw">await</span> <span class="fn">refreshToken</span>();
+      <span class="kw">return</span> api(error.config);
+    }
+    <span class="kw">return</span> Promise.reject(error);
+  }
+);
+
+<span class="kw">export default</span> api;</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">TanStack Query Pattern (Per Feature)</h3>
+  <div class="code-block"><span class="cmt">// src/features/students/queries/useStudents.ts</span>
+<span class="kw">export const</span> <span class="fn">useStudents</span> = (filters: StudentFilters) =>
+  useQuery({
+    queryKey: [<span class="str">'students'</span>, filters],
+    queryFn: () => api.get(<span class="str">'/students'</span>, { params: filters }).then(r => r.data),
+    staleTime: <span class="num">5 * 60 * 1000</span>, <span class="cmt">// 5 min</span>
+    placeholderData: keepPreviousData, <span class="cmt">// smooth pagination</span>
+  });
+
+<span class="kw">export const</span> <span class="fn">useStudentProfile</span> = (id: string) =>
+  useQuery({
+    queryKey: [<span class="str">'student'</span>, id],
+    queryFn: () => api.get(<span class="str">`/students/${id}`</span>).then(r => r.data),
+    enabled: !!id,
+    staleTime: <span class="num">2 * 60 * 1000</span>,
+  });
+
+<span class="kw">export const</span> <span class="fn">useRecordPayment</span> = () =>
+  useMutation({
+    mutationFn: (data: RecordPaymentDto) =>
+      api.post(<span class="str">'/payments'</span>, data).then(r => r.data),
+    onSuccess: (_, vars) => {
+      queryClient.invalidateQueries({ queryKey: [<span class="str">'student'</span>, vars.studentId] });
+      queryClient.invalidateQueries({ queryKey: [<span class="str">'payments'</span>] });
+      toast.success(<span class="str">'Payment recorded successfully'</span>);
+    },
+    onError: (err) => {
+      toast.error(extractApiError(err));
+    }
+  });</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Per-Screen Integration Checklist</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Screen</th><th>Query Key</th><th>Mutation</th><th>Invalidation</th><th>Loading State</th><th>Empty State</th></tr></thead>
+      <tbody>
+        <tr><td>Student List</td><td>['students', filters]</td><td>—</td><td>On add/edit student</td><td>Row skeletons (10)</td><td>"No students found" with class/section select prompt</td></tr>
+        <tr><td>Student Profile</td><td>['student', id]</td><td>useUpdateStudent</td><td>['student', id] on edit</td><td>Full skeleton layout</td><td>404 page if not found</td></tr>
+        <tr><td>Admissions List</td><td>['admissions', filters]</td><td>useApproveApp, useEnroll</td><td>['admissions'] on approve</td><td>Table row skeletons</td><td>"No applications yet. Start one →"</td></tr>
+        <tr><td>Fee Management</td><td>['fees', branchId]</td><td>useRecordPayment</td><td>['fees'], ['student'] on payment</td><td>KPI card shimmer</td><td>"No fee records for selected filters"</td></tr>
+        <tr><td>Attendance</td><td>['attendance', date, class, section]</td><td>useMarkAttendance</td><td>['attendance'] on submit</td><td>Student row skeletons</td><td>"Select a class and section to start"</td></tr>
+        <tr><td>Dashboard</td><td>['dashboard', branchId]</td><td>—</td><td>—</td><td>KPI card shimmer + chart shimmer</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Global Error Handler</h3>
+  <div class="code-block"><span class="cmt">// src/lib/extractApiError.ts</span>
+<span class="kw">export function</span> <span class="fn">extractApiError</span>(err: unknown): string {
+  <span class="kw">if</span> (axios.isAxiosError(err)) {
+    <span class="kw">const</span> data = err.response?.data;
+    <span class="kw">if</span> (data?.error?.message) <span class="kw">return</span> data.error.message;
+    <span class="kw">if</span> (err.response?.status === <span class="num">403</span>) <span class="kw">return</span> <span class="str">'You do not have permission to perform this action'</span>;
+    <span class="kw">if</span> (err.response?.status === <span class="num">401</span>) <span class="kw">return</span> <span class="str">'Session expired. Please log in again.'</span>;
+  }
+  <span class="kw">return</span> <span class="str">'Something went wrong. Please try again.'</span>;
+}</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Auth State (Zustand Store)</h3>
+  <div class="code-block"><span class="cmt">// src/stores/authStore.ts</span>
+<span class="kw">interface</span> <span class="type">AuthState</span> {
+  user: User | null;
+  accessToken: string | null;
+  activeBranchId: string | null;
+  permissions: string[];
+  setAuth: (user: User, token: string) => void;
+  setActiveBranch: (branchId: string) => void;
+  clearAuth: () => void;
+  hasPermission: (perm: string) => boolean;
+}
+<span class="cmt">// accessToken lives ONLY in memory (not localStorage) for security</span>
+<span class="cmt">// activeBranchId can be persisted in sessionStorage</span></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 9 — DEPLOYMENT
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">Section 09</div>
+    <div class="section-title">🚀 Deployment Architecture — Cost-Efficient + Secure</div>
+    <div class="section-sub">Where to host, what to use, CI/CD, security, and estimated costs.</div>
+  </div>
+
+  <div class="cards cards-3">
+    <div class="card card-accent">
+      <div class="card-title">⚡ Backend Hosting: Railway</div>
+      <div class="card-body">Railway.app — zero-config Node.js deployment. Auto-deploys from GitHub. Free tier (5$ credit/month). Production: ~$10–20/month for always-on service. Set ENV vars in Railway dashboard. Custom domain support. Health check endpoint: GET /health.</div>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">🌐 Frontend Hosting: Vercel</div>
+      <div class="card-body">Vercel — zero-config React/Vite deployment. Free tier covers small scale. Auto preview deployments per PR. Edge CDN for fast global delivery. Custom domain. Set VITE_API_URL env var per environment (staging/production).</div>
+    </div>
+    <div class="card card-yellow">
+      <div class="card-title">🗄️ Database: Neon (PostgreSQL)</div>
+      <div class="card-body">Neon.tech — serverless Postgres. Free tier: 0.5GB storage, 10 branches. Production: ~$19/month for 10GB + connection pooling. Prisma connection URL from Neon dashboard. Enable connection pooler for Railway (pgbouncer). Automatic backups.</div>
+    </div>
+    <div class="card card-purple">
+      <div class="card-title">📁 File Storage: Cloudflare R2</div>
+      <div class="card-body">Cloudflare R2 — free 10GB/month storage, zero egress fees. For student photos, documents, payslips, receipts. Use @aws-sdk/client-s3 with R2-compatible endpoint. Signed URLs for secure private file access. Store only file URLs in DB.</div>
+    </div>
+    <div class="card card-red">
+      <div class="card-title">🔔 Error Monitoring: Sentry</div>
+      <div class="card-body">Sentry.io — free tier for error tracking. Install @sentry/node (backend) + @sentry/react (frontend). Capture unhandled exceptions, API errors, performance traces. Set up alerts for P0 errors. Session replay optional.</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">📧 Email: Resend.com</div>
+      <div class="card-body">Resend — developer-friendly transactional email. Free tier: 3000 emails/month. Use for: password reset, admission confirmation, fee receipts. React Email templates for HTML emails. Simple API, great deliverability.</div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">CI/CD Pipeline (GitHub Actions)</h3>
+  <div class="code-block"><span class="cmt"># .github/workflows/deploy.yml (Backend)</span>
+<span class="kw">name</span>: <span class="str">Deploy Backend</span>
+<span class="kw">on</span>:
+  push:
+    branches: [main]
+<span class="kw">jobs</span>:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - <span class="kw">uses</span>: actions/checkout@v4
+      - <span class="kw">name</span>: Install deps
+        <span class="kw">run</span>: npm ci
+      - <span class="kw">name</span>: Run DB migrations
+        <span class="kw">run</span>: npx prisma migrate deploy
+        <span class="kw">env</span>:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - <span class="kw">name</span>: Deploy to Railway
+        <span class="kw">uses</span>: railwayapp/railway-action@v2
+        <span class="kw">with</span>:
+          railway-token: ${{ secrets.RAILWAY_TOKEN }}</div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Security Hardening Checklist</h3>
+  <div class="cards cards-2">
+    <div class="card">
+      <div class="card-title">Backend Security</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Helmet.js — secure HTTP headers (CSP, HSTS, etc.)</li>
+          <li>express-rate-limit — 100 req/15min per IP, stricter on /auth/login (5 req/15min)</li>
+          <li>CORS — whitelist frontend domains only</li>
+          <li>JWT secret minimum 256-bit from env var (never hardcode)</li>
+          <li>Refresh tokens: httpOnly, SameSite=Strict, Secure cookies</li>
+          <li>Zod validation on ALL inputs — never trust client data</li>
+          <li>Parameterized queries only (Prisma handles this)</li>
+          <li>Prisma log: disable query logs in production</li>
+          <li>Never return passwordHash in any API response</li>
+          <li>branchId always extracted from JWT, never from request body</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Frontend Security</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Access token stored in memory only (Zustand store)</li>
+          <li>No sensitive data in localStorage</li>
+          <li>Protected routes redirect to login if no valid auth</li>
+          <li>Permission-based UI rendering (hide buttons user can't access)</li>
+          <li>File uploads: validate type + size client-side before upload</li>
+          <li>HTTPS only in production (enforced by Vercel)</li>
+          <li>Content Security Policy headers (via Vercel headers config)</li>
+          <li>No sensitive data in URL query params (use POST body)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Environment Variables Reference</h3>
+  <div class="code-block"><span class="cmt"># Backend (.env)</span>
+DATABASE_URL=<span class="str">"postgresql://..."</span>        <span class="cmt"># Neon connection string (pooled)</span>
+DATABASE_URL_DIRECT=<span class="str">"..."</span>             <span class="cmt"># Non-pooled for migrations</span>
+JWT_ACCESS_SECRET=<span class="str">"..."</span>               <span class="cmt"># 64-char random string</span>
+JWT_REFRESH_SECRET=<span class="str">"..."</span>              <span class="cmt"># Different 64-char random string</span>
+JWT_ACCESS_EXPIRES=<span class="str">"15m"</span>
+JWT_REFRESH_EXPIRES=<span class="str">"7d"</span>
+R2_ACCOUNT_ID=<span class="str">"..."</span>
+R2_ACCESS_KEY_ID=<span class="str">"..."</span>
+R2_SECRET_ACCESS_KEY=<span class="str">"..."</span>
+R2_BUCKET_NAME=<span class="str">"campus360-uploads"</span>
+RESEND_API_KEY=<span class="str">"..."</span>
+SENTRY_DSN=<span class="str">"..."</span>
+NODE_ENV=<span class="str">"production"</span>
+PORT=<span class="num">3000</span>
+
+<span class="cmt"># Frontend (.env)</span>
+VITE_API_URL=<span class="str">"https://api.campus360.yourdomain.com"</span>
+VITE_SENTRY_DSN=<span class="str">"..."</span></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 10 — QA & UAT
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">Section 10</div>
+    <div class="section-title">🧪 QA & UAT Strategy</div>
+    <div class="section-sub">Clear answer on QA need, testing types, test case approach, manual vs automation plan.</div>
+  </div>
+
+  <div class="info-box">✅ <strong>Short Answer:</strong> YES — QA is required even for initial launch. A school ERP handles financial transactions, student records, and attendance — data integrity errors are not acceptable. UAT with actual school admin is mandatory before going live.</div>
+
+  <div class="cards cards-2">
+    <div class="card card-accent">
+      <div class="card-title">Phase 1: Developer Testing (Weeks 1–7)</div>
+      <div class="card-body">Every developer tests their own feature before marking the task done. API testing via Postman / Thunder Client. Each sprint: test happy paths + error paths + edge cases before pushing to staging branch. Code review by TL includes functional spot-check.</div>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">Phase 2: Integration QA (Week 8 first 3 days)</div>
+      <div class="card-body">End-to-end scenario testing in staging environment. All modules connected and tested together. Role-based access tests (login as each role, verify access). Multi-branch data isolation tests. Critical user journeys tested top-to-bottom.</div>
+    </div>
+    <div class="card card-yellow">
+      <div class="card-title">Phase 3: UAT (Week 8 last 2 days)</div>
+      <div class="card-body">Invite school admin / principal to staging. Walk through: admitting a student, collecting a fee, running payroll, marking attendance. Collect feedback. TL triages: P0 bugs fixed same day, P1 bugs fixed next day, P2 noted for post-launch.</div>
+    </div>
+    <div class="card card-red">
+      <div class="card-title">Automation: What + When</div>
+      <div class="card-body">Do NOT invest in UI automation for v1 (Playwright/Cypress) — too slow to ROI in 8 weeks. Instead: write Jest unit tests for business logic (fee calculation, grade computation, attendance %). Write Supertest integration tests for critical API endpoints (payments, auth). Target 40%+ coverage on finance and auth modules.</div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Critical Test Scenarios</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Scenario</th><th>Steps</th><th>Expected Result</th><th>Risk Level</th></tr></thead>
+      <tbody>
+        <tr><td>Duplicate fee payment</td><td>Record same payment twice for same student + date</td><td>Second should succeed (payment allowed) but receipt # unique</td><td><span class="tag tag-yellow">HIGH</span></td></tr>
+        <tr><td>Cross-branch data access</td><td>Login as Branch A admin, GET /students with Branch B's branchId</td><td>Returns empty or 403</td><td><span class="tag tag-red">CRITICAL</span></td></tr>
+        <tr><td>Teacher role access restriction</td><td>Login as teacher, attempt GET /admin/users</td><td>Returns 403 FORBIDDEN</td><td><span class="tag tag-red">CRITICAL</span></td></tr>
+        <tr><td>Admission to enrollment flow</td><td>Create application → approve → enroll → check student appears in student list</td><td>Student visible in Student Management with correct class/section</td><td><span class="tag tag-yellow">HIGH</span></td></tr>
+        <tr><td>Attendance already marked</td><td>Mark attendance for Class 10A on April 10, then mark again same day</td><td>Second mark: upserts (updates existing records), doesn't create duplicates</td><td><span class="tag tag-yellow">HIGH</span></td></tr>
+        <tr><td>Fee discount calculation</td><td>Set 50% discount on ₹10,000 fee, record payment</td><td>Net amount = ₹5,000. Balance = 0 if ₹5,000 paid.</td><td><span class="tag tag-blue">MEDIUM</span></td></tr>
+        <tr><td>Token expiry handling</td><td>Login, wait for access token to expire (15 min), make API call</td><td>Auto-refresh fires silently, request succeeds with new token</td><td><span class="tag tag-yellow">HIGH</span></td></tr>
+        <tr><td>Payroll double-run</td><td>Run payroll for March 2026, then try to run again</td><td>Returns 422 BUSINESS_RULE_ERROR "Payroll already processed for this month"</td><td><span class="tag tag-yellow">HIGH</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Unit Tests — Business Logic (Jest)</h3>
+  <div class="code-block"><span class="cmt">// __tests__/feeCalculation.test.ts</span>
+<span class="fn">describe</span>(<span class="str">'Fee Calculation'</span>, () => {
+  <span class="fn">it</span>(<span class="str">'applies percentage discount correctly'</span>, () => {
+    <span class="kw">const</span> result = <span class="fn">computeNetFee</span>({ amount: <span class="num">10000</span>, discountType: <span class="str">'PERCENT'</span>, discountValue: <span class="num">20</span> });
+    expect(result).toBe(<span class="num">8000</span>);
+  });
+  <span class="fn">it</span>(<span class="str">'floors negative net at 0'</span>, () => {
+    <span class="kw">const</span> result = <span class="fn">computeNetFee</span>({ amount: <span class="num">1000</span>, discountType: <span class="str">'FIXED'</span>, discountValue: <span class="num">1500</span> });
+    expect(result).toBe(<span class="num">0</span>);
+  });
+  <span class="fn">it</span>(<span class="str">'computes grade from marks correctly'</span>, () => {
+    <span class="kw">const</span> grade = <span class="fn">getGrade</span>(<span class="num">92</span>, gradeRules);
+    expect(grade).toBe(<span class="str">'A+'</span>);
+  });
+});</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 11 — PROJECT STRUCTURE
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num">Section 11</div>
+    <div class="section-title">📁 Production-Level Project Structure</div>
+    <div class="section-sub">Frontend feature-first architecture + Backend layered architecture. Scalable, debuggable, maintainable.</div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h3 class="font-heading mb-16" style="font-size:15px;">🌐 Frontend Structure</h3>
+      <div class="code-block">campus360-frontend/
+├── src/
+│   ├── <span class="type">features/</span>          <span class="cmt"># Feature-first modules</span>
+│   │   ├── auth/
+│   │   │   ├── components/    <span class="cmt"># LoginForm, ProtectedRoute</span>
+│   │   │   ├── hooks/         <span class="cmt"># useAuth, useLogin</span>
+│   │   │   ├── pages/         <span class="cmt"># LoginPage</span>
+│   │   │   └── store/         <span class="cmt"># authStore (Zustand)</span>
+│   │   ├── students/
+│   │   │   ├── components/    <span class="cmt"># StudentTable, StudentCard</span>
+│   │   │   ├── hooks/         <span class="cmt"># useStudents, useStudentProfile</span>
+│   │   │   ├── pages/         <span class="cmt"># StudentListPage, StudentProfilePage</span>
+│   │   │   └── schemas/       <span class="cmt"># Zod schemas for forms</span>
+│   │   ├── admissions/
+│   │   ├── employees/
+│   │   │   ├── teachers/
+│   │   │   ├── admin-staff/
+│   │   │   └── ops-staff/
+│   │   ├── finance/
+│   │   │   ├── fee-management/
+│   │   │   ├── salary/
+│   │   │   └── expenses/
+│   │   ├── academics/
+│   │   │   ├── attendance/
+│   │   │   └── grades/
+│   │   ├── user-management/
+│   │   ├── settings/
+│   │   └── dashboard/
+│   ├── <span class="type">components/</span>        <span class="cmt"># Shared reusable UI</span>
+│   │   ├── ui/                <span class="cmt"># Button, Input, Modal, Table</span>
+│   │   ├── layout/            <span class="cmt"># AppShell, Sidebar, Navbar</span>
+│   │   ├── feedback/          <span class="cmt"># Toast, Spinner, EmptyState</span>
+│   │   └── charts/            <span class="cmt"># BarChart, LineChart wrappers</span>
+│   ├── <span class="type">lib/</span>               <span class="cmt"># Infrastructure</span>
+│   │   ├── apiClient.ts       <span class="cmt"># Axios instance + interceptors</span>
+│   │   ├── queryClient.ts     <span class="cmt"># TanStack Query client</span>
+│   │   └── utils.ts
+│   ├── <span class="type">routes/</span>
+│   │   └── index.tsx          <span class="cmt"># Centralized route definitions</span>
+│   ├── <span class="type">constants/</span>
+│   │   ├── routes.ts          <span class="cmt"># Route path constants</span>
+│   │   └── permissions.ts     <span class="cmt"># Permission string constants</span>
+│   └── main.tsx
+├── .env.local
+├── .env.production
+└── vite.config.ts</div>
+    </div>
+    <div>
+      <h3 class="font-heading mb-16" style="font-size:15px;">⚙️ Backend Structure</h3>
+      <div class="code-block">campus360-backend/
+├── src/
+│   ├── <span class="type">config/</span>
+│   │   ├── env.ts             <span class="cmt"># Typed env validation</span>
+│   │   ├── database.ts        <span class="cmt"># Prisma client singleton</span>
+│   │   └── upload.ts          <span class="cmt"># Multer + R2 setup</span>
+│   ├── <span class="type">middleware/</span>
+│   │   ├── authenticate.ts    <span class="cmt"># JWT verify → req.user</span>
+│   │   ├── requireRole.ts     <span class="cmt"># Role guard factory</span>
+│   │   ├── validate.ts        <span class="cmt"># Zod validate middleware</span>
+│   │   └── errorHandler.ts    <span class="cmt"># Global error handler</span>
+│   ├── <span class="type">modules/</span>           <span class="cmt"># Domain modules</span>
+│   │   ├── auth/
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.service.ts
+│   │   │   ├── auth.routes.ts
+│   │   │   └── auth.schema.ts
+│   │   ├── students/
+│   │   │   ├── student.controller.ts
+│   │   │   ├── student.service.ts
+│   │   │   ├── student.routes.ts
+│   │   │   └── student.schema.ts
+│   │   ├── admissions/
+│   │   ├── staff/
+│   │   │   ├── teachers/
+│   │   │   ├── admin-staff/
+│   │   │   └── ops-staff/
+│   │   ├── attendance/
+│   │   ├── grades/
+│   │   ├── finance/
+│   │   │   ├── fees/
+│   │   │   ├── payments/
+│   │   │   ├── salary/
+│   │   │   └── expenses/
+│   │   ├── reports/
+│   │   ├── users/
+│   │   └── settings/
+│   ├── <span class="type">shared/</span>
+│   │   ├── errors/            <span class="cmt"># AppError, BusinessError classes</span>
+│   │   ├── helpers/           <span class="cmt"># pagination, response, receipt gen</span>
+│   │   └── types/             <span class="cmt"># Shared TypeScript types</span>
+│   ├── <span class="type">prisma/</span>
+│   │   └── schema.prisma
+│   ├── routes/
+│   │   └── index.ts           <span class="cmt"># Register all module routes</span>
+│   └── app.ts                 <span class="cmt"># Express app setup</span>
+├── __tests__/
+├── .env
+├── .env.example
+└── package.json</div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Key Shared Components (Frontend)</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Component</th><th>Props</th><th>Used In</th></tr></thead>
+      <tbody>
+        <tr><td>DataTable</td><td>columns[], data[], pagination, loading, onRowClick, actions</td><td>All list screens</td></tr>
+        <tr><td>Modal</td><td>isOpen, onClose, title, size (sm/md/lg/xl)</td><td>Add/Edit forms, confirmations</td></tr>
+        <tr><td>FormField</td><td>label, name, type, required, error, helperText</td><td>All forms</td></tr>
+        <tr><td>StatusChip</td><td>status, colorMap</td><td>Table cells, cards</td></tr>
+        <tr><td>SkeletonRow</td><td>cols, rows</td><td>All table loading states</td></tr>
+        <tr><td>EmptyState</td><td>icon, title, description, action (button)</td><td>All empty list states</td></tr>
+        <tr><td>PageHeader</td><td>title, breadcrumbs[], actions[]</td><td>All pages</td></tr>
+        <tr><td>FilterBar</td><td>filters[], onSearch, onReset</td><td>All list pages</td></tr>
+        <tr><td>ProtectedRoute</td><td>requiredPermission?, requiredRole?</td><td>Route definitions</td></tr>
+        <tr><td>BranchGuard</td><td>—</td><td>Wraps all branch-scoped content</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 12 — CACHING STRATEGY
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num">Section 12</div>
+    <div class="section-title">⚡ Caching Strategy</div>
+    <div class="section-sub">Complete plan: frontend query cache, backend in-memory cache, API-level caching, and invalidation logic.</div>
+  </div>
+
+  <div class="info-box">🎯 <strong>Philosophy:</strong> Cache aggressively for reference data (classes, subjects, branches, grade rules). Cache lightly for transactional data (payments, attendance). Never cache auth-sensitive data. Prefer client-side TanStack Query cache over server-side cache to reduce complexity at this scale.</div>
+
+  <div class="cards cards-2">
+    <div class="card card-accent">
+      <div class="card-title">Frontend — TanStack Query Cache</div>
+      <div class="card-body">
+        <div class="table-wrap" style="margin-top:8px">
+          <table class="data-table">
+            <thead><tr><th>Query</th><th>staleTime</th><th>gcTime</th></tr></thead>
+            <tbody>
+              <tr><td>branches, classes, sections, subjects</td><td>30 min</td><td>1 hour</td></tr>
+              <tr><td>academic years</td><td>1 hour</td><td>2 hours</td></tr>
+              <tr><td>grade rules</td><td>30 min</td><td>1 hour</td></tr>
+              <tr><td>student list (paginated)</td><td>5 min</td><td>15 min</td></tr>
+              <tr><td>student profile</td><td>2 min</td><td>10 min</td></tr>
+              <tr><td>attendance (today)</td><td>30 sec</td><td>5 min</td></tr>
+              <tr><td>dashboard KPIs</td><td>5 min</td><td>15 min</td></tr>
+              <tr><td>payments list</td><td>1 min</td><td>5 min</td></tr>
+              <tr><td>fee structures</td><td>15 min</td><td>30 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">Backend — Node.js In-Memory Cache (node-cache)</div>
+      <div class="card-body">
+        <ul class="checklist" style="margin-top:8px">
+          <li>Cache grade rules per branch (TTL: 1 hour) — read on every marks entry</li>
+          <li>Cache fee structures per branch + academic year (TTL: 30 min)</li>
+          <li>Cache dashboard KPIs per branch (TTL: 10 min) — expensive aggregation</li>
+          <li>Cache active academic year per branch (TTL: 24 hours)</li>
+          <li>Use <code>node-cache</code> package — zero external dependency, process-memory</li>
+          <li>Key pattern: <code>cache:{entity}:{branchId}:{academicYearId}</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card-yellow">
+      <div class="card-title">Cache Invalidation Rules</div>
+      <div class="card-body">
+        <ul class="checklist" style="margin-top:8px">
+          <li>Payment recorded → invalidate ['payments', branchId], ['student', studentId]</li>
+          <li>Attendance marked → invalidate ['attendance', date, classId]</li>
+          <li>Fee structure updated → invalidate backend cache key + ['fee-structures']</li>
+          <li>Grade rule updated → invalidate backend cache + ['grade-rules']</li>
+          <li>Student promoted → invalidate ['students', old filters], ['student', id]</li>
+          <li>Payroll processed → invalidate ['payroll', month, year]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card-purple">
+      <div class="card-title">What NOT to Cache</div>
+      <div class="card-body">
+        <ul class="checklist" style="margin-top:8px">
+          <li>Auth tokens — always fresh from DB</li>
+          <li>Permission checks — always enforce server-side</li>
+          <li>Receipt generation — always fresh from DB</li>
+          <li>Real-time attendance for current day — 30s max stale</li>
+          <li>Any financial amounts — never cache calculated totals longer than 5 min</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-top:24px;">📈 <strong>Phase 2 (Post-Launch):</strong> If database queries become slow at scale (>500 concurrent users), introduce Redis (Upstash Redis — serverless, $0 free tier for small scale) for distributed caching across multiple backend instances. Not needed for Phase 1 (1 school, 3 branches).</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 13 — ARCHITECTURE BEST PRACTICES
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s13">
+  <div class="section-header">
+    <div class="section-num">Section 13</div>
+    <div class="section-title">🧠 Real-World Architecture Practices</div>
+    <div class="section-sub">Best practices from production School ERP systems — high-level concepts with low-level implementation details.</div>
+  </div>
+
+  <div class="cards cards-2">
+    <div class="card card-accent">
+      <div class="card-title">🔐 RBAC Implementation Pattern</div>
+      <div class="card-body">
+        Never hardcode permission checks inline. Define a <code>PERMISSIONS</code> constant object. Each role has an array of allowed permissions. Check: <code>hasPermission(req.user, 'PAYMENT:CREATE')</code> in middleware — never in controllers. This makes role changes a config change, not a code change. Permissions: module:action format (STUDENT:READ, FEE:COLLECT, PAYROLL:RUN, USER:MANAGE).
+      </div>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">🏫 Multi-Branch Isolation</div>
+      <div class="card-body">
+        Extract branchId from JWT payload (set at login based on activeBranch). Every Prisma query for branch-scoped data MUST include <code>where: { branchId: req.user.activeBranchId }</code>. Write a Prisma middleware or helper <code>withBranch(branchId)</code> that wraps all queries. TL code review must check this on every PR. Super Admin bypass: explicitly pass branchId as param, verified server-side against allowed branches.
+      </div>
+    </div>
+    <div class="card card-yellow">
+      <div class="card-title">📋 Audit Logging</div>
+      <div class="card-body">
+        For financial actions (payment, payroll run, fee structure change), create an AuditLog table: <code>{userId, action, entity, entityId, oldValue, newValue, ip, timestamp}</code>. Log synchronously within the same DB transaction (critical for payments). For non-financial events: log asynchronously. Never delete audit logs — they are the system of record.
+      </div>
+    </div>
+    <div class="card card-red">
+      <div class="card-title">🔄 Soft Delete Everywhere</div>
+      <div class="card-body">
+        Never hard-delete any student, staff, or financial record. Use <code>isDeleted: Boolean @default(false)</code> + <code>deletedAt: DateTime?</code>. All queries add <code>where: { isDeleted: false }</code>. Create a Prisma extension (Prisma middleware) that auto-adds this to all findMany/findFirst queries. Students with payments cannot be deleted — only deactivated. This is legally required for school records.
+      </div>
+    </div>
+    <div class="card card-purple">
+      <div class="card-title">📄 Receipt & Document Generation</div>
+      <div class="card-body">
+        Use <code>puppeteer</code> (or lighter <code>@react-pdf/renderer</code> on server) for PDF generation. Template: HTML/CSS rendered to PDF. Receipt includes: school header, receipt#, student name, amount, date, payment method, barcode of receipt ID. Store generated PDFs in R2. Return signed URL to client. Never regenerate if URL exists — idempotent.
+      </div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">⚡ API Performance Patterns</div>
+      <div class="card-body">
+        Always paginate list endpoints (default 20, max 100). Use cursor-based pagination for attendance/payment feeds. Never return nested objects deeper than 2 levels — use separate queries client-side. Select only needed fields: <code>prisma.student.findMany({ select: { id, name, rollNumber, status } })</code>. Add DB indexes before launch on all foreign keys used in WHERE clauses.
+      </div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Cursor + Claude Vibe Coding — Supervision Rules</h3>
+  <div class="cards cards-3">
+    <div class="card">
+      <div class="card-title">🤖 What AI Handles Well</div>
+      <div class="card-body">Boilerplate route/controller/service scaffolding, Prisma model generation, Zod schema writing, form component generation, TanStack Query hook patterns, utility functions, test case generation, and refactoring.</div>
+    </div>
+    <div class="card card-red">
+      <div class="card-title">🚫 Always Human-Review</div>
+      <div class="card-body">Auth logic (JWT, refresh, RBAC), financial calculation logic (fee, payroll, discounts), DB migrations (never apply AI-generated migrations blindly), branchId scoping in queries, and any code touching receipts or payments.</div>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">📋 TL Supervision Checklist</div>
+      <div class="card-body">Daily: review all PRs opened the previous day. Weekly: architecture review — check for pattern drift. Before sprint end: deploy to staging, do smoke test. Block PR if: no error handling, missing auth middleware, hardcoded values, or missing branchId scope.</div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Module Loading Pattern (Frontend)</h3>
+  <div class="code-block"><span class="cmt">// src/routes/index.tsx — Lazy-load all feature pages</span>
+<span class="kw">const</span> StudentList = lazy(() => <span class="kw">import</span>(<span class="str">'@/features/students/pages/StudentListPage'</span>));
+<span class="kw">const</span> StudentProfile = lazy(() => <span class="kw">import</span>(<span class="str">'@/features/students/pages/StudentProfilePage'</span>));
+<span class="kw">const</span> FeeManagement = lazy(() => <span class="kw">import</span>(<span class="str">'@/features/finance/fee-management/pages/FeePage'</span>));
+
+<span class="cmt">// Wrap with Suspense + error boundary</span>
+<span class="kw">const</span> routes = [
+  {
+    path: <span class="str">'/students'</span>,
+    element: (
+      &lt;<span class="type">ProtectedRoute</span> requiredPermission=<span class="str">"STUDENT:READ"</span>&gt;
+        &lt;<span class="type">Suspense</span> fallback=&lt;<span class="type">PageSkeleton</span> /&gt;&gt;
+          &lt;<span class="type">StudentList</span> /&gt;
+        &lt;/<span class="type">Suspense</span>&gt;
+      &lt;/<span class="type">ProtectedRoute</span>&gt;
+    )
+  },
+  <span class="cmt">// ... all routes follow same pattern</span>
+];</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 14 — FINAL SUMMARY
+═══════════════════════════════════════════════════════ -->
+<section class="section" id="s14">
+  <div class="section-header">
+    <div class="section-num">Section 14</div>
+    <div class="section-title">📊 Final Execution Summary</div>
+    <div class="section-sub">End-to-end roadmap, critical path, risk areas, missing components, and go-live readiness checklist.</div>
+  </div>
+
+  <h3 class="font-heading mb-16" style="font-size:16px;">Execution Roadmap — Critical Path</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot tl-dot-red"></div><div class="tl-label">Week 1 · Apr 10–16 · CRITICAL</div><div class="tl-title">Infrastructure + Auth + DB Bootstrap</div><div class="tl-body">Nothing else can start until auth works. This is day zero. If auth slips, everything slips. TL must unblock immediately. Expect Prisma setup issues on Windows — use WSL2 or Docker for dev.</div></div>
+    <div class="tl-item"><div class="tl-dot tl-dot-red"></div><div class="tl-label">Week 2 · Apr 17–23 · CRITICAL</div><div class="tl-title">User Management + App Shell + Dashboard</div><div class="tl-body">App shell (sidebar/navbar) blocks all frontend work. This must be done and merged by end of Week 2. Frontend dev can start Stitch AI generation in parallel during Week 1.</div></div>
+    <div class="tl-item"><div class="tl-dot tl-dot-yellow"></div><div class="tl-label">Week 3–4 · Apr 24 – May 7 · HIGH</div><div class="tl-title">Admissions + Employee Modules</div><div class="tl-body">These are the most complex forms. Admissions wizard backend (draft-save per step) requires careful design. Parallel: BE does Admissions, FE does wizard UI. Week 4 parallel: BE does Staff, FE integrates Admissions.</div></div>
+    <div class="tl-item"><div class="tl-dot tl-dot-yellow"></div><div class="tl-label">Week 5 · May 8–14 · HIGH</div><div class="tl-title">Student Management + Attendance</div><div class="tl-body">Student profile page /students/:id must be complete here — it's linked from Fee Management (Week 6). Cross-module links depend on this route existing.</div></div>
+    <div class="tl-item"><div class="tl-dot tl-dot-blue"></div><div class="tl-label">Week 6–7 · May 15–28 · MEDIUM</div><div class="tl-title">Finance (Fee + Salary + Reports) + Grades</div><div class="tl-body">Fee management is the most business-critical module for daily use. Ensure receipt generation works before Week 8. Grades can slip to post-launch if needed (lower daily-use urgency).</div></div>
+    <div class="tl-item"><div class="tl-dot tl-dot-green"></div><div class="tl-label">Week 8 · May 29 – June 4 · LAUNCH</div><div class="tl-title">QA + UAT + Deploy + Bug Fix</div><div class="tl-body">No new features in Week 8. Only bugfixes, polish, and deployment. UAT with school admin by June 2. Production deploy by June 3–4. Hold June 5 as emergency buffer day.</div></div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Risk Register</h3>
+  <div class="table-wrap">
+    <div style="padding:0">
+      <div class="risk-row">
+        <span class="risk-severity tag tag-red">CRITICAL</span>
+        <div><div class="risk-title">Authentication complexity underestimated</div><div class="risk-desc">JWT + refresh + RBAC + multi-branch is non-trivial. If Week 1 auth isn't complete, the whole sprint plan collapses.</div><div class="risk-mitigation">✦ Mitigation: TL personally implements auth in Week 1. Use passport-jwt or standard jwt library. No custom crypto.</div></div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-severity tag tag-red">CRITICAL</span>
+        <div><div class="risk-title">Stitch AI output quality inconsistency</div><div class="risk-desc">AI-generated UIs may not integrate cleanly with actual component patterns. Significant FE rework possible.</div><div class="risk-mitigation">✦ Mitigation: FE dev uses Stitch AI output as a starting template only. Build shared components first (Week 2), generate screens on top.</div></div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-severity tag tag-yellow">HIGH</span>
+        <div><div class="risk-title">Prisma migration conflicts (team)</div><div class="risk-desc">Multiple devs editing schema.prisma simultaneously causes migration conflicts.</div><div class="risk-mitigation">✦ Mitigation: Only TL or BE lead creates migrations. Others write schema changes and ask TL to run migration. Use feature branches.</div></div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-severity tag tag-yellow">HIGH</span>
+        <div><div class="risk-title">Fee structure complexity scope creep</div><div class="risk-desc">School admins always have "one more fee rule" — sibling discounts, scholarship tiers, late fee exceptions.</div><div class="risk-mitigation">✦ Mitigation: Hard-freeze fee module spec by end of Week 3. No new requirements accepted after Week 4. Document deferred items for Phase 2.</div></div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-severity tag tag-yellow">HIGH</span>
+        <div><div class="risk-title">Receipt / PDF generation blocking</div><div class="risk-desc">Puppeteer can be slow or crash in serverless environments. May cause Railway memory issues.</div><div class="risk-mitigation">✦ Mitigation: Use @react-pdf/renderer running in Node.js thread. Test on Railway staging in Week 6 immediately after building it.</div></div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-severity tag tag-blue">MEDIUM</span>
+        <div><div class="risk-title">TanStack Query + form state collision</div><div class="risk-desc">Server state (TanStack) and form state (local) can get out of sync, causing stale UI after mutations.</div><div class="risk-mitigation">✦ Mitigation: Always invalidate query cache in onSuccess of every mutation. Use React Hook Form for form state — never mix form state with query state.</div></div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-severity tag tag-blue">MEDIUM</span>
+        <div><div class="risk-title">Timetable module deferred</div><div class="risk-desc">No timetable = teachers can't see their schedule in-app. Schools expect this.</div><div class="risk-mitigation">✦ Mitigation: Explicitly communicate timetable is Phase 2. Set expectation during UAT. Build data model for it in Week 2 settings even if UI is deferred.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Missing Components (Not in Original Report — Added Here)</h3>
+  <div class="cards cards-3">
+    <div class="card card-red">
+      <div class="card-title">🔔 Notification System</div>
+      <div class="card-body">In-app notification bell (for fee due alerts, attendance below threshold, new admission). Store in DB. Mark as read. Phase 2: push via SMS (MSG91) or WhatsApp API.</div>
+    </div>
+    <div class="card card-yellow">
+      <div class="card-title">🆔 Student ID Card Generation</div>
+      <div class="card-body">Generate printable student ID card with name, roll, photo, class, barcode. PDF download. Schools always need this at the start of year.</div>
+    </div>
+    <div class="card card-yellow">
+      <div class="card-title">📤 Bulk Import (Students/Staff)</div>
+      <div class="card-body">Excel/CSV upload to bulk-import students or staff. Essential for migrating existing data from old system. Validation + error report per row.</div>
+    </div>
+    <div class="card card-blue">
+      <div class="card-title">📅 Holiday Calendar</div>
+      <div class="card-body">Holiday management (national + school holidays). Attendance module needs to know non-school days to correctly compute %. Block attendance marking on holidays.</div>
+    </div>
+    <div class="card card-blue">
+      <div class="card-title">📊 Parent Portal (Phase 2)</div>
+      <div class="card-body">Read-only parent access: view child's attendance, fee status, exam results. Separate login, extremely restricted permissions. Not in scope for v1 but plan DB for it now.</div>
+    </div>
+    <div class="card card-purple">
+      <div class="card-title">💳 Payment Gateway (Phase 2)</div>
+      <div class="card-body">Razorpay / PayU integration for online fee payment. Webhook handling for payment confirmation. Not in v1 — v1 only records offline payments with transaction IDs.</div>
+    </div>
+  </div>
+
+  <h3 class="font-heading mt-24 mb-16" style="font-size:16px;">Go-Live Readiness Checklist</h3>
+  <div class="grid-2">
+    <div>
+      <h4 style="font-size:13px; color:var(--text3); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">Technical</h4>
+      <ul class="checklist">
+        <li>All P0 modules live and tested (Auth, Dashboard, Students, Admissions, Fees)</li>
+        <li>All API endpoints return correct status codes and envelopes</li>
+        <li>Auth + RBAC working for all 4 role types</li>
+        <li>Multi-branch isolation verified</li>
+        <li>Production DB migrated and seeded with real school data</li>
+        <li>CI/CD pipeline deploying from main branch</li>
+        <li>SSL/HTTPS on all domains</li>
+        <li>Sentry error tracking live</li>
+        <li>Environment variables verified on production</li>
+        <li>DB backup schedule set (Neon automated daily backups)</li>
+        <li>Rate limiting active on auth endpoints</li>
+        <li>Soft delete applied — no hard deletes on records</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size:13px; color:var(--text3); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">Business / UX</h4>
+      <ul class="checklist">
+        <li>School admin can create a new student admission end-to-end</li>
+        <li>Accountant can record a fee payment and print receipt</li>
+        <li>Teacher can mark attendance for their class</li>
+        <li>Principal can view dashboard with real data</li>
+        <li>All empty states have actionable messages</li>
+        <li>All error messages are human-readable (not stack traces)</li>
+        <li>Receipt PDF generates correctly with school branding</li>
+        <li>Export (CSV) works for all report screens</li>
+        <li>UAT sign-off from school admin</li>
+        <li>Admin user guide / onboarding doc prepared (basic)</li>
+        <li>Support contact defined for go-live day issues</li>
+        <li>Demo data cleared from production DB before launch</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:48px; padding:32px; background: linear-gradient(135deg, #0f1b35 0%, #0d1626 100%); border: 1px solid rgba(99,102,241,0.3); border-radius:var(--radius); text-align:center;">
+    <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent2); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">EXECUTION BLUEPRINT COMPLETE</div>
+    <div style="font-family:'Syne',sans-serif; font-size:22px; font-weight:800; margin-bottom:8px;">Campus360Pro — From Mock UI to Production</div>
+    <div style="color:var(--text2); font-size:14px; max-width:600px; margin:0 auto;">8 weeks. 12 modules. 60+ APIs. 25+ DB tables. Feature-first React + Express/Prisma. Cursor + Claude assisted. TL-supervised. Ready for June launch.</div>
+    <div class="flex-row" style="justify-content:center; margin-top:24px;">
+      <span class="tag tag-green">✓ 14 Sections Covered</span>
+      <span class="tag tag-blue">✓ Sprint-by-Sprint Plan</span>
+      <span class="tag tag-purple">✓ Production-Grade Architecture</span>
+      <span class="tag tag-yellow">✓ Stitch AI Prompts Ready</span>
+      <span class="tag tag-red">✓ Risk + Mitigation Mapped</span>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function toggleModule(el) {
+  const body = el.nextElementSibling;
+  const toggle = el.querySelector('.module-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+</script>
+</body>
+</html>
